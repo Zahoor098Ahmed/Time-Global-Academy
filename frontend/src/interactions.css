@@ -1,0 +1,17 @@
+.mobile-menu { position: fixed; inset-block: 0; inset-inline-start: auto; inset-inline-end: 0; margin: 0; height: 100%; max-height: 100%; width: min(86vw, 24rem); }
+.mobile-menu::backdrop { background: rgb(0 0 0 / .5); }
+.academy-select { appearance: auto; }
+.academy-select option { background: var(--color-card, Canvas); color: CanvasText; }
+.academy-accordion:not([hidden]) { display: block; padding: 0 0 1rem; }
+.academy-accordion { width: 100%; }
+h3:has(> .academy-accordion) { flex-wrap: wrap; }
+header nav a[aria-current=page] { font-weight: 700; }
+@media (max-width: 400px) {
+  header > div:nth-child(2) > div { gap: .35rem; }
+}
+@media (max-width: 359px) {
+  .academy-brand { gap: .375rem; }
+  .academy-brand-icon { width: 2rem; height: 2rem; }
+  .academy-brand-name { font-size: .8125rem; }
+  .academy-brand-caption { font-size: .5rem; letter-spacing: .1em; }
+}

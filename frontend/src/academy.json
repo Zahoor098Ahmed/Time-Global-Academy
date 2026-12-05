@@ -1,0 +1,960 @@
+{
+  "courses": [
+    {
+      "id": "ai-explorers-chatgpt",
+      "title": "AI Explorers: ChatGPT & Beyond",
+      "category": "AI Tools",
+      "age_group": "10-13",
+      "duration": "8 weeks",
+      "mode": "Online",
+      "price": 12000,
+      "level": "Beginner",
+      "rating": 4.9,
+      "students": 420,
+      "featured": true,
+      "description": "Kids learn how AI assistants think, how to ask great questions, and how to use ChatGPT and Gemini for school projects — safely and honestly.",
+      "schedule": "Tue & Thu, 5:00 – 6:00 PM",
+      "outcomes": [
+        "Write clear, useful prompts",
+        "Use AI for research the right way",
+        "Spot AI mistakes and fake answers",
+        "Build a mini AI study helper"
+      ],
+      "tools": [
+        "ChatGPT",
+        "Gemini",
+        "Canva AI",
+        "NotebookLM"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "What is AI, really?",
+          "detail": "How machines learn from examples, and why AI sometimes gets things wrong."
+        },
+        {
+          "week": 2,
+          "title": "Prompt basics",
+          "detail": "Turning a vague question into a prompt that gets a useful answer."
+        },
+        {
+          "week": 3,
+          "title": "AI for school projects",
+          "detail": "Research, summarise and organise — with checking and honesty built in."
+        },
+        {
+          "week": 4,
+          "title": "Images and creativity",
+          "detail": "Making pictures and posters with Canva AI and simple image prompts."
+        },
+        {
+          "week": 5,
+          "title": "Safety and fairness",
+          "detail": "Private information, bias, and when not to use AI at all."
+        },
+        {
+          "week": 6,
+          "title": "Mini project",
+          "detail": "Build an AI-powered study helper and present it to the class."
+        }
+      ]
+    },
+    {
+      "id": "junior-coders-scratch",
+      "title": "Junior Coders: Scratch Adventures",
+      "category": "Coding for Kids",
+      "age_group": "6-9",
+      "duration": "10 weeks",
+      "mode": "Both",
+      "price": 9000,
+      "level": "Beginner",
+      "rating": 4.8,
+      "students": 610,
+      "featured": true,
+      "description": "A playful first step into coding. Young learners drag colourful blocks to make games, animations and stories of their own.",
+      "schedule": "Sat, 11:00 AM – 12:30 PM",
+      "outcomes": [
+        "Understand sequencing and loops",
+        "Build a simple game",
+        "Debug a broken program",
+        "Present work to friends"
+      ],
+      "tools": [
+        "Scratch",
+        "Scratch Jr",
+        "Canva"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "Meet Scratch",
+          "detail": "Sprites, the stage, and making a character move."
+        },
+        {
+          "week": 2,
+          "title": "Loops and motion",
+          "detail": "Repeat blocks and smooth movement."
+        },
+        {
+          "week": 3,
+          "title": "Sounds and speech",
+          "detail": "Giving characters a voice."
+        },
+        {
+          "week": 4,
+          "title": "Score and variables",
+          "detail": "Keeping count in a game."
+        },
+        {
+          "week": 5,
+          "title": "Fix the bug",
+          "detail": "A gentle introduction to debugging."
+        },
+        {
+          "week": 6,
+          "title": "My first game",
+          "detail": "Plan, build and share a small arcade game."
+        }
+      ]
+    },
+    {
+      "id": "robotics-lab-first-bot",
+      "title": "Robotics Lab: Build Your First Bot",
+      "category": "Robotics",
+      "age_group": "10-13",
+      "duration": "12 weeks",
+      "mode": "Onsite",
+      "price": 18000,
+      "level": "Intermediate",
+      "rating": 4.9,
+      "students": 180,
+      "featured": true,
+      "description": "Hands-on robotics in our city lab. Students wire sensors, write the code, and watch their robot solve real challenges.",
+      "schedule": "Sun, 10:00 AM – 12:00 PM (onsite)",
+      "outcomes": [
+        "Wire motors and sensors safely",
+        "Program a line-following robot",
+        "Test and improve a design",
+        "Work in a build team"
+      ],
+      "tools": [
+        "Arduino",
+        "mBlock",
+        "3D printer",
+        "Sensors kit"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "How robots sense",
+          "detail": "Inputs, outputs and the parts of a robot."
+        },
+        {
+          "week": 2,
+          "title": "Motors and movement",
+          "detail": "Wheels, drivers and turning precisely."
+        },
+        {
+          "week": 3,
+          "title": "First program",
+          "detail": "Uploading code and making it move."
+        },
+        {
+          "week": 4,
+          "title": "Sensors",
+          "detail": "Ultrasonic and light sensors in action."
+        },
+        {
+          "week": 5,
+          "title": "Obstacle challenge",
+          "detail": "Design a robot that avoids walls."
+        },
+        {
+          "week": 6,
+          "title": "Build day",
+          "detail": "Final assembly, testing and a friendly competition."
+        }
+      ]
+    },
+    {
+      "id": "python-playground-teens",
+      "title": "Python Playground for Teens",
+      "category": "Coding for Kids",
+      "age_group": "14-17",
+      "duration": "12 weeks",
+      "mode": "Online",
+      "price": 15000,
+      "level": "Beginner",
+      "rating": 4.8,
+      "students": 340,
+      "featured": true,
+      "description": "Real programming, made friendly. Teens write Python programs, build small tools and learn how software actually works.",
+      "schedule": "Mon & Wed, 6:00 – 7:30 PM",
+      "outcomes": [
+        "Write clean Python code",
+        "Use functions and lists",
+        "Read error messages calmly",
+        "Ship a small app"
+      ],
+      "tools": [
+        "Python",
+        "VS Code",
+        "GitHub",
+        "Replit"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "Your first program",
+          "detail": "Printing, variables and input."
+        },
+        {
+          "week": 2,
+          "title": "Decisions and loops",
+          "detail": "Making programs think."
+        },
+        {
+          "week": 3,
+          "title": "Functions",
+          "detail": "Reusable blocks of logic."
+        },
+        {
+          "week": 4,
+          "title": "Lists and dictionaries",
+          "detail": "Storing and searching data."
+        },
+        {
+          "week": 5,
+          "title": "Files and APIs",
+          "detail": "Reading data and calling a simple service."
+        },
+        {
+          "week": 6,
+          "title": "Project sprint",
+          "detail": "Build and present a small useful tool."
+        }
+      ]
+    },
+    {
+      "id": "web-wizards-html-css-js",
+      "title": "Web Wizards: HTML, CSS & JavaScript",
+      "category": "Web Development",
+      "age_group": "14-17",
+      "duration": "16 weeks",
+      "mode": "Online",
+      "price": 20000,
+      "level": "Intermediate",
+      "rating": 4.9,
+      "students": 265,
+      "featured": true,
+      "description": "From blank page to live website. Students design, build and publish a real site with modern, responsive code.",
+      "schedule": "Tue & Thu, 7:00 – 8:30 PM",
+      "outcomes": [
+        "Structure a page with HTML",
+        "Style with modern CSS",
+        "Add interactivity with JavaScript",
+        "Publish a live site"
+      ],
+      "tools": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "How the web works",
+          "detail": "Browsers, servers and files."
+        },
+        {
+          "week": 2,
+          "title": "HTML structure",
+          "detail": "Headings, sections, links and images."
+        },
+        {
+          "week": 3,
+          "title": "CSS layout",
+          "detail": "Flexbox, spacing and colour."
+        },
+        {
+          "week": 4,
+          "title": "Responsive design",
+          "detail": "Making it work on every screen."
+        },
+        {
+          "week": 5,
+          "title": "JavaScript basics",
+          "detail": "Events and changing the page."
+        },
+        {
+          "week": 6,
+          "title": "Publish it",
+          "detail": "Ship a portfolio site to the web."
+        }
+      ]
+    },
+    {
+      "id": "app-makers-build-launch",
+      "title": "App Makers: Build & Launch",
+      "category": "App Development",
+      "age_group": "14-17",
+      "duration": "14 weeks",
+      "mode": "Online",
+      "price": 22000,
+      "level": "Intermediate",
+      "rating": 4.7,
+      "students": 150,
+      "featured": false,
+      "description": "Students plan, prototype and build a mobile app — then test it with real users and prepare it for launch.",
+      "schedule": "Sat, 2:00 – 4:00 PM",
+      "outcomes": [
+        "Sketch an app idea",
+        "Build screens and logic",
+        "Test with real users",
+        "Prepare a launch checklist"
+      ],
+      "tools": [
+        "Flutter",
+        "Figma",
+        "Firebase",
+        "Canva"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "Find a real problem",
+          "detail": "Ideas worth building."
+        },
+        {
+          "week": 2,
+          "title": "Design the screens",
+          "detail": "Wireframes and simple UI."
+        },
+        {
+          "week": 3,
+          "title": "Build the first flow",
+          "detail": "Navigation and data."
+        },
+        {
+          "week": 4,
+          "title": "Connect a database",
+          "detail": "Saving and loading real data."
+        },
+        {
+          "week": 5,
+          "title": "Testing",
+          "detail": "Feedback, fixes and polish."
+        },
+        {
+          "week": 6,
+          "title": "Demo day",
+          "detail": "Present your app to parents and peers."
+        }
+      ]
+    },
+    {
+      "id": "canva-ai-design-studio",
+      "title": "Canva & AI Design Studio",
+      "category": "Graphic Design",
+      "age_group": "10-13",
+      "duration": "6 weeks",
+      "mode": "Online",
+      "price": 8000,
+      "level": "Beginner",
+      "rating": 4.8,
+      "students": 380,
+      "featured": false,
+      "description": "Posters, thumbnails and birthday cards that look genuinely good — using Canva with a little help from AI.",
+      "schedule": "Fri, 5:00 – 6:00 PM",
+      "outcomes": [
+        "Understand colour and type",
+        "Design a poster",
+        "Use AI background tools",
+        "Export print-ready files"
+      ],
+      "tools": [
+        "Canva",
+        "Canva AI",
+        "Remove.bg"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "Design basics",
+          "detail": "Space, colour and readable type."
+        },
+        {
+          "week": 2,
+          "title": "Templates and grids",
+          "detail": "Making work that looks intentional."
+        },
+        {
+          "week": 3,
+          "title": "AI helpers",
+          "detail": "Backgrounds, text ideas and clean-up."
+        },
+        {
+          "week": 4,
+          "title": "Poster project",
+          "detail": "Design a school event poster."
+        }
+      ]
+    },
+    {
+      "id": "ai-video-creator-lab",
+      "title": "AI Video Creator Lab",
+      "category": "Video Editing",
+      "age_group": "14-17",
+      "duration": "8 weeks",
+      "mode": "Online",
+      "price": 14000,
+      "level": "Intermediate",
+      "rating": 4.8,
+      "students": 210,
+      "featured": false,
+      "description": "Plan, shoot, edit and publish short videos — with AI tools for captions, cuts and voiceovers.",
+      "schedule": "Sun, 3:00 – 5:00 PM",
+      "outcomes": [
+        "Write a short script",
+        "Edit cleanly and quickly",
+        "Use AI captions and voice",
+        "Publish safely online"
+      ],
+      "tools": [
+        "CapCut",
+        "Runway",
+        "ElevenLabs",
+        "Canva"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "Story first",
+          "detail": "Hooks, scripts and shot lists."
+        },
+        {
+          "week": 2,
+          "title": "Editing basics",
+          "detail": "Cuts, pacing and sound."
+        },
+        {
+          "week": 3,
+          "title": "AI captions and voice",
+          "detail": "Faster editing, better reach."
+        },
+        {
+          "week": 4,
+          "title": "Publish and protect",
+          "detail": "Copyright, consent and privacy."
+        }
+      ]
+    },
+    {
+      "id": "cyber-smart-kids",
+      "title": "Cyber Smart Kids",
+      "category": "Cyber Safety",
+      "age_group": "6-9",
+      "duration": "4 weeks",
+      "mode": "Both",
+      "price": 6000,
+      "level": "Beginner",
+      "rating": 4.9,
+      "students": 520,
+      "featured": false,
+      "description": "Short, friendly lessons that teach young children how to stay safe, kind and private online.",
+      "schedule": "Sat, 9:00 – 10:00 AM",
+      "outcomes": [
+        "Keep passwords private",
+        "Spot a scam message",
+        "Ask a trusted adult",
+        "Be kind online"
+      ],
+      "tools": [
+        "Interactive games",
+        "Story cards"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "My private information",
+          "detail": "What never gets shared online."
+        },
+        {
+          "week": 2,
+          "title": "Tricky messages",
+          "detail": "Spotting scams and strange links."
+        },
+        {
+          "week": 3,
+          "title": "Kind and safe",
+          "detail": "Cyberbullying and speaking up."
+        },
+        {
+          "week": 4,
+          "title": "Safety pledge",
+          "detail": "Family agreement and a quiz challenge."
+        }
+      ]
+    },
+    {
+      "id": "freelance-launchpad-ai",
+      "title": "Freelance Launchpad with AI",
+      "category": "Freelancing",
+      "age_group": "Adults",
+      "duration": "10 weeks",
+      "mode": "Online",
+      "price": 25000,
+      "level": "Intermediate",
+      "rating": 4.8,
+      "students": 130,
+      "featured": false,
+      "description": "For parents and adults: turn digital skills into income using AI to work faster, price better and win clients.",
+      "schedule": "Mon & Wed, 8:30 – 10:00 PM",
+      "outcomes": [
+        "Pick a service to sell",
+        "Build a strong profile",
+        "Write proposals with AI",
+        "Deliver and get paid"
+      ],
+      "tools": [
+        "ChatGPT",
+        "Canva",
+        "Upwork",
+        "Fiverr"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "Choose your service",
+          "detail": "Matching skills to demand."
+        },
+        {
+          "week": 2,
+          "title": "Portfolio fast",
+          "detail": "Two projects that prove you can deliver."
+        },
+        {
+          "week": 3,
+          "title": "Profiles that convert",
+          "detail": "Positioning, pricing and proof."
+        },
+        {
+          "week": 4,
+          "title": "AI-assisted delivery",
+          "detail": "Faster work without losing quality."
+        },
+        {
+          "week": 5,
+          "title": "Getting paid",
+          "detail": "Invoices, local payment methods and taxes."
+        }
+      ]
+    },
+    {
+      "id": "data-ai-foundations",
+      "title": "Data & AI Foundations",
+      "category": "Digital Skills",
+      "age_group": "Adults",
+      "duration": "12 weeks",
+      "mode": "Online",
+      "price": 28000,
+      "level": "Advanced",
+      "rating": 4.7,
+      "students": 95,
+      "featured": false,
+      "description": "A serious foundation in data analysis and applied AI for students and professionals planning a tech career.",
+      "schedule": "Tue & Thu, 8:00 – 9:30 PM",
+      "outcomes": [
+        "Clean and explore data",
+        "Build charts that explain",
+        "Train a simple model",
+        "Present insights clearly"
+      ],
+      "tools": [
+        "Python",
+        "Pandas",
+        "Colab",
+        "Power BI"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "Data literacy",
+          "detail": "Tables, types and questions."
+        },
+        {
+          "week": 2,
+          "title": "Cleaning data",
+          "detail": "Missing values and messy rows."
+        },
+        {
+          "week": 3,
+          "title": "Visualisation",
+          "detail": "Charts that tell the truth."
+        },
+        {
+          "week": 4,
+          "title": "Intro to models",
+          "detail": "Training, testing and accuracy."
+        },
+        {
+          "week": 5,
+          "title": "AI in practice",
+          "detail": "Where models help and where they fail."
+        },
+        {
+          "week": 6,
+          "title": "Capstone",
+          "detail": "A full analysis project, presented."
+        }
+      ]
+    },
+    {
+      "id": "creative-ai-midjourney",
+      "title": "Creative AI with Midjourney",
+      "category": "AI Tools",
+      "age_group": "14-17",
+      "duration": "6 weeks",
+      "mode": "Online",
+      "price": 11000,
+      "level": "Intermediate",
+      "rating": 4.8,
+      "students": 175,
+      "featured": false,
+      "description": "Teens learn to create striking AI artwork and understand the ethics of images made by machines.",
+      "schedule": "Fri, 6:30 – 8:00 PM",
+      "outcomes": [
+        "Write image prompts",
+        "Control style and lighting",
+        "Edit and upscale results",
+        "Credit and use art fairly"
+      ],
+      "tools": [
+        "Midjourney",
+        "Canva",
+        "Adobe Express"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "Prompt anatomy",
+          "detail": "Subject, style, light and mood."
+        },
+        {
+          "week": 2,
+          "title": "Style control",
+          "detail": "Getting a consistent look."
+        },
+        {
+          "week": 3,
+          "title": "Post-processing",
+          "detail": "Clean-up and layout."
+        },
+        {
+          "week": 4,
+          "title": "Ethics of AI art",
+          "detail": "Credit, consent and honesty."
+        }
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "ai-homework-honestly",
+      "title": "How to use AI for homework — honestly",
+      "excerpt": "AI can explain a concept in three different ways at 9pm. Here is how to use it as a tutor, not a shortcut.",
+      "category": "Parenting Guides",
+      "author": "Ayesha Khan",
+      "date": "2026-11-18",
+      "read_time": "5 min read"
+    },
+    {
+      "id": "screen-time-that-works",
+      "title": "Screen time rules that actually work",
+      "excerpt": "Rigid limits fail. Clear categories, agreed in advance, do not. A practical guide for tired parents.",
+      "category": "Parenting Guides",
+      "author": "Nadia Rehman",
+      "date": "2026-11-04",
+      "read_time": "4 min read"
+    },
+    {
+      "id": "what-is-a-prompt",
+      "title": "What is a prompt? A kid's guide",
+      "excerpt": "The single skill behind every AI tool, explained with a sandwich.",
+      "category": "Tech Tips for Kids",
+      "author": "Bilal Ahmed",
+      "date": "2026-10-27",
+      "read_time": "3 min read"
+    },
+    {
+      "id": "robotics-first-robot",
+      "title": "Your child's first robot: what to buy",
+      "excerpt": "You do not need an expensive kit. You need three parts, one afternoon and a lot of tape.",
+      "category": "Tutorials",
+      "author": "Hamza Siddiqui",
+      "date": "2026-10-12",
+      "read_time": "6 min read"
+    },
+    {
+      "id": "ai-jobs-for-teens",
+      "title": "What AI means for the jobs your teen will do",
+      "excerpt": "A calm look at which skills stay valuable — and which tasks are already automated.",
+      "category": "AI News",
+      "author": "Sana Iqbal",
+      "date": "2026-09-29",
+      "read_time": "7 min read"
+    },
+    {
+      "id": "safe-ai-for-kids",
+      "title": "Safe AI use: a checklist for families",
+      "excerpt": "Six questions to ask before your child opens an AI tool on their own.",
+      "category": "Parenting Guides",
+      "author": "Fatima Noor",
+      "date": "2026-09-15",
+      "read_time": "4 min read"
+    }
+  ],
+  "events": [
+    {
+      "id": "winter-ai-bootcamp",
+      "title": "Winter AI Bootcamp",
+      "type": "Bootcamp",
+      "date": "2026-12-20",
+      "time": "10:00 AM – 1:00 PM",
+      "location": "Time Global Tech Campus, Karachi",
+      "mode": "Onsite",
+      "price": "Rs 6,500",
+      "seats": 24,
+      "description": "Five mornings of AI tools, prompt craft and a final showcase project. Ages 10–14, no experience needed."
+    },
+    {
+      "id": "robot-soccer-cup",
+      "title": "Robot Soccer Cup",
+      "type": "Competition",
+      "date": "2027-01-16",
+      "time": "11:00 AM – 4:00 PM",
+      "location": "Time Global Tech Campus, Karachi",
+      "mode": "Onsite",
+      "price": "Free to watch",
+      "seats": 60,
+      "description": "Teams of two build and program a robot that plays football. Trophies, certificates and a very loud audience."
+    },
+    {
+      "id": "parents-ai-evening",
+      "title": "Parents' AI Evening",
+      "type": "Workshop",
+      "date": "2026-12-12",
+      "time": "6:00 – 7:30 PM",
+      "location": "Online (Zoom)",
+      "mode": "Online",
+      "price": "Free",
+      "seats": 100,
+      "description": "A frank session on what AI does to homework, screen time and safety — with live demos and open questions."
+    },
+    {
+      "id": "summer-code-camp",
+      "title": "Summer Code Camp 2027",
+      "type": "Summer Camp",
+      "date": "2027-06-15",
+      "time": "9:00 AM – 12:00 PM, Mon–Thu",
+      "location": "Time Global Tech Campus, Karachi",
+      "mode": "Onsite",
+      "price": "Rs 18,000",
+      "seats": 40,
+      "description": "Four weeks of coding, robotics and creative AI for ages 8–16. Early-bird seats open now."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What does AI stand for?",
+      "options": [
+        "Artificial Intelligence",
+        "Automatic Internet",
+        "Amazing Idea",
+        "Advanced Input"
+      ],
+      "correct_index": 0,
+      "explanation": "AI means Artificial Intelligence — software that learns from examples."
+    },
+    {
+      "id": "q2",
+      "question": "Which of these is a good prompt?",
+      "options": [
+        "Tell me stuff",
+        "Explain gravity to a 9 year old in 3 sentences",
+        "Gravity",
+        "Help"
+      ],
+      "correct_index": 1,
+      "explanation": "A good prompt says who, what and how — clear instructions get clear answers."
+    },
+    {
+      "id": "q3",
+      "question": "What should you never share with an AI chatbot?",
+      "options": [
+        "Your favourite colour",
+        "A maths question",
+        "Your home address",
+        "A story idea"
+      ],
+      "correct_index": 2,
+      "explanation": "Personal details like your address, school or phone number stay private."
+    },
+    {
+      "id": "q4",
+      "question": "In coding, what is a 'loop'?",
+      "options": [
+        "A mistake",
+        "Repeating steps",
+        "A type of screen",
+        "A password"
+      ],
+      "correct_index": 1,
+      "explanation": "A loop repeats instructions so you do not have to write them again and again."
+    },
+    {
+      "id": "q5",
+      "question": "A robot's sensor is most like which body part?",
+      "options": [
+        "A hand",
+        "An eye",
+        "A heart",
+        "A tooth"
+      ],
+      "correct_index": 1,
+      "explanation": "Sensors give a robot information about the world, just like eyes and ears."
+    },
+    {
+      "id": "q6",
+      "question": "What makes a password strong?",
+      "options": [
+        "Your name",
+        "123456",
+        "Long and mixed with symbols",
+        "Your birthday"
+      ],
+      "correct_index": 2,
+      "explanation": "Long passwords with mixed characters are much harder to guess."
+    },
+    {
+      "id": "q7",
+      "question": "If AI gives you an answer, what should you do?",
+      "options": [
+        "Copy it exactly",
+        "Check it somewhere else",
+        "Delete it",
+        "Share it as a fact"
+      ],
+      "correct_index": 1,
+      "explanation": "AI can be confidently wrong. Always check with another source."
+    },
+    {
+      "id": "q8",
+      "question": "What is 3D printing?",
+      "options": [
+        "Printing on paper",
+        "Building an object layer by layer",
+        "Taking a photo",
+        "Watching a video"
+      ],
+      "correct_index": 1,
+      "explanation": "A 3D printer builds an object one thin layer at a time from a digital design."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What age should my child start learning AI?",
+      "a": "From about six, children can start with simple, guided activities like block coding and digital safety. From ten, they can handle AI tools with supervision. The key is not the tool but the conversation around it."
+    },
+    {
+      "q": "Is it safe for my child to use AI tools?",
+      "a": "With the right setup, yes. We teach a family agreement: no personal details, no photos of other people, always check answers, and always tell a parent if something feels strange. Our Cyber Smart course covers this in depth."
+    },
+    {
+      "q": "How much screen time is involved?",
+      "a": "Most classes run 60–90 minutes once or twice a week, with about 30 minutes of optional practice at home. We deliberately design offline activities too — sketching, planning and presenting."
+    },
+    {
+      "q": "How do I see my child's progress?",
+      "a": "Every student gets a dashboard showing enrolled courses, weekly progress, submitted assignments and earned badges. Instructors add short notes after each module, and parents receive a monthly summary."
+    },
+    {
+      "q": "Do you offer online and onsite classes?",
+      "a": "Both. Online classes run on Zoom with small groups, and onsite classes take place at the Time Global Tech campus in the city with the same instructors and equipment provided."
+    },
+    {
+      "q": "What if my child misses a class?",
+      "a": "Every session is recorded for online batches, and onsite students can join the online session of the same module. Instructors also hold a short catch-up slot each week."
+    },
+    {
+      "q": "Are the certificates recognised?",
+      "a": "Certificates carry a unique verification code that any school or employer can check on our site. They record the course, duration, projects completed and final grade."
+    },
+    {
+      "q": "Can we pay in instalments?",
+      "a": "Yes. Most courses can be split into two or three monthly payments. Sibling discounts are available, and we offer a limited number of full scholarships each term."
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Nadia Rehman",
+      "role": "Parent of Zoya, 11",
+      "quote": "Zoya used to watch videos all day. Now she builds them. Her AI project on water conservation won second place at school — and she explains prompts to me now.",
+      "image": "/images/photo-1494790108377-be9c29b29330-200.jpg",
+      "course": "AI Explorers",
+      "rating": 5
+    },
+    {
+      "name": "Ali Hassan",
+      "role": "Student, 15",
+      "quote": "The web development course was the first time school stuff felt useful. I published my own site in week six and my friends actually use it.",
+      "image": "/images/photo-1507003211169-0a1dd7228f2d-200.jpg",
+      "course": "Web Wizards",
+      "rating": 5
+    },
+    {
+      "name": "Sadia Malik",
+      "role": "Parent of Hamza, 8",
+      "quote": "Small batches and patient teachers. Hamza is shy, but his instructor waited for him every single class. He now asks to do his Scratch homework first.",
+      "image": "/images/photo-1544005313-94ddf0286df2-200.jpg",
+      "course": "Junior Coders",
+      "rating": 5
+    },
+    {
+      "name": "Bilal Sheikh",
+      "role": "Parent of two students",
+      "quote": "We compared four academies. Time Global Academy was the only one that showed us the actual syllabus and let us sit in a demo class first.",
+      "image": "/images/photo-1500648767791-00dcc994a43e-200.jpg",
+      "course": "Robotics Lab",
+      "rating": 5
+    },
+    {
+      "name": "Maryam Aslam",
+      "role": "Student, 13",
+      "quote": "I made a poster for our school science fair with Canva AI and everyone asked which designer made it. It was me.",
+      "image": "/images/photo-1517841905240-472988babdf9-200.jpg",
+      "course": "Canva & AI Design",
+      "rating": 5
+    }
+  ],
+  "categories": [
+    "AI Tools",
+    "Coding for Kids",
+    "Robotics",
+    "Web Development",
+    "App Development",
+    "Graphic Design",
+    "Video Editing",
+    "Cyber Safety",
+    "Freelancing",
+    "Digital Skills"
+  ],
+  "ages": [
+    "6-9",
+    "10-13",
+    "14-17",
+    "Adults"
+  ]
+}

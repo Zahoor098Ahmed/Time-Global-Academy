@@ -1,0 +1,58 @@
+{
+  "courses": [
+    {
+      "id": "ai-explorers-chatgpt",
+      "title": "AI Explorers: ChatGPT & Beyond"
+    },
+    {
+      "id": "junior-coders-scratch",
+      "title": "Junior Coders: Scratch Adventures"
+    },
+    {
+      "id": "robotics-lab-first-bot",
+      "title": "Robotics Lab: Build Your First Bot"
+    },
+    {
+      "id": "python-playground-teens",
+      "title": "Python Playground for Teens"
+    },
+    {
+      "id": "web-wizards-html-css-js",
+      "title": "Web Wizards: HTML, CSS & JavaScript"
+    },
+    {
+      "id": "app-makers-build-launch",
+      "title": "App Makers: Build & Launch"
+    },
+    {
+      "id": "canva-ai-design-studio",
+      "title": "Canva & AI Design Studio"
+    },
+    {
+      "id": "ai-video-creator-lab",
+      "title": "AI Video Creator Lab"
+    },
+    {
+      "id": "cyber-smart-kids",
+      "title": "Cyber Smart Kids"
+    },
+    {
+      "id": "freelance-launchpad-ai",
+      "title": "Freelance Launchpad with AI"
+    },
+    {
+      "id": "data-ai-foundations",
+      "title": "Data & AI Foundations"
+    },
+    {
+      "id": "creative-ai-midjourney",
+      "title": "Creative AI with Midjourney"
+    }
+  ],
+  "events": [
+    "Winter AI Bootcamp",
+    "Robot Soccer Cup",
+    "Parents' AI Evening",
+    "Summer Code Camp 2027"
+  ]
+}

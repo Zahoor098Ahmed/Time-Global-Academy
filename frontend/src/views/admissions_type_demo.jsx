@@ -1,3 +1,4 @@
+import { CmsText } from "../ContentContext.jsx";
 import { FilterSelect, AdmissionTab, SubmissionForm } from "../interactions.jsx";
 
 export default function Page() {
@@ -8,13 +9,13 @@ export default function Page() {
         <div aria-hidden={"true"} className={"pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-brand-orange/15 blur-3xl"} />
         <div className={"relative mx-auto max-w-7xl px-6 py-14 sm:py-16"}>
           <p className={"text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan-ink"}>
-            {"Admissions"}
+            <CmsText id="admissions-type-demo-e5f246635c">{"Admissions"}</CmsText>
           </p>
           <h1 className={"mt-3 max-w-3xl font-heading text-4xl font-extrabold leading-tight sm:text-5xl"}>
-            {"Two easy ways to start"}
+            <CmsText id="admissions-type-demo-08cd286b18">{"Two easy ways to start"}</CmsText>
           </h1>
           <p className={"mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground"}>
-            {"Enrol directly, or try a free demo class first — most families do the demo. No payment is taken online; we confirm your seat before you pay."}
+            <CmsText id="admissions-type-demo-0a3a03a2c0">{"Enrol directly, or try a free demo class first — most families do the demo. No payment is taken online; we confirm your seat before you pay."}</CmsText>
           </p>
         </div>
       </section>
@@ -77,7 +78,7 @@ export default function Page() {
                     </div>
                     <div>
                       <label className={"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"} htmlFor={"demo-mode"}>
-                        {"Preferred mode"}
+                        {"Class format"}
                       </label>
                       <FilterSelect control={"demo-mode"} className={"flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background data-[placeholder]:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 mt-1.5"} />
                     </div>
@@ -117,10 +118,10 @@ export default function Page() {
                   {"1"}
                 </p>
                 <p className={"mt-1 font-heading text-base font-bold"}>
-                  {"Book a free demo"}
+                  <CmsText id="admissions-type-demo-9ba61e7263">{"Book a free demo"}</CmsText>
                 </p>
                 <p className={"mt-1 text-sm leading-relaxed text-muted-foreground"}>
-                  {"Meet an instructor and try the tools before paying anything."}
+                  <CmsText id="admissions-type-demo-9b9dd2ed4b">{"Meet an instructor and try the tools before paying anything."}</CmsText>
                 </p>
               </div>
             </div>
@@ -137,10 +138,10 @@ export default function Page() {
                   {"2"}
                 </p>
                 <p className={"mt-1 font-heading text-base font-bold"}>
-                  {"We confirm your seat"}
+                  <CmsText id="admissions-type-demo-a5f88ccad7">{"We confirm your seat"}</CmsText>
                 </p>
                 <p className={"mt-1 text-sm leading-relaxed text-muted-foreground"}>
-                  {"A short call to match age, level and a timing that fits school."}
+                  <CmsText id="admissions-type-demo-1f61490d2e">{"A short call to match age, level and a timing that fits school."}</CmsText>
                 </p>
               </div>
             </div>
@@ -157,10 +158,10 @@ export default function Page() {
                   {"3"}
                 </p>
                 <p className={"mt-1 font-heading text-base font-bold"}>
-                  {"Pay your way"}
+                  <CmsText id="admissions-type-demo-9bbb01ea33">{"Pay your way"}</CmsText>
                 </p>
                 <p className={"mt-1 text-sm leading-relaxed text-muted-foreground"}>
-                  {"Bank transfer, JazzCash or Easypaisa — full fee or instalments."}
+                  <CmsText id="admissions-type-demo-c81a6ec2c1">{"Bank transfer, JazzCash or Easypaisa — full fee or instalments."}</CmsText>
                 </p>
               </div>
             </div>
@@ -177,19 +178,19 @@ export default function Page() {
                   {"4"}
                 </p>
                 <p className={"mt-1 font-heading text-base font-bold"}>
-                  {"Start learning"}
+                  <CmsText id="admissions-type-demo-02d279ce2f">{"Start learning"}</CmsText>
                 </p>
                 <p className={"mt-1 text-sm leading-relaxed text-muted-foreground"}>
-                  {"Joining details the same day, and a first project in week one."}
+                  <CmsText id="admissions-type-demo-31110fb1cb">{"Joining details the same day, and a first project in week one."}</CmsText>
                 </p>
               </div>
             </div>
             <div className={"rounded-3xl bg-brand-deep p-5 text-brand-on-deep"}>
               <p className={"font-heading text-base font-bold"}>
-                {"Need help choosing?"}
+                <CmsText id="admissions-type-demo-c5dddf9a7a">{"Need help choosing?"}</CmsText>
               </p>
               <p className={"mt-1 text-sm leading-relaxed opacity-80"}>
-                {"Send us your child's age and interests on WhatsApp and we will suggest two courses that fit."}
+                <CmsText id="admissions-type-demo-cf6173d23e">{"Send us your child's age and interests on WhatsApp and we will suggest two courses that fit."}</CmsText>
               </p>
             </div>
           </aside>

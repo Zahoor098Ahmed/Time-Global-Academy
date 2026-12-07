@@ -1,4 +1,6 @@
-import { FAQButton, SiteLink } from "../interactions.jsx";
+import { PublicFaqs } from "../PublicContent.jsx";
+import { CmsText } from "../ContentContext.jsx";
+import { SiteLink } from "../interactions.jsx";
 
 export default function Page() {
   return (
@@ -8,13 +10,13 @@ export default function Page() {
         <div aria-hidden={"true"} className={"pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-brand-orange/15 blur-3xl"} />
         <div className={"relative mx-auto max-w-7xl px-6 py-14 sm:py-16"}>
           <p className={"text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan-ink"}>
-            {"For parents"}
+            <CmsText id="parents-2317ee1df9">{"For parents"}</CmsText>
           </p>
           <h1 className={"mt-3 max-w-3xl font-heading text-4xl font-extrabold leading-tight sm:text-5xl"}>
-            {"Everything you want to ask before enrolling"}
+            <CmsText id="parents-3e2e5e45fe">{"Everything you want to ask before enrolling"}</CmsText>
           </h1>
           <p className={"mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground"}>
-            {"We would rather answer the awkward questions now than have you find out later. Here is how we handle safety, screen time and progress."}
+            <CmsText id="parents-8d5d2bf2dc">{"We would rather answer the awkward questions now than have you find out later. Here is how we handle safety, screen time and progress."}</CmsText>
           </p>
         </div>
       </section>
@@ -30,10 +32,10 @@ export default function Page() {
               </span>
               <div>
                 <h2 className={"font-heading text-base font-bold"}>
-                  {"You will always know what we teach"}
+                  <CmsText id="parents-5cb1477d57">{"You will always know what we teach"}</CmsText>
                 </h2>
                 <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                  {"The full syllabus for every course is published before you enrol — no surprises halfway through a term."}
+                  <CmsText id="parents-52212b2f93">{"The full syllabus for every course is published before you enrol — no surprises halfway through a term."}</CmsText>
                 </p>
               </div>
             </div>
@@ -48,10 +50,10 @@ export default function Page() {
               </span>
               <div>
                 <h2 className={"font-heading text-base font-bold"}>
-                  {"School comes first"}
+                  <CmsText id="parents-29b79e4fd9">{"School comes first"}</CmsText>
                 </h2>
                 <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                  {"Batches run in the evenings and on weekends. Homework is optional and never more than 30 minutes."}
+                  <CmsText id="parents-8877aafc36">{"Batches run in the evenings and on weekends. Homework is optional and never more than 30 minutes."}</CmsText>
                 </p>
               </div>
             </div>
@@ -68,10 +70,10 @@ export default function Page() {
               </span>
               <div>
                 <h2 className={"font-heading text-base font-bold"}>
-                  {"Online or onsite, same standard"}
+                  <CmsText id="parents-59eefcfb4c">{"In-person classes in Karachi"}</CmsText>
                 </h2>
                 <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                  {"The same instructors, the same syllabus and the same small group size, whichever mode you choose."}
+                  <CmsText id="parents-1083b305f8">{"Students attend small-group classes at our Karachi campus and work directly with their instructors."}</CmsText>
                 </p>
               </div>
             </div>
@@ -86,10 +88,10 @@ export default function Page() {
               </span>
               <div>
                 <h2 className={"font-heading text-base font-bold"}>
-                  {"A monthly progress note"}
+                  <CmsText id="parents-fb267ef5a8">{"A monthly progress note"}</CmsText>
                 </h2>
                 <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                  {"Every student gets a dashboard, and parents receive a short written summary from the instructor each month."}
+                  <CmsText id="parents-661313b5e4">{"Every student gets a dashboard, and parents receive a short written summary from the instructor each month."}</CmsText>
                 </p>
               </div>
             </div>
@@ -100,106 +102,25 @@ export default function Page() {
         <div className={"mx-auto max-w-4xl px-4 sm:px-6"}>
           <div className={"mx-auto max-w-2xl text-center "}>
             <p className={"mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan-ink"}>
-              {"Frequently asked"}
+              <CmsText id="parents-0b8a19ed98">{"Frequently asked"}</CmsText>
             </p>
             <h2 className={"font-heading text-3xl font-bold sm:text-4xl"}>
-              {"Questions parents actually ask us"}
+              <CmsText id="parents-6e6f4cebe3">{"Questions parents actually ask us"}</CmsText>
             </h2>
             <p className={"mt-4 text-base leading-relaxed text-muted-foreground"}>
-              {"If yours is not here, message us on WhatsApp and a real person will answer."}
+              <CmsText id="parents-35544b43c0">{"If yours is not here, message us on WhatsApp and a real person will answer."}</CmsText>
             </p>
           </div>
-          <div className={"mt-8 rounded-4xl border border-border bg-card px-5 shadow-soft sm:px-7"} data-orientation={"vertical"}>
-            <div data-state={"closed"} data-orientation={"vertical"} className={"border-b"}>
-              <h3 data-orientation={"vertical"} data-state={"closed"} className={"flex"}>
-                <FAQButton type={"button"} data-orientation={"vertical"} id={"radix-_R_6d9aq_"} className={"flex flex-1 items-center justify-between py-4 transition-all hover:underline [&[data-state=open]>svg]:rotate-180 text-start text-sm font-semibold sm:text-base"}>
-                  {"What age should my child start learning AI?"}
-                  <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-chevron-down h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200"}>
-                    <path d={"m6 9 6 6 6-6"} />
-                  </svg>
-                </FAQButton>
-              </h3>
-            </div>
-            <div data-state={"closed"} data-orientation={"vertical"} className={"border-b"}>
-              <h3 data-orientation={"vertical"} data-state={"closed"} className={"flex"}>
-                <FAQButton type={"button"} data-orientation={"vertical"} id={"radix-_R_ad9aq_"} className={"flex flex-1 items-center justify-between py-4 transition-all hover:underline [&[data-state=open]>svg]:rotate-180 text-start text-sm font-semibold sm:text-base"}>
-                  {"Is it safe for my child to use AI tools?"}
-                  <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-chevron-down h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200"}>
-                    <path d={"m6 9 6 6 6-6"} />
-                  </svg>
-                </FAQButton>
-              </h3>
-            </div>
-            <div data-state={"closed"} data-orientation={"vertical"} className={"border-b"}>
-              <h3 data-orientation={"vertical"} data-state={"closed"} className={"flex"}>
-                <FAQButton type={"button"} data-orientation={"vertical"} id={"radix-_R_ed9aq_"} className={"flex flex-1 items-center justify-between py-4 transition-all hover:underline [&[data-state=open]>svg]:rotate-180 text-start text-sm font-semibold sm:text-base"}>
-                  {"How much screen time is involved?"}
-                  <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-chevron-down h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200"}>
-                    <path d={"m6 9 6 6 6-6"} />
-                  </svg>
-                </FAQButton>
-              </h3>
-            </div>
-            <div data-state={"closed"} data-orientation={"vertical"} className={"border-b"}>
-              <h3 data-orientation={"vertical"} data-state={"closed"} className={"flex"}>
-                <FAQButton type={"button"} data-orientation={"vertical"} id={"radix-_R_id9aq_"} className={"flex flex-1 items-center justify-between py-4 transition-all hover:underline [&[data-state=open]>svg]:rotate-180 text-start text-sm font-semibold sm:text-base"}>
-                  {"How do I see my child's progress?"}
-                  <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-chevron-down h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200"}>
-                    <path d={"m6 9 6 6 6-6"} />
-                  </svg>
-                </FAQButton>
-              </h3>
-            </div>
-            <div data-state={"closed"} data-orientation={"vertical"} className={"border-b"}>
-              <h3 data-orientation={"vertical"} data-state={"closed"} className={"flex"}>
-                <FAQButton type={"button"} data-orientation={"vertical"} id={"radix-_R_md9aq_"} className={"flex flex-1 items-center justify-between py-4 transition-all hover:underline [&[data-state=open]>svg]:rotate-180 text-start text-sm font-semibold sm:text-base"}>
-                  {"Do you offer online and onsite classes?"}
-                  <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-chevron-down h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200"}>
-                    <path d={"m6 9 6 6 6-6"} />
-                  </svg>
-                </FAQButton>
-              </h3>
-            </div>
-            <div data-state={"closed"} data-orientation={"vertical"} className={"border-b"}>
-              <h3 data-orientation={"vertical"} data-state={"closed"} className={"flex"}>
-                <FAQButton type={"button"} data-orientation={"vertical"} id={"radix-_R_qd9aq_"} className={"flex flex-1 items-center justify-between py-4 transition-all hover:underline [&[data-state=open]>svg]:rotate-180 text-start text-sm font-semibold sm:text-base"}>
-                  {"What if my child misses a class?"}
-                  <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-chevron-down h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200"}>
-                    <path d={"m6 9 6 6 6-6"} />
-                  </svg>
-                </FAQButton>
-              </h3>
-            </div>
-            <div data-state={"closed"} data-orientation={"vertical"} className={"border-b"}>
-              <h3 data-orientation={"vertical"} data-state={"closed"} className={"flex"}>
-                <FAQButton type={"button"} data-orientation={"vertical"} id={"radix-_R_ud9aq_"} className={"flex flex-1 items-center justify-between py-4 transition-all hover:underline [&[data-state=open]>svg]:rotate-180 text-start text-sm font-semibold sm:text-base"}>
-                  {"Are the certificates recognised?"}
-                  <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-chevron-down h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200"}>
-                    <path d={"m6 9 6 6 6-6"} />
-                  </svg>
-                </FAQButton>
-              </h3>
-            </div>
-            <div data-state={"closed"} data-orientation={"vertical"} className={"border-b"}>
-              <h3 data-orientation={"vertical"} data-state={"closed"} className={"flex"}>
-                <FAQButton type={"button"} data-orientation={"vertical"} id={"radix-_R_12d9aq_"} className={"flex flex-1 items-center justify-between py-4 transition-all hover:underline [&[data-state=open]>svg]:rotate-180 text-start text-sm font-semibold sm:text-base"}>
-                  {"Can we pay in instalments?"}
-                  <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-chevron-down h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200"}>
-                    <path d={"m6 9 6 6 6-6"} />
-                  </svg>
-                </FAQButton>
-              </h3>
-            </div>
-          </div>
+          <PublicFaqs />
         </div>
       </section>
       <section className={"mx-auto max-w-7xl px-4 py-14 sm:px-6"}>
         <div className={"rounded-4xl bg-brand-deep p-7 text-brand-on-deep sm:p-10"}>
           <h2 className={"font-heading text-2xl font-extrabold sm:text-3xl"}>
-            {"Sit in on a class before you decide"}
+            <CmsText id="parents-e42761d5c8">{"Sit in on a class before you decide"}</CmsText>
           </h2>
           <p className={"mt-3 max-w-2xl text-sm leading-relaxed opacity-80 sm:text-base"}>
-            {"Book a free 45-minute demo. You can watch the whole session, ask the instructor anything, and leave without paying a rupee."}
+            <CmsText id="parents-3d1f54aaad">{"Book a free 45-minute demo. You can watch the whole session, ask the instructor anything, and leave without paying a rupee."}</CmsText>
           </p>
           <div className={"mt-6 flex flex-wrap gap-3"}>
             <SiteLink className={"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 shadow h-9 px-4 py-2 rounded-full bg-brand-orange text-brand-orange-ink hover:bg-brand-orange/90"} href={"/admissions?type=demo"}>

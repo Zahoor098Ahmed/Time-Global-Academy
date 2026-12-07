@@ -1,6 +1,5 @@
 import { createHash, randomBytes, randomInt, scrypt as deriveKey, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
-import { ObjectId } from 'mongodb';
 import nodemailer from 'nodemailer';
 import { badRequest, emailAddress } from './validation.js';
 
@@ -14,7 +13,7 @@ function cookieValue(req, name) {
   return req.headers.cookie?.split(';').map(part => part.trim()).find(part => part.startsWith(name + '='))?.slice(name.length + 1);
 }
 
-async function passwordRecord(password) {
+export async function passwordRecord(password) {
   if (typeof password !== 'string' || password.length < 8 || password.length > 128) {
     throw badRequest('Use a password with 8 to 128 characters.');
   }
@@ -25,7 +24,6 @@ async function passwordRecord(password) {
 export function attachAuth(app, database, frontendOrigin) {
   const users = database.collection('users');
   const sessions = database.collection('sessions');
-  const registrations = database.collection('pending_registrations');
   const cookie = { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/' };
   const googleId = process.env.GOOGLE_CLIENT_ID;
   const googleSecret = process.env.GOOGLE_CLIENT_SECRET;
@@ -33,130 +31,177 @@ export function attachAuth(app, database, frontendOrigin) {
   const googleEnabled = Boolean(googleId && googleSecret && googleCallback);
   const mailer = process.env.SMTP_URL && process.env.MAIL_FROM ? nodemailer.createTransport(process.env.SMTP_URL) : null;
 
-  async function startSession(res, userId) {
+  function trainerTab(req, realm) {
+    if (realm !== 'trainer') return undefined;
+    const slot = req.get('X-Trainer-Tab');
+    if (slot !== undefined && !/^[a-f0-9]{32}$/.test(slot)) throw badRequest('Invalid trainer tab.');
+    return slot;
+  }
+  const cookieName = (realm, slot) => realm === 'trainer' && slot
+    ? 'tga_trainer_' + slot : ({ admin: 'tga_admin', trainer: 'tga_trainer', member: 'tga_session' })[realm];
+  const sessionScope = (realm, slot) => {
+    if (realm === 'member') return { $or: [{ realm }, { realm: { $exists: false } }] };
+    if (realm === 'trainer') return { realm, trainerTab: slot ?? { $exists: false } };
+    return { realm };
+  };
+
+  async function startSession(res, userId, realm = 'member', passwordVersion = 0, slot) {
     const token = freshToken();
-    await sessions.insertOne({ _id: hash(token), userId, expiresAt: new Date(Date.now() + sessionAge) });
-    res.cookie('tga_session', token, { ...cookie, maxAge: sessionAge });
+    await sessions.insertOne({ _id: hash(token), userId, realm, passwordVersion, ...(slot ? { trainerTab: slot } : {}), expiresAt: new Date(Date.now() + sessionAge) });
+    res.cookie(cookieName(realm, slot), token, { ...cookie, maxAge: sessionAge });
   }
 
   app.get('/api/auth/config', (_, res) => res.json({ google: googleEnabled, passwordReset: Boolean(mailer) }));
 
-  async function createUser(res, record) {
-    const { email, name, salt, passwordHash } = record;
-    const user = { _id: new ObjectId(), email, name, salt, passwordHash, createdAt: new Date() };
+  app.post('/api/auth/register', async (req, res) => {
+    const email = emailAddress(req.body?.email);
+    const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
+    if (!name || name.length > 120) throw badRequest('Enter a valid name.');
+    const credentials = await passwordRecord(req.body?.password);
     try {
-      await users.insertOne(user);
+      const { insertedId } = await users.insertOne({ email, name, ...credentials, role: 'member', createdAt: new Date() });
+      await startSession(res, insertedId);
+      res.status(201).json({ user: { name, email, role: 'member' } });
     } catch (error) {
       if (error.code === 11000) throw Object.assign(new Error('An account already exists for this email.'), { status: 409 });
       throw error;
     }
-    await startSession(res, user._id);
-    res.status(201).json({ user: { name, email } });
-  }
-
-  async function sendRegistrationCode(challenge, record) {
-    const code = String(randomInt(100000, 1000000));
-    await registrations.updateOne({ _id: challenge }, { $set: {
-      ...record, codeHash: hash(challenge + code), expiresAt: new Date(Date.now() + 10 * 60 * 1000),
-      attempts: 0, sentAt: new Date(),
-    } }, { upsert: true });
-    await mailer.sendMail({
-      from: process.env.MAIL_FROM, to: record.email,
-      subject: 'Verify your Time Global Academy account',
-      text: 'Your verification code is ' + code + '. It expires in 10 minutes.',
-    });
-  }
-
-  app.post('/api/auth/register', async (req, res) => {
-    const email = emailAddress(req.body?.email);
-    const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
-    if (!name || name.length > 120) throw badRequest('Enter your name.');
-    const credentials = await passwordRecord(req.body?.password);
-    const record = { email, name, ...credentials };
-    if (!mailer) return createUser(res, record);
-    if (await users.findOne({ email }, { projection: { _id: 1 } })) {
-      throw Object.assign(new Error('An account already exists for this email.'), { status: 409 });
-    }
-    const challenge = freshToken();
-    await sendRegistrationCode(challenge, record);
-    res.status(202).json({ challenge });
   });
 
-  app.post('/api/auth/verify-registration', async (req, res) => {
-    const { challenge, code } = req.body || {};
-    if (typeof challenge !== 'string' || !/^[\w-]{43}$/.test(challenge) || typeof code !== 'string' || !/^\d{6}$/.test(code)) {
-      throw badRequest('Enter the six-digit verification code.');
-    }
-    const active = { _id: challenge, expiresAt: { $gt: new Date() }, attempts: { $lt: 5 } };
-    const registration = await registrations.findOneAndDelete({ ...active, codeHash: hash(challenge + code) });
-    if (!registration) {
-      await registrations.updateOne(active, { $inc: { attempts: 1 } });
-      throw badRequest('The code is incorrect or expired. Request a new code if needed.');
-    }
-    await createUser(res, registration);
-  });
+  const roleOf = user => ['admin', 'trainer'].includes(user?.role) ? user.role : 'member';
 
-  app.post('/api/auth/resend-registration', async (req, res) => {
-    const { challenge } = req.body || {};
-    if (!mailer || typeof challenge !== 'string' || !/^[\w-]{43}$/.test(challenge)) throw badRequest('Start a new registration.');
-    const record = await registrations.findOneAndUpdate(
-      { _id: challenge, expiresAt: { $gt: new Date() }, sentAt: { $lte: new Date(Date.now() - 30000) } },
-      { $set: { sentAt: new Date() } },
-    );
-    if (!record) throw badRequest('Wait 30 seconds between requests or start a new registration.');
-    const { email, name, salt, passwordHash } = record;
-    await sendRegistrationCode(challenge, { email, name, salt, passwordHash });
-    res.json({ ok: true });
-  });
-
-  app.post('/api/auth/login', async (req, res) => {
+  const login = realm => async (req, res) => {
     const email = emailAddress(req.body?.email);
     const password = req.body?.password;
     if (typeof password !== 'string' || password.length > 128) throw invalidLogin();
     const user = await users.findOne({ email });
     const candidate = await scrypt(password, user?.salt || 'dummy-salt-for-nonexistent-user', 64);
-    if (!user?.passwordHash || !timingSafeEqual(candidate, Buffer.from(user.passwordHash, 'hex'))) throw invalidLogin();
-    await startSession(res, user._id);
-    res.json({ user: { name: user.name, email } });
-  });
+    const expected = Buffer.from(user?.passwordHash || '', 'hex');
+    if (expected.length !== candidate.length || !timingSafeEqual(candidate, expected) || roleOf(user) !== realm) throw invalidLogin();
+    await startSession(res, user._id, realm, user.passwordVersion, trainerTab(req, realm));
+    res.json({ user: { name: user.name, email, role: realm } });
+  };
+  app.post('/api/auth/login', login('member'));
+  app.post('/api/auth/admin/login', login('admin'));
+  app.post('/api/auth/trainer/login', login('trainer'));
 
-  app.get('/api/auth/me', async (req, res) => {
-    const token = cookieValue(req, 'tga_session');
-    const session = token && await sessions.findOne({ _id: hash(token), expiresAt: { $gt: new Date() } });
-    const user = session && await users.findOne({ _id: session.userId }, { projection: { name: 1, email: 1 } });
-    res.set('Cache-Control', 'no-store').json({ user: user ? { name: user.name, email: user.email } : null });
-  });
+  async function currentUser(req, realm = 'member') {
+    const slot = trainerTab(req, realm);
+    const token = cookieValue(req, cookieName(realm, slot));
+    const scope = sessionScope(realm, slot);
+    const session = token && await sessions.findOne({ _id: hash(token), ...scope, expiresAt: { $gt: new Date() } });
+    const user = session && await users.findOne({ _id: session.userId }, { projection: { name: 1, email: 1, role: 1, honorific: 1, passwordVersion: 1, mustChangePassword: 1 } });
+    if (!user || roleOf(user) !== realm) return null;
+    if (realm === 'trainer' && (user.passwordVersion ?? 0) !== (session.passwordVersion ?? 0)) return null;
+    return user;
+  }
 
-  app.post('/api/auth/logout', async (req, res) => {
-    const token = cookieValue(req, 'tga_session');
-    if (token) await sessions.deleteOne({ _id: hash(token) });
-    res.clearCookie('tga_session', cookie).json({ ok: true });
+  const profile = realm => async (req, res) => {
+    const user = await currentUser(req, realm);
+    res.set('Cache-Control', 'no-store').json({ user: user ? { name: user.name, email: user.email, role: realm } : null });
+  };
+  const logout = realm => async (req, res) => {
+    const slot = trainerTab(req, realm);
+    const name = cookieName(realm, slot);
+    const token = cookieValue(req, name);
+    if (token) {
+      const scope = sessionScope(realm, slot);
+      await sessions.deleteOne({ _id: hash(token), ...scope });
+    }
+    res.clearCookie(name, cookie).json({ ok: true });
+  };
+  app.get('/api/auth/me', profile('member'));
+  app.get('/api/auth/admin/me', profile('admin'));
+  app.get('/api/auth/trainer/me', profile('trainer'));
+  app.post('/api/auth/logout', logout('member'));
+  app.post('/api/auth/admin/logout', logout('admin'));
+  app.post('/api/auth/trainer/logout', logout('trainer'));
+
+  const resetError = () => badRequest('The verification code is incorrect, expired, or has been used.');
+  const resetFields = { resetCode: '', resetGrant: '', resetHash: '', resetExpiresAt: '' };
+
+  app.post('/api/auth/trainer/change-password', async (req, res) => {
+    const trainer = await currentUser(req, 'trainer');
+    if (!trainer) throw invalidLogin();
+    if (!trainer.mustChangePassword) throw badRequest('Your initial password has already been changed.');
+    const user = await users.findOne({ _id: trainer._id, role: 'trainer' });
+    if (!user?.salt) throw invalidLogin();
+    const password = req.body?.password;
+    const credentials = await passwordRecord(password);
+    const previous = await scrypt(password, user.salt, 64);
+    if (previous.toString('hex') === user.passwordHash) throw badRequest('Choose a different password from your temporary password.');
+    const saved = await users.findOneAndUpdate({
+      _id: trainer._id, role: 'trainer', passwordHash: user.passwordHash, mustChangePassword: true,
+      passwordVersion: trainer.passwordVersion ?? { $in: [null, 0] },
+    }, {
+      $set: { ...credentials, mustChangePassword: false }, $inc: { passwordVersion: 1 }, $unset: resetFields,
+    }, { returnDocument: 'after', projection: { passwordVersion: 1 } });
+    if (!saved) throw invalidLogin();
+    await startSession(res, trainer._id, 'trainer', saved.passwordVersion, trainerTab(req, 'trainer'));
+    res.json({ ok: true });
   });
 
   app.post('/api/auth/forgot-password', async (req, res) => {
     const email = emailAddress(req.body?.email);
     if (!mailer) throw Object.assign(new Error('Password reset email is currently unavailable.'), { status: 503 });
-    const token = freshToken();
-    const user = await users.findOneAndUpdate({ email }, { $set: {
-      resetHash: hash(token), resetExpiresAt: new Date(Date.now() + 30 * 60 * 1000),
-    } });
+    const challenge = freshToken();
+    const code = String(randomInt(100000, 1000000));
+    const now = Date.now();
+    const codeRecord = {
+      challenge: hash(challenge), digest: hash(challenge + code),
+      sentAt: new Date(now), expiresAt: new Date(now + 10 * 60 * 1000), attempts: 0,
+    };
+    const user = await users.findOneAndUpdate({
+      email,
+      role: { $ne: 'trainer' },
+      $or: [{ 'resetCode.sentAt': { $exists: false } }, { 'resetCode.sentAt': { $lte: new Date(now - 60000) } }],
+    }, { $set: { resetCode: codeRecord } });
     if (user) {
-      const link = new URL('/reset-password', frontendOrigin);
-      link.searchParams.set('token', token);
-      await mailer.sendMail({ from: process.env.MAIL_FROM, to: email, subject: 'Reset your Time Global Academy password', text: 'Reset your password using this link. It expires in 30 minutes.\n\n' + link.href });
+      try {
+        await mailer.sendMail({
+          from: process.env.MAIL_FROM, to: email,
+          subject: 'Time Global Academy password reset code',
+          text: 'Your password reset code is ' + code + '. It expires in 10 minutes and can only be used once.',
+        });
+      } catch (error) {
+        await users.updateOne({ _id: user._id, 'resetCode.challenge': codeRecord.challenge }, { $unset: { resetCode: '' } });
+        console.error('Password reset email delivery failed:', error.code || error.name);
+      }
     }
-    res.json({ ok: true });
+    res.set('Cache-Control', 'no-store').json({ challenge });
+  });
+
+  app.post('/api/auth/verify-reset-code', async (req, res) => {
+    const { challenge, code } = req.body || {};
+    if (typeof challenge !== 'string' || !/^[\w-]{43}$/.test(challenge) || typeof code !== 'string' || !/^\d{6}$/.test(code)) {
+      throw badRequest('Enter the six-digit verification code.');
+    }
+    const active = {
+      role: { $ne: 'trainer' },
+      'resetCode.challenge': hash(challenge), 'resetCode.expiresAt': { $gt: new Date() },
+      'resetCode.attempts': { $lt: 5 }, 'resetCode.used': { $ne: true },
+    };
+    const grant = freshToken();
+    const verified = await users.updateOne({ ...active, 'resetCode.digest': hash(challenge + code) }, {
+      $set: { 'resetCode.used': true, resetGrant: { digest: hash(grant), expiresAt: new Date(Date.now() + 10 * 60 * 1000) } },
+      $unset: { 'resetCode.digest': '' },
+    });
+    if (!verified.matchedCount) {
+      await users.updateOne(active, { $inc: { 'resetCode.attempts': 1 } });
+      throw resetError();
+    }
+    res.set('Cache-Control', 'no-store').json({ grant });
   });
 
   app.post('/api/auth/reset-password', async (req, res) => {
-    const token = req.body?.token;
-    if (typeof token !== 'string' || !/^[\w-]{43}$/.test(token)) throw badRequest('This password reset link is invalid or expired.');
+    const grant = req.body?.grant;
+    if (typeof grant !== 'string' || !/^[\w-]{43}$/.test(grant)) throw resetError();
     const credentials = await passwordRecord(req.body?.password);
     const user = await users.findOneAndUpdate(
-      { resetHash: hash(token), resetExpiresAt: { $gt: new Date() } },
-      { $set: credentials, $unset: { resetHash: '', resetExpiresAt: '' } },
+      { role: { $ne: 'trainer' }, 'resetGrant.digest': hash(grant), 'resetGrant.expiresAt': { $gt: new Date() } },
+      { $set: credentials, $unset: resetFields },
     );
-    if (!user) throw badRequest('This password reset link is invalid or expired.');
+    if (!user) throw resetError();
     await sessions.deleteMany({ userId: user._id });
     res.json({ ok: true });
   });
@@ -196,16 +241,13 @@ export function attachAuth(app, database, frontendOrigin) {
       const profile = await response.json();
       if (!profile.email_verified || typeof profile.sub !== 'string') return redirectError();
       const email = emailAddress(profile.email);
-      const name = typeof profile.name === 'string' ? profile.name.slice(0, 120) : email;
-      const user = await users.findOneAndUpdate(
-        { email, googleSubject: profile.sub },
-        { $setOnInsert: { email, name, googleSubject: profile.sub, createdAt: new Date() } },
-        { upsert: true, returnDocument: 'after' },
-      );
+      const user = await users.findOne({ email, googleSubject: profile.sub });
+      if (!user || roleOf(user) !== 'member') return redirectError();
       await startSession(res, user._id);
       return res.redirect(new URL('/account', frontendOrigin).href);
     } catch {
       return redirectError();
     }
   });
+  return currentUser;
 }

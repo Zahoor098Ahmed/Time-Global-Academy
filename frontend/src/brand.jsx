@@ -1,8 +1,11 @@
+import { useSettings } from './ContentContext';
 import { Copy, SiteLink, ThemeButton } from "./preferences.jsx";
 
 export function Brand({ onClick }) {
+  const { name } = useSettings();
+  const parts = name.match(/^(.*\s)(\S+)$/);
   return (
-    <SiteLink aria-label={"Time Global Academy home"} className={"shrink-0"} href="/" onClick={onClick}>
+    <SiteLink aria-label={name + " home"} className={"shrink-0"} href="/" onClick={onClick}>
             <span className={"academy-brand inline-flex items-center gap-2.5 "}>
               <span className={"academy-brand-icon grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-primary shadow-soft dark:bg-brand-cyan"}>
                 <svg viewBox={"0 0 24 24"} className={"h-5 w-5 text-brand-cyan dark:text-primary-foreground"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.1"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
@@ -12,9 +15,9 @@ export function Brand({ onClick }) {
               </span>
               <span className={"leading-tight"}>
                 <span className={"academy-brand-name block font-heading text-[15px] font-bold"}>
-                  {"Time Global "}
+                  {parts?.[1]}
                   <span className={"text-brand-cyan-ink dark:text-brand-cyan"}>
-                    {"Academy"}
+                    {parts?.[2] || name}
                   </span>
                 </span>
                 <span className={"academy-brand-caption block text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground"}>

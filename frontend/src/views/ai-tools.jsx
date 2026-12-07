@@ -1,3 +1,4 @@
+import { CmsText } from "../ContentContext.jsx";
 import { SiteLink } from "../interactions.jsx";
 
 export default function Page() {
@@ -8,41 +9,42 @@ export default function Page() {
         <div aria-hidden={"true"} className={"pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-brand-orange/15 blur-3xl"} />
         <div className={"relative mx-auto max-w-7xl px-6 py-14 sm:py-16"}>
           <p className={"text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan-ink"}>
-            {"AI learning hub"}
+            <CmsText id="ai-tools-4c34a419e9">{"AI learning hub"}</CmsText>
           </p>
           <h1 className={"mt-3 max-w-3xl font-heading text-4xl font-extrabold leading-tight sm:text-5xl"}>
-            {"The tools everyone is talking about, explained honestly"}
+            <CmsText id="ai-tools-e88d9290f4">{"AI tools for learning and creative projects"}</CmsText>
           </h1>
           <p className={"mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground"}>
-            {"We teach these tools in class, so here is what each one actually does, how to use it safely, and a small activity to try at home."}
+            <CmsText id="ai-tools-4fd5a2874a">{"Explore the tools used in academy projects, with practical exercises and guidance on responsible use."}</CmsText>
           </p>
         </div>
       </section>
       <section className={"mx-auto max-w-7xl px-4 py-12 sm:px-6"}>
         <div className={"grid gap-5 sm:grid-cols-2 lg:grid-cols-3"}>
           <div className={"h-full"}>
-            <div className={"flex h-full flex-col rounded-4xl border border-border bg-card p-6 shadow-soft"}>
-              <div className={"flex items-start justify-between gap-3"}>
+            <div data-tool-family="text" className={"academy-tool-card flex h-full flex-col rounded-4xl border border-border bg-card shadow-soft"}>
+              <div className="academy-tool-art"><img src="/images/ai-tools/chatgpt.svg" alt="" width="56" height="56" loading="lazy" /></div>
+              <div className="academy-tool-heading">
                 <h2 className={"font-heading text-lg font-bold"}>
-                  {"ChatGPT"}
+                  <CmsText id="ai-tools-495265260f">{"ChatGPT"}</CmsText>
                 </h2>
-                <div className={"inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent shadow shrink-0 rounded-full bg-brand-cyan/15 text-brand-cyan-ink hover:bg-brand-cyan/20"}>
+                <div className="academy-tool-category">
                   {"Text & thinking"}
                 </div>
               </div>
               <p className={"mt-3 text-sm leading-relaxed text-muted-foreground"}>
-                {"A chat assistant that answers questions, explains ideas and helps you plan."}
+                <CmsText id="ai-tools-2a87d064b3">{"Explore ideas, ask follow-up questions and practise explaining concepts in your own words."}</CmsText>
               </p>
-              <div className={"mt-4 rounded-2xl bg-secondary p-4"}>
+              <div className={"academy-tool-safety mt-4 rounded-2xl p-4"}>
                 <p className={"flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground"}>
                   <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-shield-check h-3.5 w-3.5"}>
                     <path d={"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"} />
                     <path d={"m9 12 2 2 4-4"} />
                   </svg>
-                  {" Stay safe"}
+                  {" Responsible use"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Use a school account or a parent's account, never share your full name, address or photos, and check every answer with a teacher or book."}
+                  <CmsText id="ai-tools-3d0c3cbb72">{"Keep personal information private and verify answers with class materials."}</CmsText>
                 </p>
               </div>
               <div className={"mt-auto pt-4"}>
@@ -54,37 +56,38 @@ export default function Page() {
                     <path d={"M4 17v2"} />
                     <path d={"M5 18H3"} />
                   </svg>
-                  {" Try this"}
+                  {" Practice activity"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Ask it to explain photosynthesis as a football match, then ask it two quiz questions."}
+                  <CmsText id="ai-tools-e6ac81fc3d">{"Ask for two explanations of photosynthesis and compare them with your textbook."}</CmsText>
                 </p>
               </div>
             </div>
           </div>
           <div className={"h-full"}>
-            <div className={"flex h-full flex-col rounded-4xl border border-border bg-card p-6 shadow-soft"}>
-              <div className={"flex items-start justify-between gap-3"}>
+            <div data-tool-family="text" className={"academy-tool-card flex h-full flex-col rounded-4xl border border-border bg-card shadow-soft"}>
+              <div className="academy-tool-art"><img src="/images/ai-tools/claude.svg" alt="" width="56" height="56" loading="lazy" /></div>
+              <div className="academy-tool-heading">
                 <h2 className={"font-heading text-lg font-bold"}>
-                  {"Claude"}
+                  <CmsText id="ai-tools-f60dab43e9">{"Claude"}</CmsText>
                 </h2>
-                <div className={"inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent shadow shrink-0 rounded-full bg-brand-orange/15 text-brand-orange hover:bg-brand-orange/20"}>
+                <div className="academy-tool-category">
                   {"Reading & writing"}
                 </div>
               </div>
               <p className={"mt-3 text-sm leading-relaxed text-muted-foreground"}>
-                {"An assistant that is especially good at reading long documents and writing clearly."}
+                <CmsText id="ai-tools-9894ed1433">{"Summarise reading material, organise notes and revise drafts."}</CmsText>
               </p>
-              <div className={"mt-4 rounded-2xl bg-secondary p-4"}>
+              <div className={"academy-tool-safety mt-4 rounded-2xl p-4"}>
                 <p className={"flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground"}>
                   <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-shield-check h-3.5 w-3.5"}>
                     <path d={"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"} />
                     <path d={"m9 12 2 2 4-4"} />
                   </svg>
-                  {" Stay safe"}
+                  {" Responsible use"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Paste only your own work or public text — never a friend's private document or anything with personal details."}
+                  <CmsText id="ai-tools-4e9fd2812f">{"Share public material or work you have permission to upload."}</CmsText>
                 </p>
               </div>
               <div className={"mt-auto pt-4"}>
@@ -96,37 +99,38 @@ export default function Page() {
                     <path d={"M4 17v2"} />
                     <path d={"M5 18H3"} />
                   </svg>
-                  {" Try this"}
+                  {" Practice activity"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Upload a short article and ask for a five-line summary, then rewrite it in your own words."}
+                  <CmsText id="ai-tools-1582054a2f">{"Summarise a public article in five points, then check each point against the source."}</CmsText>
                 </p>
               </div>
             </div>
           </div>
           <div className={"h-full"}>
-            <div className={"flex h-full flex-col rounded-4xl border border-border bg-card p-6 shadow-soft"}>
-              <div className={"flex items-start justify-between gap-3"}>
+            <div data-tool-family="text" className={"academy-tool-card flex h-full flex-col rounded-4xl border border-border bg-card shadow-soft"}>
+              <div className="academy-tool-art"><img src="/images/ai-tools/gemini.svg" alt="" width="56" height="56" loading="lazy" /></div>
+              <div className="academy-tool-heading">
                 <h2 className={"font-heading text-lg font-bold"}>
-                  {"Gemini"}
+                  <CmsText id="ai-tools-ddba2c9277">{"Gemini"}</CmsText>
                 </h2>
-                <div className={"inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent shadow shrink-0 rounded-full bg-brand-cyan/15 text-brand-cyan-ink hover:bg-brand-cyan/20"}>
+                <div className="academy-tool-category">
                   {"Search & images"}
                 </div>
               </div>
               <p className={"mt-3 text-sm leading-relaxed text-muted-foreground"}>
-                {"Google's AI assistant, connected to search, so it can help with current information."}
+                <CmsText id="ai-tools-1e3f5ca5d2">{"Explore research questions and organise findings for a class project."}</CmsText>
               </p>
-              <div className={"mt-4 rounded-2xl bg-secondary p-4"}>
+              <div className={"academy-tool-safety mt-4 rounded-2xl p-4"}>
                 <p className={"flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground"}>
                   <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-shield-check h-3.5 w-3.5"}>
                     <path d={"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"} />
                     <path d={"m9 12 2 2 4-4"} />
                   </svg>
-                  {" Stay safe"}
+                  {" Responsible use"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Turn on the family's safe-search settings, and treat answers about news as a starting point to verify."}
+                  <CmsText id="ai-tools-eed76f2f64">{"Open the original sources and check their dates before using a claim."}</CmsText>
                 </p>
               </div>
               <div className={"mt-auto pt-4"}>
@@ -138,37 +142,38 @@ export default function Page() {
                     <path d={"M4 17v2"} />
                     <path d={"M5 18H3"} />
                   </svg>
-                  {" Try this"}
+                  {" Practice activity"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Compare three sources about the same science news story and spot where they disagree."}
+                  <CmsText id="ai-tools-5a2ae246d5">{"Compare three sources on a science topic and identify where their findings differ."}</CmsText>
                 </p>
               </div>
             </div>
           </div>
           <div className={"h-full"}>
-            <div className={"flex h-full flex-col rounded-4xl border border-border bg-card p-6 shadow-soft"}>
-              <div className={"flex items-start justify-between gap-3"}>
+            <div data-tool-family="creative" className={"academy-tool-card flex h-full flex-col rounded-4xl border border-border bg-card shadow-soft"}>
+              <div className="academy-tool-art"><img src="/images/ai-tools/canva.svg" alt="" width="56" height="56" loading="lazy" /></div>
+              <div className="academy-tool-heading">
                 <h2 className={"font-heading text-lg font-bold"}>
-                  {"Canva AI"}
+                  <CmsText id="ai-tools-003acf207c">{"Canva AI"}</CmsText>
                 </h2>
-                <div className={"inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent shadow shrink-0 rounded-full bg-brand-orange/15 text-brand-orange hover:bg-brand-orange/20"}>
+                <div className="academy-tool-category">
                   {"Design"}
                 </div>
               </div>
               <p className={"mt-3 text-sm leading-relaxed text-muted-foreground"}>
-                {"Design tools with AI helpers for backgrounds, text ideas and removing objects."}
+                <CmsText id="ai-tools-4d9befc7ec">{"Create posters, presentations and other visuals with AI-assisted design tools."}</CmsText>
               </p>
-              <div className={"mt-4 rounded-2xl bg-secondary p-4"}>
+              <div className={"academy-tool-safety mt-4 rounded-2xl p-4"}>
                 <p className={"flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground"}>
                   <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-shield-check h-3.5 w-3.5"}>
                     <path d={"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"} />
                     <path d={"m9 12 2 2 4-4"} />
                   </svg>
-                  {" Stay safe"}
+                  {" Responsible use"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Use your own photos or free stock, and give credit when you use someone else's image."}
+                  <CmsText id="ai-tools-7d334475d8">{"Use images you own or have permission to reuse, and follow their attribution terms."}</CmsText>
                 </p>
               </div>
               <div className={"mt-auto pt-4"}>
@@ -180,37 +185,38 @@ export default function Page() {
                     <path d={"M4 17v2"} />
                     <path d={"M5 18H3"} />
                   </svg>
-                  {" Try this"}
+                  {" Practice activity"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Design a poster for a school event using an AI background and your own headline."}
+                  <CmsText id="ai-tools-3f21ed9408">{"Design a school event poster using a generated background and your own headline."}</CmsText>
                 </p>
               </div>
             </div>
           </div>
           <div className={"h-full"}>
-            <div className={"flex h-full flex-col rounded-4xl border border-border bg-card p-6 shadow-soft"}>
-              <div className={"flex items-start justify-between gap-3"}>
+            <div data-tool-family="creative" className={"academy-tool-card flex h-full flex-col rounded-4xl border border-border bg-card shadow-soft"}>
+              <div className="academy-tool-art"><img src="/images/ai-tools/midjourney.svg" alt="" width="56" height="56" loading="lazy" /></div>
+              <div className="academy-tool-heading">
                 <h2 className={"font-heading text-lg font-bold"}>
-                  {"Midjourney"}
+                  <CmsText id="ai-tools-4506f248e8">{"Midjourney"}</CmsText>
                 </h2>
-                <div className={"inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent shadow shrink-0 rounded-full bg-brand-cyan/15 text-brand-cyan-ink hover:bg-brand-cyan/20"}>
+                <div className="academy-tool-category">
                   {"AI art"}
                 </div>
               </div>
               <p className={"mt-3 text-sm leading-relaxed text-muted-foreground"}>
-                {"Creates images from a written description — style, lighting and mood all come from your words."}
+                <CmsText id="ai-tools-2c66745445">{"Generate images from prompts and explore how wording affects composition and style."}</CmsText>
               </p>
-              <div className={"mt-4 rounded-2xl bg-secondary p-4"}>
+              <div className={"academy-tool-safety mt-4 rounded-2xl p-4"}>
                 <p className={"flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground"}>
                   <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-shield-check h-3.5 w-3.5"}>
                     <path d={"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"} />
                     <path d={"m9 12 2 2 4-4"} />
                   </svg>
-                  {" Stay safe"}
+                  {" Responsible use"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Always with a parent or teacher nearby, and never generate images of real people without permission."}
+                  <CmsText id="ai-tools-460b32320d">{"Use with instructor guidance and get permission before depicting an identifiable person."}</CmsText>
                 </p>
               </div>
               <div className={"mt-auto pt-4"}>
@@ -222,37 +228,38 @@ export default function Page() {
                     <path d={"M4 17v2"} />
                     <path d={"M5 18H3"} />
                   </svg>
-                  {" Try this"}
+                  {" Practice activity"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Write three prompts for the same scene and compare how each one changes the mood."}
+                  <CmsText id="ai-tools-6565801743">{"Describe the same scene in three styles and compare the results."}</CmsText>
                 </p>
               </div>
             </div>
           </div>
           <div className={"h-full"}>
-            <div className={"flex h-full flex-col rounded-4xl border border-border bg-card p-6 shadow-soft"}>
-              <div className={"flex items-start justify-between gap-3"}>
+            <div data-tool-family="creative" className={"academy-tool-card flex h-full flex-col rounded-4xl border border-border bg-card shadow-soft"}>
+              <div className="academy-tool-art"><img src="/images/ai-tools/runway.svg" alt="" width="56" height="56" loading="lazy" /></div>
+              <div className="academy-tool-heading">
                 <h2 className={"font-heading text-lg font-bold"}>
-                  {"Runway"}
+                  <CmsText id="ai-tools-80a63a7686">{"Runway"}</CmsText>
                 </h2>
-                <div className={"inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent shadow shrink-0 rounded-full bg-brand-orange/15 text-brand-orange hover:bg-brand-orange/20"}>
+                <div className="academy-tool-category">
                   {"Video AI"}
                 </div>
               </div>
               <p className={"mt-3 text-sm leading-relaxed text-muted-foreground"}>
-                {"Turns images and text into short video clips and helps clean up footage."}
+                <CmsText id="ai-tools-2b834d50d7">{"Generate and edit short videos for presentations and creative projects."}</CmsText>
               </p>
-              <div className={"mt-4 rounded-2xl bg-secondary p-4"}>
+              <div className={"academy-tool-safety mt-4 rounded-2xl p-4"}>
                 <p className={"flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground"}>
                   <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-shield-check h-3.5 w-3.5"}>
                     <path d={"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"} />
                     <path d={"m9 12 2 2 4-4"} />
                   </svg>
-                  {" Stay safe"}
+                  {" Responsible use"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Use it for your own projects only, and never upload videos of other people without asking."}
+                  <CmsText id="ai-tools-17ba0e0614">{"Upload footage only when you have permission from the people featured."}</CmsText>
                 </p>
               </div>
               <div className={"mt-auto pt-4"}>
@@ -264,37 +271,38 @@ export default function Page() {
                     <path d={"M4 17v2"} />
                     <path d={"M5 18H3"} />
                   </svg>
-                  {" Try this"}
+                  {" Practice activity"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Make a 6-second animated intro for a school presentation."}
+                  <CmsText id="ai-tools-44ab1591b0">{"Create a short animated introduction for a class presentation."}</CmsText>
                 </p>
               </div>
             </div>
           </div>
           <div className={"h-full"}>
-            <div className={"flex h-full flex-col rounded-4xl border border-border bg-card p-6 shadow-soft"}>
-              <div className={"flex items-start justify-between gap-3"}>
+            <div data-tool-family="creative" className={"academy-tool-card flex h-full flex-col rounded-4xl border border-border bg-card shadow-soft"}>
+              <div className="academy-tool-art"><img src="/images/ai-tools/elevenlabs.svg" alt="" width="56" height="56" loading="lazy" /></div>
+              <div className="academy-tool-heading">
                 <h2 className={"font-heading text-lg font-bold"}>
-                  {"ElevenLabs"}
+                  <CmsText id="ai-tools-fc64b48ce7">{"ElevenLabs"}</CmsText>
                 </h2>
-                <div className={"inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent shadow shrink-0 rounded-full bg-brand-cyan/15 text-brand-cyan-ink hover:bg-brand-cyan/20"}>
+                <div className="academy-tool-category">
                   {"Voice AI"}
                 </div>
               </div>
               <p className={"mt-3 text-sm leading-relaxed text-muted-foreground"}>
-                {"Converts text into natural-sounding speech for videos and projects."}
+                <CmsText id="ai-tools-db0712b010">{"Turn written scripts into narration for audio and video projects."}</CmsText>
               </p>
-              <div className={"mt-4 rounded-2xl bg-secondary p-4"}>
+              <div className={"academy-tool-safety mt-4 rounded-2xl p-4"}>
                 <p className={"flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground"}>
                   <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-shield-check h-3.5 w-3.5"}>
                     <path d={"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"} />
                     <path d={"m9 12 2 2 4-4"} />
                   </svg>
-                  {" Stay safe"}
+                  {" Responsible use"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Only use your own voice or a clearly labelled synthetic voice — never impersonate someone."}
+                  <CmsText id="ai-tools-2d2f505d2e">{"Use a licensed synthetic voice or obtain consent before reproducing a real voice."}</CmsText>
                 </p>
               </div>
               <div className={"mt-auto pt-4"}>
@@ -306,37 +314,38 @@ export default function Page() {
                     <path d={"M4 17v2"} />
                     <path d={"M5 18H3"} />
                   </svg>
-                  {" Try this"}
+                  {" Practice activity"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Narrate a two-minute documentary clip about your favourite animal."}
+                  <CmsText id="ai-tools-6cd780787d">{"Write and narrate a one-minute script for a science project."}</CmsText>
                 </p>
               </div>
             </div>
           </div>
           <div className={"h-full"}>
-            <div className={"flex h-full flex-col rounded-4xl border border-border bg-card p-6 shadow-soft"}>
-              <div className={"flex items-start justify-between gap-3"}>
+            <div data-tool-family="technical" className={"academy-tool-card flex h-full flex-col rounded-4xl border border-border bg-card shadow-soft"}>
+              <div className="academy-tool-art"><img src="/images/ai-tools/copilot.svg" alt="" width="56" height="56" loading="lazy" /></div>
+              <div className="academy-tool-heading">
                 <h2 className={"font-heading text-lg font-bold"}>
-                  {"GitHub Copilot"}
+                  <CmsText id="ai-tools-56a0e6151d">{"GitHub Copilot"}</CmsText>
                 </h2>
-                <div className={"inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent shadow shrink-0 rounded-full bg-brand-orange/15 text-brand-orange hover:bg-brand-orange/20"}>
+                <div className="academy-tool-category">
                   {"Coding AI"}
                 </div>
               </div>
               <p className={"mt-3 text-sm leading-relaxed text-muted-foreground"}>
-                {"Suggests code as you type, like a very fast assistant sitting next to you."}
+                <CmsText id="ai-tools-2c72815686">{"Explore code suggestions, alternative implementations and test cases."}</CmsText>
               </p>
-              <div className={"mt-4 rounded-2xl bg-secondary p-4"}>
+              <div className={"academy-tool-safety mt-4 rounded-2xl p-4"}>
                 <p className={"flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground"}>
                   <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-shield-check h-3.5 w-3.5"}>
                     <path d={"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"} />
                     <path d={"m9 12 2 2 4-4"} />
                   </svg>
-                  {" Stay safe"}
+                  {" Responsible use"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Type the code yourself first, then compare. Reading the suggestion matters more than accepting it."}
+                  <CmsText id="ai-tools-8635fe3174">{"Review and test every suggestion before adding it to your project."}</CmsText>
                 </p>
               </div>
               <div className={"mt-auto pt-4"}>
@@ -348,37 +357,38 @@ export default function Page() {
                     <path d={"M4 17v2"} />
                     <path d={"M5 18H3"} />
                   </svg>
-                  {" Try this"}
+                  {" Practice activity"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Write a function to score a quiz, then ask Copilot for a better version and explain the difference."}
+                  <CmsText id="ai-tools-ebb2c8a3cc">{"Write a quiz scoring function, then compare your implementation with Copilot?s suggestion."}</CmsText>
                 </p>
               </div>
             </div>
           </div>
           <div className={"h-full"}>
-            <div className={"flex h-full flex-col rounded-4xl border border-border bg-card p-6 shadow-soft"}>
-              <div className={"flex items-start justify-between gap-3"}>
+            <div data-tool-family="technical" className={"academy-tool-card flex h-full flex-col rounded-4xl border border-border bg-card shadow-soft"}>
+              <div className="academy-tool-art"><img src="/images/ai-tools/notebooklm.svg" alt="" width="56" height="56" loading="lazy" /></div>
+              <div className="academy-tool-heading">
                 <h2 className={"font-heading text-lg font-bold"}>
-                  {"NotebookLM"}
+                  <CmsText id="ai-tools-8406501844">{"NotebookLM"}</CmsText>
                 </h2>
-                <div className={"inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent shadow shrink-0 rounded-full bg-brand-cyan/15 text-brand-cyan-ink hover:bg-brand-cyan/20"}>
+                <div className="academy-tool-category">
                   {"Study help"}
                 </div>
               </div>
               <p className={"mt-3 text-sm leading-relaxed text-muted-foreground"}>
-                {"Reads the sources you give it and answers questions using only those — good for homework honesty."}
+                <CmsText id="ai-tools-12b3147078">{"Build study guides and ask questions about the reference materials you provide."}</CmsText>
               </p>
-              <div className={"mt-4 rounded-2xl bg-secondary p-4"}>
+              <div className={"academy-tool-safety mt-4 rounded-2xl p-4"}>
                 <p className={"flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground"}>
                   <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-shield-check h-3.5 w-3.5"}>
                     <path d={"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"} />
                     <path d={"m9 12 2 2 4-4"} />
                   </svg>
-                  {" Stay safe"}
+                  {" Responsible use"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Feed it your textbook chapter or class notes, not random web pages."}
+                  <CmsText id="ai-tools-cdf2e46f2f">{"Upload material you have permission to share and check answers against the original sources."}</CmsText>
                 </p>
               </div>
               <div className={"mt-auto pt-4"}>
@@ -390,10 +400,10 @@ export default function Page() {
                     <path d={"M4 17v2"} />
                     <path d={"M5 18H3"} />
                   </svg>
-                  {" Try this"}
+                  {" Practice activity"}
                 </p>
                 <p className={"mt-1.5 text-xs leading-relaxed text-muted-foreground"}>
-                  {"Turn a chapter into a study guide and a ten-question practice quiz."}
+                  <CmsText id="ai-tools-9ead0963ea">{"Turn your class notes into a study guide and verify the suggested practice questions."}</CmsText>
                 </p>
               </div>
             </div>
@@ -401,10 +411,10 @@ export default function Page() {
         </div>
         <div className={"mt-12 rounded-4xl bg-brand-deep p-7 text-brand-on-deep sm:p-10"}>
           <h2 className={"font-heading text-2xl font-extrabold"}>
-            {"Learn to use AI properly"}
+            <CmsText id="ai-tools-42228e0a40">{"Learn to use AI properly"}</CmsText>
           </h2>
           <p className={"mt-3 max-w-2xl text-sm leading-relaxed opacity-80 sm:text-base"}>
-            {"Reading about tools is not the same as using them with judgement. In our AI courses students practise prompting, checking answers, protecting their privacy and building a small project with each tool."}
+            <CmsText id="ai-tools-a5e0091ac3">{"Reading about tools is not the same as using them with judgement. In our AI courses students practise prompting, checking answers, protecting their privacy and building a small project with each tool."}</CmsText>
           </p>
           <div className={"mt-6 flex flex-wrap gap-3"}>
             <SiteLink className={"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 shadow h-9 px-4 py-2 rounded-full bg-brand-cyan text-brand-orange-ink hover:bg-brand-cyan/90"} href={"/courses"}>

@@ -5,10 +5,19 @@ import rateLimit from 'express-rate-limit';
 import { MongoClient } from 'mongodb';
 import { attachAuth } from './auth.js';
 import { validateSubmission } from './validation.js';
+import { attachContent, seedContent } from './content.js';
+import { attachPortal, enroll, indexPortal } from './portal.js';
+import { attachTrainers } from './trainers.js';
+import { attachBatches, indexBatches } from './batches.js';
+import { attachClassroom, indexClassroom } from './classroom.js';
 
-const port = Number(process.env.PORT || 4000);
+const port = Number(process.env.PORT || 4001);
 const frontendOrigin = new URL(process.env.FRONTEND_ORIGIN || 'http://localhost:5173').origin;
-const mongo = new MongoClient(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017', { serverSelectionTimeoutMS: 5000 });
+if (!process.env.MONGODB_URI) {
+  console.error('Set MONGODB_URI in the backend environment.');
+  process.exit(1);
+}
+const mongo = new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 });
 const db = mongo.db(process.env.MONGODB_DATABASE || 'time_global_academy');
 const app = express();
 
@@ -18,7 +27,7 @@ app.use(cors({ origin: frontendOrigin, credentials: true }));
 app.use(express.json({ limit: '32kb' }));
 app.use('/api', (req, res, next) => {
   const origin = req.get('origin');
-  if (req.method === 'POST' && origin && origin !== frontendOrigin) return res.status(403).json({ error: 'Origin not allowed.' });
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && origin && origin !== frontendOrigin) return res.status(403).json({ error: 'Origin not allowed.' });
   next();
 });
 
@@ -34,10 +43,16 @@ function limiter(limit) {
   });
 }
 
+for (const route of ['login', 'admin/login', 'trainer/login', 'trainer/change-password', 'register', 'forgot-password', 'verify-reset-code', 'reset-password', 'google']) {
+  app.use('/api/auth/' + route, limiter(15));
+}
+const currentUser = attachAuth(app, db, frontendOrigin);
+
 app.use('/api/forms', limiter(30));
+app.post('/api/forms/enrollment', (req, res) => enroll(req, res, db, currentUser));
 app.post('/api/forms/:kind', async (req, res) => {
   const { kind } = req.params;
-  const data = validateSubmission(kind, req.body);
+  const data = await validateSubmission(kind, req.body, db.collection('site_content'));
   if (kind === 'newsletter') {
     await db.collection('newsletter').updateOne({ _id: data.email }, { $setOnInsert: { email: data.email, createdAt: new Date() } }, { upsert: true });
   } else {
@@ -46,10 +61,14 @@ app.post('/api/forms/:kind', async (req, res) => {
   res.status(201).json({ ok: true });
 });
 
-for (const route of ['login', 'register', 'forgot-password', 'reset-password', 'verify-registration', 'resend-registration', 'google']) {
-  app.use('/api/auth/' + route, limiter(15));
-}
-attachAuth(app, db, frontendOrigin);
+app.use('/api/admin', limiter(180));
+attachContent(app, db, currentUser);
+attachBatches(app, db);
+app.use('/api/portal', limiter(180));
+attachPortal(app, db, currentUser);
+app.use('/api/trainer', limiter(180));
+attachTrainers(app, db, currentUser);
+attachClassroom(app, db, currentUser);
 
 app.use((_, res) => res.status(404).json({ error: 'Endpoint not found.' }));
 app.use((error, _req, res, _next) => {
@@ -60,10 +79,16 @@ app.use((error, _req, res, _next) => {
 
 try {
   await mongo.connect();
+  await seedContent(db);
   await Promise.all([
+    indexPortal(db),
+    indexBatches(db),
+    indexClassroom(db),
+    db.collection('trainer_courses').createIndex({ trainerId: 1 }),
     db.collection('users').createIndex({ email: 1 }, { unique: true }),
     db.collection('sessions').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
-    db.collection('pending_registrations').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+    db.collection('users').createIndex({ 'resetCode.challenge': 1 }, { sparse: true }),
+    db.collection('users').createIndex({ 'resetGrant.digest': 1 }, { sparse: true }),
   ]);
   const server = app.listen(port, async error => {
     if (error) {

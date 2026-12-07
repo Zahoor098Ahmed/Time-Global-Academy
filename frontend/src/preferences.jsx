@@ -18,8 +18,8 @@ export function ThemeButton(props) {
   return <button {...props} aria-pressed={dark} onClick={() => setDark(!dark)} />;
 }
 
-export function LanguageButton({ children, ...props }) {
+export function LanguageButton(props) {
   const { language, setLanguage } = useContext(Preferences);
-  return <button {...props} aria-label={language === 'ur' ? 'Switch to English' : 'اردو میں دیکھیں'} onClick={() => setLanguage(language === 'ur' ? 'en' : 'ur')}>{language === 'ur' ? 'English' : children}</button>;
+  return <button {...props} aria-label={language === 'ur' ? 'Switch to English' : 'اردو میں دیکھیں'} onClick={() => setLanguage(language === 'ur' ? 'en' : 'ur')}><span lang={language === 'ur' ? 'en' : 'ur'}>{language === 'ur' ? 'English' : 'اردو'}</span></button>;
 }
 

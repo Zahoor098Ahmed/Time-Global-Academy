@@ -1,4 +1,76 @@
 {
+  "instructors": [
+    {
+      "id": "ayesha-khan",
+      "name": "Ayesha Khan",
+      "title": "AI Curriculum Lead",
+      "bio": "Ten years in data science, now designing the AI curriculum every student at the academy follows.",
+      "image": "/images/photo-1494790108377-be9c29b29330-600.jpg",
+      "specialties": [
+        "AI tools",
+        "Prompting",
+        "Data"
+      ],
+      "showOnAbout": true
+    },
+    {
+      "id": "hamza-siddiqui",
+      "name": "Hamza Siddiqui",
+      "title": "Robotics Engineer & Trainer",
+      "bio": "Builds industrial robots by day and runs the academy's robotics lab on weekends.",
+      "image": "/images/photo-1500648767791-00dcc994a43e-600.jpg",
+      "specialties": [
+        "Robotics",
+        "Arduino",
+        "Sensors"
+      ],
+      "showOnAbout": true
+    },
+    {
+      "id": "sana-iqbal",
+      "name": "Sana Iqbal",
+      "title": "Software Engineer",
+      "bio": "Full-stack developer who believes every teenager should ship at least one real project.",
+      "image": "/images/photo-1544005313-94ddf0286df2-600.jpg",
+      "specialties": [
+        "Python",
+        "Web",
+        "Apps"
+      ],
+      "showOnAbout": true
+    },
+    {
+      "id": "fatima-noor",
+      "name": "Fatima Noor",
+      "title": "Design Trainer",
+      "bio": "Brand designer teaching students that good taste is a skill you can practise.",
+      "image": "/images/photo-1517841905240-472988babdf9-600.jpg",
+      "specialties": [
+        "Canva",
+        "AI art",
+        "Typography"
+      ],
+      "showOnAbout": true
+    },
+    {
+      "id": "bilal-ahmed",
+      "name": "Bilal Ahmed",
+      "title": "Kids Coding Coach",
+      "bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "image": "/images/photo-1507003211169-0a1dd7228f2d-400.jpg",
+      "specialties": [],
+      "showOnAbout": false
+    },
+    {
+      "id": "usman-tariq",
+      "name": "Usman Tariq",
+      "title": "Front-end Developer",
+      "bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "image": "/images/photo-1517841905240-472988babdf9-400.jpg",
+      "specialties": [],
+      "showOnAbout": false
+    }
+  ],
   "courses": [
     {
       "id": "ai-explorers-chatgpt",
@@ -6,7 +78,7 @@
       "category": "AI Tools",
       "age_group": "10-13",
       "duration": "8 weeks",
-      "mode": "Online",
+      "mode": "Onsite",
       "price": 12000,
       "level": "Beginner",
       "rating": 4.9,
@@ -57,7 +129,14 @@
           "title": "Mini project",
           "detail": "Build an AI-powered study helper and present it to the class."
         }
-      ]
+      ],
+      "image": "/images/photo-1620712943543-bcc4688e7485-1200.jpg",
+      "instructor_image": "/images/photo-1494790108377-be9c29b29330-400.jpg",
+      "instructor": "Ayesha Khan",
+      "instructorProfile": "ayesha-khan",
+      "instructor_title": "AI Curriculum Lead",
+      "instructor_bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "certificate": "Every completed course ends with a verifiable certificate showing the projects your child built."
     },
     {
       "id": "junior-coders-scratch",
@@ -65,7 +144,7 @@
       "category": "Coding for Kids",
       "age_group": "6-9",
       "duration": "10 weeks",
-      "mode": "Both",
+      "mode": "Onsite",
       "price": 9000,
       "level": "Beginner",
       "rating": 4.8,
@@ -115,7 +194,14 @@
           "title": "My first game",
           "detail": "Plan, build and share a small arcade game."
         }
-      ]
+      ],
+      "image": "/images/photo-1503676260728-1c00da094a0b-1200.jpg",
+      "instructor_image": "/images/photo-1507003211169-0a1dd7228f2d-400.jpg",
+      "instructor": "Bilal Ahmed",
+      "instructorProfile": "bilal-ahmed",
+      "instructor_title": "Kids Coding Coach",
+      "instructor_bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "certificate": "Every completed course ends with a verifiable certificate showing the projects your child built."
     },
     {
       "id": "robotics-lab-first-bot",
@@ -174,7 +260,14 @@
           "title": "Build day",
           "detail": "Final assembly, testing and a friendly competition."
         }
-      ]
+      ],
+      "image": "/images/photo-1485827404703-89b55fcc595e-1200.jpg",
+      "instructor_image": "/images/photo-1500648767791-00dcc994a43e-400.jpg",
+      "instructor": "Hamza Siddiqui",
+      "instructorProfile": "hamza-siddiqui",
+      "instructor_title": "Robotics Engineer & Trainer",
+      "instructor_bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "certificate": "Every completed course ends with a verifiable certificate showing the projects your child built."
     },
     {
       "id": "python-playground-teens",
@@ -182,7 +275,7 @@
       "category": "Coding for Kids",
       "age_group": "14-17",
       "duration": "12 weeks",
-      "mode": "Online",
+      "mode": "Onsite",
       "price": 15000,
       "level": "Beginner",
       "rating": 4.8,
@@ -233,7 +326,14 @@
           "title": "Project sprint",
           "detail": "Build and present a small useful tool."
         }
-      ]
+      ],
+      "image": "/images/photo-1461749280684-dccba630e2f6-1200.jpg",
+      "instructor_image": "/images/photo-1544005313-94ddf0286df2-400.jpg",
+      "instructor": "Sana Iqbal",
+      "instructorProfile": "sana-iqbal",
+      "instructor_title": "Software Engineer",
+      "instructor_bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "certificate": "Every completed course ends with a verifiable certificate showing the projects your child built."
     },
     {
       "id": "web-wizards-html-css-js",
@@ -241,7 +341,7 @@
       "category": "Web Development",
       "age_group": "14-17",
       "duration": "16 weeks",
-      "mode": "Online",
+      "mode": "Onsite",
       "price": 20000,
       "level": "Intermediate",
       "rating": 4.9,
@@ -292,7 +392,14 @@
           "title": "Publish it",
           "detail": "Ship a portfolio site to the web."
         }
-      ]
+      ],
+      "image": "/images/photo-1498050108023-c5249f4df085-1200.jpg",
+      "instructor_image": "/images/photo-1517841905240-472988babdf9-400.jpg",
+      "instructor": "Usman Tariq",
+      "instructorProfile": "usman-tariq",
+      "instructor_title": "Front-end Developer",
+      "instructor_bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "certificate": "Every completed course ends with a verifiable certificate showing the projects your child built."
     },
     {
       "id": "app-makers-build-launch",
@@ -300,7 +407,7 @@
       "category": "App Development",
       "age_group": "14-17",
       "duration": "14 weeks",
-      "mode": "Online",
+      "mode": "Onsite",
       "price": 22000,
       "level": "Intermediate",
       "rating": 4.7,
@@ -351,7 +458,14 @@
           "title": "Demo day",
           "detail": "Present your app to parents and peers."
         }
-      ]
+      ],
+      "image": "/images/photo-1522202176988-66273c2fd55f-1200.jpg",
+      "instructor_image": "/images/photo-1494790108377-be9c29b29330-400.jpg",
+      "instructor": "Ayesha Khan",
+      "instructorProfile": "ayesha-khan",
+      "instructor_title": "AI Curriculum Lead",
+      "instructor_bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "certificate": "Every completed course ends with a verifiable certificate showing the projects your child built."
     },
     {
       "id": "canva-ai-design-studio",
@@ -359,7 +473,7 @@
       "category": "Graphic Design",
       "age_group": "10-13",
       "duration": "6 weeks",
-      "mode": "Online",
+      "mode": "Onsite",
       "price": 8000,
       "level": "Beginner",
       "rating": 4.8,
@@ -399,7 +513,14 @@
           "title": "Poster project",
           "detail": "Design a school event poster."
         }
-      ]
+      ],
+      "image": "/images/photo-1618005182384-a83a8bd57fbe-1200.jpg",
+      "instructor_image": "/images/photo-1544005313-94ddf0286df2-400.jpg",
+      "instructor": "Fatima Noor",
+      "instructorProfile": "fatima-noor",
+      "instructor_title": "Design Trainer",
+      "instructor_bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "certificate": "Every completed course ends with a verifiable certificate showing the projects your child built."
     },
     {
       "id": "ai-video-creator-lab",
@@ -407,7 +528,7 @@
       "category": "Video Editing",
       "age_group": "14-17",
       "duration": "8 weeks",
-      "mode": "Online",
+      "mode": "Onsite",
       "price": 14000,
       "level": "Intermediate",
       "rating": 4.8,
@@ -448,7 +569,14 @@
           "title": "Publish and protect",
           "detail": "Copyright, consent and privacy."
         }
-      ]
+      ],
+      "image": "/images/photo-1531482615713-2afd69097998-1200.jpg",
+      "instructor_image": "/images/photo-1517841905240-472988babdf9-400.jpg",
+      "instructor": "Usman Tariq",
+      "instructorProfile": "usman-tariq",
+      "instructor_title": "Front-end Developer",
+      "instructor_bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "certificate": "Every completed course ends with a verifiable certificate showing the projects your child built."
     },
     {
       "id": "cyber-smart-kids",
@@ -456,7 +584,7 @@
       "category": "Cyber Safety",
       "age_group": "6-9",
       "duration": "4 weeks",
-      "mode": "Both",
+      "mode": "Onsite",
       "price": 6000,
       "level": "Beginner",
       "rating": 4.9,
@@ -495,7 +623,14 @@
           "title": "Safety pledge",
           "detail": "Family agreement and a quiz challenge."
         }
-      ]
+      ],
+      "image": "/images/photo-1550751827-4bd374c3f58b-1200.jpg",
+      "instructor_image": "/images/photo-1544005313-94ddf0286df2-400.jpg",
+      "instructor": "Fatima Noor",
+      "instructorProfile": "fatima-noor",
+      "instructor_title": "Design Trainer",
+      "instructor_bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "certificate": "Every completed course ends with a verifiable certificate showing the projects your child built."
     },
     {
       "id": "freelance-launchpad-ai",
@@ -503,7 +638,7 @@
       "category": "Freelancing",
       "age_group": "Adults",
       "duration": "10 weeks",
-      "mode": "Online",
+      "mode": "Onsite",
       "price": 25000,
       "level": "Intermediate",
       "rating": 4.8,
@@ -549,7 +684,14 @@
           "title": "Getting paid",
           "detail": "Invoices, local payment methods and taxes."
         }
-      ]
+      ],
+      "image": "/images/photo-1581091226825-a6a2a5aee158-1200.jpg",
+      "instructor_image": "/images/photo-1544005313-94ddf0286df2-400.jpg",
+      "instructor": "Sana Iqbal",
+      "instructorProfile": "sana-iqbal",
+      "instructor_title": "Software Engineer",
+      "instructor_bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "certificate": "Every completed course ends with a verifiable certificate showing the projects your child built."
     },
     {
       "id": "data-ai-foundations",
@@ -557,7 +699,7 @@
       "category": "Digital Skills",
       "age_group": "Adults",
       "duration": "12 weeks",
-      "mode": "Online",
+      "mode": "Onsite",
       "price": 28000,
       "level": "Advanced",
       "rating": 4.7,
@@ -608,7 +750,14 @@
           "title": "Capstone",
           "detail": "A full analysis project, presented."
         }
-      ]
+      ],
+      "image": "/images/photo-1526374965328-7f61d4dc18c5-1200.jpg",
+      "instructor_image": "/images/photo-1500648767791-00dcc994a43e-400.jpg",
+      "instructor": "Hamza Siddiqui",
+      "instructorProfile": "hamza-siddiqui",
+      "instructor_title": "Robotics Engineer & Trainer",
+      "instructor_bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "certificate": "Every completed course ends with a verifiable certificate showing the projects your child built."
     },
     {
       "id": "creative-ai-midjourney",
@@ -616,7 +765,7 @@
       "category": "AI Tools",
       "age_group": "14-17",
       "duration": "6 weeks",
-      "mode": "Online",
+      "mode": "Onsite",
       "price": 11000,
       "level": "Intermediate",
       "rating": 4.8,
@@ -656,7 +805,79 @@
           "title": "Ethics of AI art",
           "detail": "Credit, consent and honesty."
         }
-      ]
+      ],
+      "image": "/images/photo-1618005182384-a83a8bd57fbe-1200.jpg",
+      "instructor_image": "/images/photo-1544005313-94ddf0286df2-400.jpg",
+      "instructor": "Fatima Noor",
+      "instructorProfile": "fatima-noor",
+      "instructor_title": "Design Trainer",
+      "instructor_bio": "Small groups, patient teaching and a real project at the end of every course.",
+      "certificate": "Every completed course ends with a verifiable certificate showing the projects your child built."
+    },
+    {
+      "id": "seo-fundamentals",
+      "title": "SEO Fundamentals: Get Found on Google",
+      "category": "Digital Marketing",
+      "age_group": "14-17",
+      "duration": "6 weeks",
+      "mode": "Onsite",
+      "price": null,
+      "level": "Beginner",
+      "rating": 0,
+      "students": 0,
+      "featured": false,
+      "description": "Learn how search engines discover websites, choose topics people search for, improve pages and measure results. Finish with an SEO audit and improvement plan for a practice site.",
+      "schedule": "Batch timings to be announced",
+      "outcomes": [
+        "Explain crawling, indexing, and search intent",
+        "Write descriptive page titles and useful, readable copy",
+        "Audit internal links, sitemaps, and common indexing issues",
+        "Use Search Console reports to measure impressions, clicks, and indexing"
+      ],
+      "tools": [
+        "Google Search Console",
+        "Google Trends",
+        "PageSpeed Insights"
+      ],
+      "syllabus": [
+        {
+          "week": 1,
+          "title": "How search works",
+          "detail": "Understand crawling, indexing, and how pages appear in search results."
+        },
+        {
+          "week": 2,
+          "title": "Search intent and keyword research",
+          "detail": "Compare search results, group related queries, and draft a content brief."
+        },
+        {
+          "week": 3,
+          "title": "On-page SEO",
+          "detail": "Improve page titles, headings, snippets, image descriptions, and internal links on a practice site."
+        },
+        {
+          "week": 4,
+          "title": "Technical SEO basics",
+          "detail": "Review XML sitemaps, robots.txt, canonical URLs, mobile usability, and common indexing problems."
+        },
+        {
+          "week": 5,
+          "title": "Measure with Search Console",
+          "detail": "Read impressions, clicks, and indexing reports and practise URL inspection on an authorized example."
+        },
+        {
+          "week": 6,
+          "title": "Final SEO audit",
+          "detail": "Present an audit, prioritize fixes, and define how to measure the impact of each change."
+        }
+      ],
+      "image": "/images/photo-1498050108023-c5249f4df085-1200.jpg",
+      "instructor_image": "",
+      "instructor": "",
+      "instructorProfile": "",
+      "instructor_title": "",
+      "instructor_bio": "",
+      "certificate": "Complete the course and submit the final audit to earn a certificate."
     }
   ],
   "articles": [
@@ -667,7 +888,9 @@
       "category": "Parenting Guides",
       "author": "Ayesha Khan",
       "date": "2026-11-18",
-      "read_time": "5 min read"
+      "read_time": "5 min read",
+      "image": "/images/photo-1503676260728-1c00da094a0b-1200.jpg",
+      "content": "AI assistants are excellent at one thing parents rarely use them for: explaining the same idea again, differently, without losing patience.\n\n## The tutor rule\n\nAsk the AI to explain, not to answer. \"Explain fractions using pizza, then ask me three questions\" beats \"solve question 4\" every single time.\n\n## The check-back rule\n\nWhatever the AI says, your child should be able to say it back in their own words. If they cannot, the learning has not happened yet.\n\n## What to avoid\n\nPasting a whole assignment and copying the reply. It saves twenty minutes and costs a term of understanding — and teachers can spot it easily.\n\n## A simple family routine\n\n- Child tries the question alone for five minutes.\n\n- AI explains the concept, not the answer.\n\n- Child rewrites the answer by hand.\n\n- Parent asks one \"why\" question at dinner.\n\nThat routine takes the same time as copying, and it actually builds something."
     },
     {
       "id": "screen-time-that-works",
@@ -676,7 +899,9 @@
       "category": "Parenting Guides",
       "author": "Nadia Rehman",
       "date": "2026-11-04",
-      "read_time": "4 min read"
+      "read_time": "4 min read",
+      "image": "/images/photo-1522202176988-66273c2fd55f-1200.jpg",
+      "content": "Most screen-time arguments are not really about minutes. They are about who decides.\n\n## Three categories, not one timer\n\n## Agree before, not during\n\nDecide the rule when everyone is calm — Sunday evening, not mid-game. Write it on the fridge. Children follow rules they helped write far more often than rules announced at them.\n\n## Protect the endings\n\nGive a five-minute warning before something ends. Most meltdowns happen at a hard stop, not at the limit itself.\n\n## Keep one screen-free anchor\n\nOne shared, non-negotiable time each day — dinner, or the walk to school. It matters more than the total hours."
     },
     {
       "id": "what-is-a-prompt",
@@ -685,7 +910,9 @@
       "category": "Tech Tips for Kids",
       "author": "Bilal Ahmed",
       "date": "2026-10-27",
-      "read_time": "3 min read"
+      "read_time": "3 min read",
+      "image": "/images/photo-1620712943543-bcc4688e7485-1200.jpg",
+      "content": "A prompt is an instruction you give an AI. Think of ordering a sandwich.\n\n\"Make me a sandwich\" gets you something. \"A chicken sandwich on brown bread, no onions, cut in half\" gets you what you wanted.\n\n## Four parts of a good prompt\n\n## Try this tonight\n\nAsk an AI to explain something from your homework, then ask it to explain it again as a story about football. Same idea, two ways. That is the whole trick."
     },
     {
       "id": "robotics-first-robot",
@@ -694,7 +921,9 @@
       "category": "Tutorials",
       "author": "Hamza Siddiqui",
       "date": "2026-10-12",
-      "read_time": "6 min read"
+      "read_time": "6 min read",
+      "image": "/images/photo-1485827404703-89b55fcc595e-1200.jpg",
+      "content": "The best first robot is the one that moves badly and gets fixed twice.\n\n## The minimum kit\n\n- A microcontroller board with USB.\n\n- Two geared motors and wheels.\n\n- A battery holder.\n\n- A distance sensor.\n\nEverything else — cardboard, tape, bottle caps — comes from the kitchen drawer.\n\n## Start with movement, not intelligence\n\nGet it rolling forward for two seconds. Then turn. Then stop before a wall. Each of those is a real milestone, and each one teaches a different idea.\n\n## Let it fail\n\nA robot that works first time taught nobody anything. Debugging is the lesson; the robot is just the excuse."
     },
     {
       "id": "ai-jobs-for-teens",
@@ -703,7 +932,9 @@
       "category": "AI News",
       "author": "Sana Iqbal",
       "date": "2026-09-29",
-      "read_time": "7 min read"
+      "read_time": "7 min read",
+      "image": "/images/photo-1526374965328-7f61d4dc18c5-1200.jpg",
+      "content": "## What is being automated\n\nFirst drafts, summaries, standard reports, simple designs, boilerplate code. If the work is \"produce a reasonable version of a known thing\", AI is already fast at it.\n\n## What is not\n\nDeciding what is worth doing. Judging whether the output is right. Talking to a frustrated human. Taking responsibility.\n\n## What to teach now\n\nThese are taught by doing real projects with real feedback, which is exactly what our project-based courses are built around."
     },
     {
       "id": "safe-ai-for-kids",
@@ -712,7 +943,9 @@
       "category": "Parenting Guides",
       "author": "Fatima Noor",
       "date": "2026-09-15",
-      "read_time": "4 min read"
+      "read_time": "4 min read",
+      "image": "/images/photo-1550751827-4bd374c3f58b-1200.jpg",
+      "content": "AI tools are not dangerous by default, but they are not designed with children in mind either. A short checklist helps.\n\n## The six questions\n\n- Does the account require a parent's email?\n\n- Is there a private mode or can history be cleared?\n\n- Do we know what data the tool keeps?\n\n- Is there an age limit in the terms?\n\n- Can the child reach the wider internet from inside it?\n\n- Do they know what to do if something upsetting appears?\n\n## The family agreement\n\nKeep it to three lines and put it next to the laptop: no full names or addresses, ask before uploading photos, and tell a parent if anything feels strange.\n\n## Model the behaviour\n\nChildren copy what they see. If you paste a stranger's document into a chatbot without a thought, so will they."
     }
   ],
   "events": [
@@ -726,7 +959,8 @@
       "mode": "Onsite",
       "price": "Rs 6,500",
       "seats": 24,
-      "description": "Five mornings of AI tools, prompt craft and a final showcase project. Ages 10–14, no experience needed."
+      "description": "Five mornings of AI tools, prompt craft and a final showcase project. Ages 10–14, no experience needed.",
+      "image": ""
     },
     {
       "id": "robot-soccer-cup",
@@ -738,7 +972,8 @@
       "mode": "Onsite",
       "price": "Free to watch",
       "seats": 60,
-      "description": "Teams of two build and program a robot that plays football. Trophies, certificates and a very loud audience."
+      "description": "Teams of two build and program a robot that plays football. Trophies, certificates and a very loud audience.",
+      "image": ""
     },
     {
       "id": "parents-ai-evening",
@@ -750,7 +985,8 @@
       "mode": "Online",
       "price": "Free",
       "seats": 100,
-      "description": "A frank session on what AI does to homework, screen time and safety — with live demos and open questions."
+      "description": "A frank session on what AI does to homework, screen time and safety — with live demos and open questions.",
+      "image": ""
     },
     {
       "id": "summer-code-camp",
@@ -762,7 +998,8 @@
       "mode": "Onsite",
       "price": "Rs 18,000",
       "seats": 40,
-      "description": "Four weeks of coding, robotics and creative AI for ages 8–16. Early-bird seats open now."
+      "description": "Four weeks of coding, robotics and creative AI for ages 8–16. Early-bird seats open now.",
+      "image": ""
     }
   ],
   "quiz": [
@@ -866,35 +1103,43 @@
   "faqs": [
     {
       "q": "What age should my child start learning AI?",
-      "a": "From about six, children can start with simple, guided activities like block coding and digital safety. From ten, they can handle AI tools with supervision. The key is not the tool but the conversation around it."
+      "a": "From about six, children can start with simple, guided activities like block coding and digital safety. From ten, they can handle AI tools with supervision. The key is not the tool but the conversation around it.",
+      "id": "faq-1"
     },
     {
       "q": "Is it safe for my child to use AI tools?",
-      "a": "With the right setup, yes. We teach a family agreement: no personal details, no photos of other people, always check answers, and always tell a parent if something feels strange. Our Cyber Smart course covers this in depth."
+      "a": "With the right setup, yes. We teach a family agreement: no personal details, no photos of other people, always check answers, and always tell a parent if something feels strange. Our Cyber Smart course covers this in depth.",
+      "id": "faq-2"
     },
     {
       "q": "How much screen time is involved?",
-      "a": "Most classes run 60–90 minutes once or twice a week, with about 30 minutes of optional practice at home. We deliberately design offline activities too — sketching, planning and presenting."
+      "a": "Most classes run 60–90 minutes once or twice a week, with about 30 minutes of optional practice at home. We deliberately design offline activities too — sketching, planning and presenting.",
+      "id": "faq-3"
     },
     {
       "q": "How do I see my child's progress?",
-      "a": "Every student gets a dashboard showing enrolled courses, weekly progress, submitted assignments and earned badges. Instructors add short notes after each module, and parents receive a monthly summary."
+      "a": "Every student gets a dashboard showing enrolled courses, weekly progress, submitted assignments and earned badges. Instructors add short notes after each module, and parents receive a monthly summary.",
+      "id": "faq-4"
     },
     {
-      "q": "Do you offer online and onsite classes?",
-      "a": "Both. Online classes run on Zoom with small groups, and onsite classes take place at the Time Global Tech campus in the city with the same instructors and equipment provided."
+      "q": "Where are classes held?",
+      "a": "All courses are taught in person at the Time Global Tech campus in Karachi. Classes run in small groups.",
+      "id": "faq-5"
     },
     {
       "q": "What if my child misses a class?",
-      "a": "Every session is recorded for online batches, and onsite students can join the online session of the same module. Instructors also hold a short catch-up slot each week."
+      "a": "Contact the academy if your child misses a class. The team can help them catch up on the missed work.",
+      "id": "faq-6"
     },
     {
       "q": "Are the certificates recognised?",
-      "a": "Certificates carry a unique verification code that any school or employer can check on our site. They record the course, duration, projects completed and final grade."
+      "a": "Certificates carry a unique verification code that any school or employer can check on our site. They record the course, duration, projects completed and final grade.",
+      "id": "faq-7"
     },
     {
       "q": "Can we pay in instalments?",
-      "a": "Yes. Most courses can be split into two or three monthly payments. Sibling discounts are available, and we offer a limited number of full scholarships each term."
+      "a": "Yes. Most courses can be split into two or three monthly payments. Sibling discounts are available, and we offer a limited number of full scholarships each term.",
+      "id": "faq-8"
     }
   ],
   "testimonials": [
@@ -904,7 +1149,8 @@
       "quote": "Zoya used to watch videos all day. Now she builds them. Her AI project on water conservation won second place at school — and she explains prompts to me now.",
       "image": "/images/photo-1494790108377-be9c29b29330-200.jpg",
       "course": "AI Explorers",
-      "rating": 5
+      "rating": 5,
+      "id": "testimonial-1"
     },
     {
       "name": "Ali Hassan",
@@ -912,7 +1158,8 @@
       "quote": "The web development course was the first time school stuff felt useful. I published my own site in week six and my friends actually use it.",
       "image": "/images/photo-1507003211169-0a1dd7228f2d-200.jpg",
       "course": "Web Wizards",
-      "rating": 5
+      "rating": 5,
+      "id": "testimonial-2"
     },
     {
       "name": "Sadia Malik",
@@ -920,7 +1167,8 @@
       "quote": "Small batches and patient teachers. Hamza is shy, but his instructor waited for him every single class. He now asks to do his Scratch homework first.",
       "image": "/images/photo-1544005313-94ddf0286df2-200.jpg",
       "course": "Junior Coders",
-      "rating": 5
+      "rating": 5,
+      "id": "testimonial-3"
     },
     {
       "name": "Bilal Sheikh",
@@ -928,7 +1176,8 @@
       "quote": "We compared four academies. Time Global Academy was the only one that showed us the actual syllabus and let us sit in a demo class first.",
       "image": "/images/photo-1500648767791-00dcc994a43e-200.jpg",
       "course": "Robotics Lab",
-      "rating": 5
+      "rating": 5,
+      "id": "testimonial-4"
     },
     {
       "name": "Maryam Aslam",
@@ -936,7 +1185,8 @@
       "quote": "I made a poster for our school science fair with Canva AI and everyone asked which designer made it. It was me.",
       "image": "/images/photo-1517841905240-472988babdf9-200.jpg",
       "course": "Canva & AI Design",
-      "rating": 5
+      "rating": 5,
+      "id": "testimonial-5"
     }
   ],
   "categories": [
@@ -956,5 +1206,1381 @@
     "10-13",
     "14-17",
     "Adults"
+  ],
+  "projects": [
+    {
+      "id": "project-1",
+      "image": "/images/photo-1485827404703-89b55fcc595e-800.jpg",
+      "tag": "Robotics",
+      "title": "Water Saver Bot",
+      "student": "Zoya, 11",
+      "description": "A robot that buzzes when the tap is left running for more than a minute."
+    },
+    {
+      "id": "project-2",
+      "image": "/images/photo-1503676260728-1c00da094a0b-800.jpg",
+      "tag": "Scratch",
+      "title": "Space Quiz Game",
+      "student": "Hamza, 8",
+      "description": "A Scratch game with 20 questions about the solar system and a scoreboard."
+    },
+    {
+      "id": "project-3",
+      "image": "/images/photo-1498050108023-c5249f4df085-800.jpg",
+      "tag": "Web",
+      "title": "School Canteen Site",
+      "student": "Ali, 15",
+      "description": "A responsive website showing the weekly canteen menu and prices."
+    },
+    {
+      "id": "project-4",
+      "image": "/images/photo-1618005182384-a83a8bd57fbe-800.jpg",
+      "tag": "Design",
+      "title": "AI Poster Series",
+      "student": "Maryam, 13",
+      "description": "Three posters about saving water, designed with Canva AI."
+    },
+    {
+      "id": "project-5",
+      "image": "/images/photo-1518770660439-4636190af475-800.jpg",
+      "tag": "Robotics",
+      "title": "Line-Following Rover",
+      "student": "Ahmed, 12",
+      "description": "A robot that follows a black tape track and stops at obstacles."
+    },
+    {
+      "id": "project-6",
+      "image": "/images/photo-1620712943543-bcc4688e7485-800.jpg",
+      "tag": "AI",
+      "title": "Homework Helper Chatbot",
+      "student": "Sara, 14",
+      "description": "A prompt-based study helper that quizzes students before exams."
+    }
+  ],
+  "settings": [
+    {
+      "id": "general",
+      "name": "Time Global Academy",
+      "email": "hello@timeglobalacademy.com",
+      "phone": "+923001234567",
+      "whatsapp": "923001234567",
+      "address": "3rd Floor, Time Global Tech, Shahrah-e-Faisal, Karachi",
+      "hours": "Mon ? Sat, 10:00 AM ? 8:00 PM",
+      "heroImage": "/images/academy-hero-student.webp",
+      "studentsTrained": "2,400",
+      "instructorCount": "18",
+      "successRate": "96",
+      "heroEyebrow": "A Time Global Tech initiative",
+      "heroTitle": "Learn AI. Build Skills.",
+      "heroAccent": "Create Your Future.",
+      "heroDescription": "Hands-on AI, coding, and robotics classes for kids and teens. Build real projects with expert instructors at our Karachi campus.",
+      "facebookUrl": "https://www.facebook.com/",
+      "instagramUrl": "https://www.instagram.com/",
+      "linkedinUrl": "https://www.linkedin.com/",
+      "youtubeUrl": "https://www.youtube.com/"
+    }
+  ],
+  "pageCopy": [
+    {
+      "id": "about-3ffb811f9b",
+      "page": "about",
+      "text": "About us"
+    },
+    {
+      "id": "about-6f43b274ec",
+      "page": "about",
+      "text": "A learning academy built by people who ship technology"
+    },
+    {
+      "id": "about-0d76227e7a",
+      "page": "about",
+      "text": "Time Global Academy is the education division of Time Global Tech. We take the same tools our own engineers and designers use every day and turn them into classes a nine-year-old can enjoy."
+    },
+    {
+      "id": "about-ed9b4b23b2",
+      "page": "about",
+      "text": "Why we started teaching"
+    },
+    {
+      "id": "about-cd4f6475cb",
+      "page": "about",
+      "text": "Our team has spent years building software for clients. Every year we noticed the same thing: the people who thrived were not the ones who memorised the most, but the ones who were comfortable trying, failing and asking good questions."
+    },
+    {
+      "id": "about-71c21bc80d",
+      "page": "about",
+      "text": "Children are naturally like that. Somewhere between primary school and university, most of them lose it. So we built a place where the trying is the point — with patient instructors, small groups and projects that actually matter to the student."
+    },
+    {
+      "id": "about-3d2d7afc68",
+      "page": "about",
+      "text": "We teach in plain language, in English and Urdu, at our Time Global Tech campus in Karachi. Parents can sit in on a free demo class."
+    },
+    {
+      "id": "about-51bbe14f5f",
+      "page": "about",
+      "text": "Students trained"
+    },
+    {
+      "id": "about-a16536d78d",
+      "page": "about",
+      "text": "Courses"
+    },
+    {
+      "id": "about-55cd525a6b",
+      "page": "about",
+      "text": "Expert instructors"
+    },
+    {
+      "id": "about-1237410463",
+      "page": "about",
+      "text": "Success rate"
+    },
+    {
+      "id": "about-eea0753847",
+      "page": "about",
+      "text": "What we believe"
+    },
+    {
+      "id": "about-b031fef134",
+      "page": "about",
+      "text": "Four principles behind every class"
+    },
+    {
+      "id": "about-7d9ec64eca",
+      "page": "about",
+      "text": "Curiosity before tools"
+    },
+    {
+      "id": "about-0ea33d1d13",
+      "page": "about",
+      "text": "We teach children how to think about technology, not just which buttons to press. Tools change every year; judgement does not."
+    },
+    {
+      "id": "about-f44d53de94",
+      "page": "about",
+      "text": "Safety is not an afterthought"
+    },
+    {
+      "id": "about-6cc277ab25",
+      "page": "about",
+      "text": "Every AI class includes privacy, honesty and what to do when something feels wrong online."
+    },
+    {
+      "id": "about-affc4bdd98",
+      "page": "about",
+      "text": "Small groups, real attention"
+    },
+    {
+      "id": "about-c88ecae2bf",
+      "page": "about",
+      "text": "Batches stay small so a shy child gets the same patience as a loud one."
+    },
+    {
+      "id": "about-96ba29b871",
+      "page": "about",
+      "text": "Something to show at the end"
+    },
+    {
+      "id": "about-8d292fad03",
+      "page": "about",
+      "text": "No course ends with a certificate alone. It ends with a project the student built, tested and presented."
+    },
+    {
+      "id": "about-c6fb75c4bb",
+      "page": "about",
+      "text": "Our instructors"
+    },
+    {
+      "id": "about-e6488fe52e",
+      "page": "about",
+      "text": "Working professionals, part-time teachers"
+    },
+    {
+      "id": "about-4aa5b4004c",
+      "page": "about",
+      "text": "Ayesha Khan"
+    },
+    {
+      "id": "about-29b37d0721",
+      "page": "about",
+      "text": "AI Curriculum Lead"
+    },
+    {
+      "id": "about-ce10fe4a93",
+      "page": "about",
+      "text": "Ten years in data science, now designing the AI curriculum every student at the academy follows."
+    },
+    {
+      "id": "about-1ad37fee99",
+      "page": "about",
+      "text": "Hamza Siddiqui"
+    },
+    {
+      "id": "about-c1fa4f73a7",
+      "page": "about",
+      "text": "Robotics Engineer & Trainer"
+    },
+    {
+      "id": "about-d4263748c9",
+      "page": "about",
+      "text": "Builds industrial robots by day and runs the academy's robotics lab on weekends."
+    },
+    {
+      "id": "about-ba2978eeac",
+      "page": "about",
+      "text": "Sana Iqbal"
+    },
+    {
+      "id": "about-84f982e5f2",
+      "page": "about",
+      "text": "Software Engineer"
+    },
+    {
+      "id": "about-dd065eec92",
+      "page": "about",
+      "text": "Full-stack developer who believes every teenager should ship at least one real project."
+    },
+    {
+      "id": "about-ec80e33913",
+      "page": "about",
+      "text": "Fatima Noor"
+    },
+    {
+      "id": "about-aab2cb2a94",
+      "page": "about",
+      "text": "Design Trainer"
+    },
+    {
+      "id": "about-e744fce7ff",
+      "page": "about",
+      "text": "Brand designer teaching students that good taste is a skill you can practise."
+    },
+    {
+      "id": "about-ed6f40cec1",
+      "page": "about",
+      "text": "Why families choose us"
+    },
+    {
+      "id": "about-631d0e0953",
+      "page": "about",
+      "text": "Six things we do differently"
+    },
+    {
+      "id": "about-4469b0e9a8",
+      "page": "about",
+      "text": "Expert trainers"
+    },
+    {
+      "id": "about-b436914b45",
+      "page": "about",
+      "text": "Working engineers and designers who teach part-time and know the industry first-hand."
+    },
+    {
+      "id": "about-148ad184fe",
+      "page": "about",
+      "text": "Hands-on projects"
+    },
+    {
+      "id": "about-60b86ab6b8",
+      "page": "about",
+      "text": "Every course ends with something real your child built, tested and can show off."
+    },
+    {
+      "id": "about-bb21d9a9f4",
+      "page": "about",
+      "text": "Kid-friendly teaching"
+    },
+    {
+      "id": "about-db574b7c21",
+      "page": "about",
+      "text": "Small groups, simple language and lots of encouragement — no jargon, no pressure."
+    },
+    {
+      "id": "about-b3e4eb01f1",
+      "page": "about",
+      "text": "Certificates"
+    },
+    {
+      "id": "about-bd59dec305",
+      "page": "about",
+      "text": "A verifiable certificate after every completed course, ready to download and share."
+    },
+    {
+      "id": "about-94486822e5",
+      "page": "about",
+      "text": "Flexible timings"
+    },
+    {
+      "id": "about-dc4b74a188",
+      "page": "about",
+      "text": "Evening and weekend batches take place at our Karachi campus, so school always comes first."
+    },
+    {
+      "id": "about-7986275a4d",
+      "page": "about",
+      "text": "Affordable fees"
+    },
+    {
+      "id": "about-ef8623aadd",
+      "page": "about",
+      "text": "Clear pricing with instalment options and sibling discounts — no hidden charges."
+    },
+    {
+      "id": "about-3d37481cdb",
+      "page": "about",
+      "text": "Time Global Tech"
+    },
+    {
+      "id": "about-2dc44a9c56",
+      "page": "about",
+      "text": "Time Global Tech builds software, automation and digital products for businesses. The academy exists because our own team kept being asked the same question by parents: how do we prepare our children for this world? The answer became a school."
+    },
+    {
+      "id": "admissions-e5f246635c",
+      "page": "admissions",
+      "text": "Admissions"
+    },
+    {
+      "id": "admissions-08cd286b18",
+      "page": "admissions",
+      "text": "Two easy ways to start"
+    },
+    {
+      "id": "admissions-0a3a03a2c0",
+      "page": "admissions",
+      "text": "Enrol directly, or try a free demo class first — most families do the demo. No payment is taken online; we confirm your seat before you pay."
+    },
+    {
+      "id": "admissions-e319ef7500",
+      "page": "admissions",
+      "text": "No payment is taken online. We confirm your seat first, then share bank transfer, JazzCash or Easypaisa details."
+    },
+    {
+      "id": "admissions-9ba61e7263",
+      "page": "admissions",
+      "text": "Book a free demo"
+    },
+    {
+      "id": "admissions-9b9dd2ed4b",
+      "page": "admissions",
+      "text": "Meet an instructor and try the tools before paying anything."
+    },
+    {
+      "id": "admissions-a5f88ccad7",
+      "page": "admissions",
+      "text": "We confirm your seat"
+    },
+    {
+      "id": "admissions-1f61490d2e",
+      "page": "admissions",
+      "text": "A short call to match age, level and a timing that fits school."
+    },
+    {
+      "id": "admissions-9bbb01ea33",
+      "page": "admissions",
+      "text": "Pay your way"
+    },
+    {
+      "id": "admissions-c81a6ec2c1",
+      "page": "admissions",
+      "text": "Bank transfer, JazzCash or Easypaisa — full fee or instalments."
+    },
+    {
+      "id": "admissions-02d279ce2f",
+      "page": "admissions",
+      "text": "Start learning"
+    },
+    {
+      "id": "admissions-31110fb1cb",
+      "page": "admissions",
+      "text": "Joining details the same day, and a first project in week one."
+    },
+    {
+      "id": "admissions-c5dddf9a7a",
+      "page": "admissions",
+      "text": "Need help choosing?"
+    },
+    {
+      "id": "admissions-cf6173d23e",
+      "page": "admissions",
+      "text": "Send us your child's age and interests on WhatsApp and we will suggest two courses that fit."
+    },
+    {
+      "id": "admissions-type-demo-e5f246635c",
+      "page": "admissions_type_demo",
+      "text": "Admissions"
+    },
+    {
+      "id": "admissions-type-demo-08cd286b18",
+      "page": "admissions_type_demo",
+      "text": "Two easy ways to start"
+    },
+    {
+      "id": "admissions-type-demo-0a3a03a2c0",
+      "page": "admissions_type_demo",
+      "text": "Enrol directly, or try a free demo class first — most families do the demo. No payment is taken online; we confirm your seat before you pay."
+    },
+    {
+      "id": "admissions-type-demo-9ba61e7263",
+      "page": "admissions_type_demo",
+      "text": "Book a free demo"
+    },
+    {
+      "id": "admissions-type-demo-9b9dd2ed4b",
+      "page": "admissions_type_demo",
+      "text": "Meet an instructor and try the tools before paying anything."
+    },
+    {
+      "id": "admissions-type-demo-a5f88ccad7",
+      "page": "admissions_type_demo",
+      "text": "We confirm your seat"
+    },
+    {
+      "id": "admissions-type-demo-1f61490d2e",
+      "page": "admissions_type_demo",
+      "text": "A short call to match age, level and a timing that fits school."
+    },
+    {
+      "id": "admissions-type-demo-9bbb01ea33",
+      "page": "admissions_type_demo",
+      "text": "Pay your way"
+    },
+    {
+      "id": "admissions-type-demo-c81a6ec2c1",
+      "page": "admissions_type_demo",
+      "text": "Bank transfer, JazzCash or Easypaisa — full fee or instalments."
+    },
+    {
+      "id": "admissions-type-demo-02d279ce2f",
+      "page": "admissions_type_demo",
+      "text": "Start learning"
+    },
+    {
+      "id": "admissions-type-demo-31110fb1cb",
+      "page": "admissions_type_demo",
+      "text": "Joining details the same day, and a first project in week one."
+    },
+    {
+      "id": "admissions-type-demo-c5dddf9a7a",
+      "page": "admissions_type_demo",
+      "text": "Need help choosing?"
+    },
+    {
+      "id": "admissions-type-demo-cf6173d23e",
+      "page": "admissions_type_demo",
+      "text": "Send us your child's age and interests on WhatsApp and we will suggest two courses that fit."
+    },
+    {
+      "id": "ai-tools-4c34a419e9",
+      "page": "ai-tools",
+      "text": "AI learning hub"
+    },
+    {
+      "id": "ai-tools-e88d9290f4",
+      "page": "ai-tools",
+      "text": "AI tools for learning and creative projects"
+    },
+    {
+      "id": "ai-tools-4fd5a2874a",
+      "page": "ai-tools",
+      "text": "Explore the tools used in academy projects, with practical exercises and guidance on responsible use."
+    },
+    {
+      "id": "ai-tools-495265260f",
+      "page": "ai-tools",
+      "text": "ChatGPT"
+    },
+    {
+      "id": "ai-tools-2a87d064b3",
+      "page": "ai-tools",
+      "text": "Explore ideas, ask follow-up questions and practise explaining concepts in your own words."
+    },
+    {
+      "id": "ai-tools-3d0c3cbb72",
+      "page": "ai-tools",
+      "text": "Keep personal information private and verify answers with class materials."
+    },
+    {
+      "id": "ai-tools-e6ac81fc3d",
+      "page": "ai-tools",
+      "text": "Ask for two explanations of photosynthesis and compare them with your textbook."
+    },
+    {
+      "id": "ai-tools-f60dab43e9",
+      "page": "ai-tools",
+      "text": "Claude"
+    },
+    {
+      "id": "ai-tools-9894ed1433",
+      "page": "ai-tools",
+      "text": "Summarise reading material, organise notes and revise drafts."
+    },
+    {
+      "id": "ai-tools-4e9fd2812f",
+      "page": "ai-tools",
+      "text": "Share public material or work you have permission to upload."
+    },
+    {
+      "id": "ai-tools-1582054a2f",
+      "page": "ai-tools",
+      "text": "Summarise a public article in five points, then check each point against the source."
+    },
+    {
+      "id": "ai-tools-ddba2c9277",
+      "page": "ai-tools",
+      "text": "Gemini"
+    },
+    {
+      "id": "ai-tools-1e3f5ca5d2",
+      "page": "ai-tools",
+      "text": "Explore research questions and organise findings for a class project."
+    },
+    {
+      "id": "ai-tools-eed76f2f64",
+      "page": "ai-tools",
+      "text": "Open the original sources and check their dates before using a claim."
+    },
+    {
+      "id": "ai-tools-5a2ae246d5",
+      "page": "ai-tools",
+      "text": "Compare three sources on a science topic and identify where their findings differ."
+    },
+    {
+      "id": "ai-tools-003acf207c",
+      "page": "ai-tools",
+      "text": "Canva AI"
+    },
+    {
+      "id": "ai-tools-4d9befc7ec",
+      "page": "ai-tools",
+      "text": "Create posters, presentations and other visuals with AI-assisted design tools."
+    },
+    {
+      "id": "ai-tools-7d334475d8",
+      "page": "ai-tools",
+      "text": "Use images you own or have permission to reuse, and follow their attribution terms."
+    },
+    {
+      "id": "ai-tools-3f21ed9408",
+      "page": "ai-tools",
+      "text": "Design a school event poster using a generated background and your own headline."
+    },
+    {
+      "id": "ai-tools-4506f248e8",
+      "page": "ai-tools",
+      "text": "Midjourney"
+    },
+    {
+      "id": "ai-tools-2c66745445",
+      "page": "ai-tools",
+      "text": "Generate images from prompts and explore how wording affects composition and style."
+    },
+    {
+      "id": "ai-tools-460b32320d",
+      "page": "ai-tools",
+      "text": "Use with instructor guidance and get permission before depicting an identifiable person."
+    },
+    {
+      "id": "ai-tools-6565801743",
+      "page": "ai-tools",
+      "text": "Describe the same scene in three styles and compare the results."
+    },
+    {
+      "id": "ai-tools-80a63a7686",
+      "page": "ai-tools",
+      "text": "Runway"
+    },
+    {
+      "id": "ai-tools-2b834d50d7",
+      "page": "ai-tools",
+      "text": "Generate and edit short videos for presentations and creative projects."
+    },
+    {
+      "id": "ai-tools-17ba0e0614",
+      "page": "ai-tools",
+      "text": "Upload footage only when you have permission from the people featured."
+    },
+    {
+      "id": "ai-tools-44ab1591b0",
+      "page": "ai-tools",
+      "text": "Create a short animated introduction for a class presentation."
+    },
+    {
+      "id": "ai-tools-fc64b48ce7",
+      "page": "ai-tools",
+      "text": "ElevenLabs"
+    },
+    {
+      "id": "ai-tools-db0712b010",
+      "page": "ai-tools",
+      "text": "Turn written scripts into narration for audio and video projects."
+    },
+    {
+      "id": "ai-tools-2d2f505d2e",
+      "page": "ai-tools",
+      "text": "Use a licensed synthetic voice or obtain consent before reproducing a real voice."
+    },
+    {
+      "id": "ai-tools-6cd780787d",
+      "page": "ai-tools",
+      "text": "Write and narrate a one-minute script for a science project."
+    },
+    {
+      "id": "ai-tools-56a0e6151d",
+      "page": "ai-tools",
+      "text": "GitHub Copilot"
+    },
+    {
+      "id": "ai-tools-2c72815686",
+      "page": "ai-tools",
+      "text": "Explore code suggestions, alternative implementations and test cases."
+    },
+    {
+      "id": "ai-tools-8635fe3174",
+      "page": "ai-tools",
+      "text": "Review and test every suggestion before adding it to your project."
+    },
+    {
+      "id": "ai-tools-ebb2c8a3cc",
+      "page": "ai-tools",
+      "text": "Write a quiz scoring function, then compare your implementation with Copilot?s suggestion."
+    },
+    {
+      "id": "ai-tools-8406501844",
+      "page": "ai-tools",
+      "text": "NotebookLM"
+    },
+    {
+      "id": "ai-tools-12b3147078",
+      "page": "ai-tools",
+      "text": "Build study guides and ask questions about the reference materials you provide."
+    },
+    {
+      "id": "ai-tools-cdf2e46f2f",
+      "page": "ai-tools",
+      "text": "Upload material you have permission to share and check answers against the original sources."
+    },
+    {
+      "id": "ai-tools-9ead0963ea",
+      "page": "ai-tools",
+      "text": "Turn your class notes into a study guide and verify the suggested practice questions."
+    },
+    {
+      "id": "ai-tools-42228e0a40",
+      "page": "ai-tools",
+      "text": "Learn to use AI properly"
+    },
+    {
+      "id": "ai-tools-a5e0091ac3",
+      "page": "ai-tools",
+      "text": "Reading about tools is not the same as using them with judgement. In our AI courses students practise prompting, checking answers, protecting their privacy and building a small project with each tool."
+    },
+    {
+      "id": "blog-57d7f743bb",
+      "page": "blog",
+      "text": "Journal"
+    },
+    {
+      "id": "blog-86d31621f0",
+      "page": "blog",
+      "text": "Guides for parents who are figuring this out too"
+    },
+    {
+      "id": "blog-3fb17fc068",
+      "page": "blog",
+      "text": "No hype, no jargon. Just clear answers about AI, screen time and the skills worth teaching now."
+    },
+    {
+      "id": "contact-b37456c453",
+      "page": "contact",
+      "text": "Contact"
+    },
+    {
+      "id": "contact-4a3d9c403a",
+      "page": "contact",
+      "text": "Talk to a human"
+    },
+    {
+      "id": "contact-00f21150d6",
+      "page": "contact",
+      "text": "Questions about a course, a timing or a fee — message us and a real instructor or advisor replies, usually within one working day."
+    },
+    {
+      "id": "contact-dc2661eea8",
+      "page": "contact",
+      "text": "Send a message"
+    },
+    {
+      "id": "contact-3fdeadcdea",
+      "page": "contact",
+      "text": "Tell us the student's age and what they are curious about."
+    },
+    {
+      "id": "courses-c402dfc71b",
+      "page": "courses",
+      "text": "Course catalogue"
+    },
+    {
+      "id": "courses-e92898bc1a",
+      "page": "courses",
+      "text": "Find the right class for your child"
+    },
+    {
+      "id": "courses-abf4141790",
+      "page": "courses",
+      "text": "Every course is small-group, project-based and taught by a working professional. All classes meet at our Karachi campus. Filter by category or age group."
+    },
+    {
+      "id": "events-c5497bca58",
+      "page": "events",
+      "text": "Events"
+    },
+    {
+      "id": "events-5f900a452b",
+      "page": "events",
+      "text": "Camps, workshops and competitions"
+    },
+    {
+      "id": "events-e6014d73bb",
+      "page": "events",
+      "text": "Short, high-energy programmes where students build something real in a few days — and meet other kids who love the same things."
+    },
+    {
+      "id": "footer-970d681caf",
+      "page": "Footer",
+      "text": "Simple, fun and practical classes in AI and new technologies for kids and students — a division of Time Global Tech."
+    },
+    {
+      "id": "footer-4b4e155ec7",
+      "page": "Footer",
+      "text": "Quick links"
+    },
+    {
+      "id": "footer-e10753f7af",
+      "page": "Footer",
+      "text": "Popular courses"
+    },
+    {
+      "id": "footer-c49bb4c242",
+      "page": "Footer",
+      "text": "Get in touch"
+    },
+    {
+      "id": "footer-6ed05e720c",
+      "page": "Footer",
+      "text": "Newsletter"
+    },
+    {
+      "id": "home-cd434c4389",
+      "page": "home",
+      "text": "Certificate included"
+    },
+    {
+      "id": "home-bcbd9c69ff",
+      "page": "home",
+      "text": "Verifiable on completion"
+    },
+    {
+      "id": "home-2634a3e7f3",
+      "page": "home",
+      "text": "Live small-group classes"
+    },
+    {
+      "id": "home-962599197c",
+      "page": "home",
+      "text": "Popular right now"
+    },
+    {
+      "id": "home-4fdd9a395d",
+      "page": "home",
+      "text": "Courses kids actually ask for"
+    },
+    {
+      "id": "home-b3eb8b8b89",
+      "page": "home",
+      "text": "Small batches, real projects, and a certificate at the end of every course."
+    },
+    {
+      "id": "home-8428a003cd",
+      "page": "home",
+      "text": "Why choose us"
+    },
+    {
+      "id": "home-02dd562103",
+      "page": "home",
+      "text": "Serious technology, taught gently"
+    },
+    {
+      "id": "home-2314e2fce6",
+      "page": "home",
+      "text": "We are a Time Global Tech division, so the teaching comes from people who build this stuff for a living — but the classroom stays friendly."
+    },
+    {
+      "id": "home-4469b0e9a8",
+      "page": "home",
+      "text": "Expert trainers"
+    },
+    {
+      "id": "home-b436914b45",
+      "page": "home",
+      "text": "Working engineers and designers who teach part-time and know the industry first-hand."
+    },
+    {
+      "id": "home-148ad184fe",
+      "page": "home",
+      "text": "Hands-on projects"
+    },
+    {
+      "id": "home-60b86ab6b8",
+      "page": "home",
+      "text": "Every course ends with something real your child built, tested and can show off."
+    },
+    {
+      "id": "home-bb21d9a9f4",
+      "page": "home",
+      "text": "Kid-friendly teaching"
+    },
+    {
+      "id": "home-db574b7c21",
+      "page": "home",
+      "text": "Small groups, simple language and lots of encouragement — no jargon, no pressure."
+    },
+    {
+      "id": "home-b3e4eb01f1",
+      "page": "home",
+      "text": "Certificates"
+    },
+    {
+      "id": "home-bd59dec305",
+      "page": "home",
+      "text": "A verifiable certificate after every completed course, ready to download and share."
+    },
+    {
+      "id": "home-94486822e5",
+      "page": "home",
+      "text": "Flexible timings"
+    },
+    {
+      "id": "home-dc4b74a188",
+      "page": "home",
+      "text": "Evening and weekend batches take place at our Karachi campus, so school always comes first."
+    },
+    {
+      "id": "home-7986275a4d",
+      "page": "home",
+      "text": "Affordable fees"
+    },
+    {
+      "id": "home-ef8623aadd",
+      "page": "home",
+      "text": "Clear pricing with instalment options and sibling discounts — no hidden charges."
+    },
+    {
+      "id": "home-4d5f2b2f2b",
+      "page": "home",
+      "text": "The learning path"
+    },
+    {
+      "id": "home-8f3f937eb1",
+      "page": "home",
+      "text": "From curious to capable"
+    },
+    {
+      "id": "home-e4ac2ccfa4",
+      "page": "home",
+      "text": "A clear route from first clicks to real, launchable projects — with a step that fits every age."
+    },
+    {
+      "id": "home-60575a6ebb",
+      "page": "home",
+      "text": "Beginner"
+    },
+    {
+      "id": "home-48ba70f098",
+      "page": "home",
+      "text": "Explore & play"
+    },
+    {
+      "id": "home-80fc56a6a1",
+      "page": "home",
+      "text": "Curiosity first. Kids meet technology through games, stories and simple block coding."
+    },
+    {
+      "id": "home-b1cfe72fd2",
+      "page": "home",
+      "text": "Intermediate"
+    },
+    {
+      "id": "home-f905ff9322",
+      "page": "home",
+      "text": "Build & question"
+    },
+    {
+      "id": "home-cad9fb0ae3",
+      "page": "home",
+      "text": "Students start making real things: prompts, small games, robots and posters."
+    },
+    {
+      "id": "home-4d06472695",
+      "page": "home",
+      "text": "Advanced"
+    },
+    {
+      "id": "home-8877b50375",
+      "page": "home",
+      "text": "Create & launch"
+    },
+    {
+      "id": "home-5c8ec66ac9",
+      "page": "home",
+      "text": "Teens work like junior professionals — building, testing and publishing real projects."
+    },
+    {
+      "id": "home-4b098e9220",
+      "page": "home",
+      "text": "Parents & students"
+    },
+    {
+      "id": "home-1434a09150",
+      "page": "home",
+      "text": "What families say"
+    },
+    {
+      "id": "home-79937f3be2",
+      "page": "home",
+      "text": "Real feedback from the people who sit in our classes and drive their children to them."
+    },
+    {
+      "id": "home-3500071337",
+      "page": "home",
+      "text": "From the blog"
+    },
+    {
+      "id": "home-78cd9b1e3a",
+      "page": "home",
+      "text": "Guidance for parents and students"
+    },
+    {
+      "id": "home-734289a02b",
+      "page": "home",
+      "text": "Short, practical reads on AI at home, screen time and the skills that will matter."
+    },
+    {
+      "id": "home-d2e0b2a2e1",
+      "page": "home",
+      "text": "Sit in on a real class before you decide"
+    },
+    {
+      "id": "home-25be910016",
+      "page": "home",
+      "text": "One free 45-minute session with the actual instructor, no payment and no commitment. Your child tries the tools, you meet the teacher, and you both see how it feels."
+    },
+    {
+      "id": "kids-zone-7590cf5a13",
+      "page": "kids-zone",
+      "text": "Kids zone"
+    },
+    {
+      "id": "kids-zone-a57a2245ad",
+      "page": "kids-zone",
+      "text": "Play first. Learn without noticing."
+    },
+    {
+      "id": "kids-zone-00106a180a",
+      "page": "kids-zone",
+      "text": "A quick tech quiz, some genuinely strange facts, and real projects built by students your age. No login, no sign-up — just start."
+    },
+    {
+      "id": "kids-zone-59880b0102",
+      "page": "kids-zone",
+      "text": "The big tech quiz"
+    },
+    {
+      "id": "kids-zone-1778c96591",
+      "page": "kids-zone",
+      "text": "Eight questions on AI, robots, coding and staying safe online. Get one wrong and you learn why — that is the whole point."
+    },
+    {
+      "id": "kids-zone-dc54e8c080",
+      "page": "kids-zone",
+      "text": "The first computer bug was a real moth, found inside a machine in 1947."
+    },
+    {
+      "id": "kids-zone-f77dc6b653",
+      "page": "kids-zone",
+      "text": "A single AI model can be trained on more words than a person reads in 2,000 lifetimes."
+    },
+    {
+      "id": "kids-zone-50ae3f4f66",
+      "page": "kids-zone",
+      "text": "Your phone has more computing power than the guidance computer that landed humans on the Moon."
+    },
+    {
+      "id": "kids-zone-d064051a8f",
+      "page": "kids-zone",
+      "text": "The word 'robot' comes from a Czech play written in 1920."
+    },
+    {
+      "id": "kids-zone-529d1d9882",
+      "page": "kids-zone",
+      "text": "Student projects"
+    },
+    {
+      "id": "kids-zone-48df04b477",
+      "page": "kids-zone",
+      "text": "Built by students, not by us"
+    },
+    {
+      "id": "kids-zone-7b6df40cea",
+      "page": "kids-zone",
+      "text": "Want to build something like this?"
+    },
+    {
+      "id": "kids-zone-e8307050a2",
+      "page": "kids-zone",
+      "text": "Every project on this page started with one class. Pick a course that matches what you like — games, robots, design or video — and bring a friend."
+    },
+    {
+      "id": "parents-2317ee1df9",
+      "page": "parents",
+      "text": "For parents"
+    },
+    {
+      "id": "parents-3e2e5e45fe",
+      "page": "parents",
+      "text": "Everything you want to ask before enrolling"
+    },
+    {
+      "id": "parents-8d5d2bf2dc",
+      "page": "parents",
+      "text": "We would rather answer the awkward questions now than have you find out later. Here is how we handle safety, screen time and progress."
+    },
+    {
+      "id": "parents-5cb1477d57",
+      "page": "parents",
+      "text": "You will always know what we teach"
+    },
+    {
+      "id": "parents-52212b2f93",
+      "page": "parents",
+      "text": "The full syllabus for every course is published before you enrol — no surprises halfway through a term."
+    },
+    {
+      "id": "parents-29b79e4fd9",
+      "page": "parents",
+      "text": "School comes first"
+    },
+    {
+      "id": "parents-8877aafc36",
+      "page": "parents",
+      "text": "Batches run in the evenings and on weekends. Homework is optional and never more than 30 minutes."
+    },
+    {
+      "id": "parents-59eefcfb4c",
+      "page": "parents",
+      "text": "In-person classes in Karachi"
+    },
+    {
+      "id": "parents-1083b305f8",
+      "page": "parents",
+      "text": "Students attend small-group classes at our Karachi campus and work directly with their instructors."
+    },
+    {
+      "id": "parents-fb267ef5a8",
+      "page": "parents",
+      "text": "A monthly progress note"
+    },
+    {
+      "id": "parents-661313b5e4",
+      "page": "parents",
+      "text": "Every student gets a dashboard, and parents receive a short written summary from the instructor each month."
+    },
+    {
+      "id": "parents-0b8a19ed98",
+      "page": "parents",
+      "text": "Frequently asked"
+    },
+    {
+      "id": "parents-6e6f4cebe3",
+      "page": "parents",
+      "text": "Questions parents actually ask us"
+    },
+    {
+      "id": "parents-35544b43c0",
+      "page": "parents",
+      "text": "If yours is not here, message us on WhatsApp and a real person will answer."
+    },
+    {
+      "id": "parents-e42761d5c8",
+      "page": "parents",
+      "text": "Sit in on a class before you decide"
+    },
+    {
+      "id": "parents-3d1f54aaad",
+      "page": "parents",
+      "text": "Book a free 45-minute demo. You can watch the whole session, ask the instructor anything, and leave without paying a rupee."
+    },
+    {
+      "id": "technologies-b2f768a67c",
+      "page": "technologies",
+      "text": "New technologies"
+    },
+    {
+      "id": "technologies-82bfe390de",
+      "page": "technologies",
+      "text": "Ten technologies shaping the next ten years"
+    },
+    {
+      "id": "technologies-f97e56b5e5",
+      "page": "technologies",
+      "text": "Each one explained in a single sentence, with a real example your child will recognise. These are the topics our courses are built around."
+    },
+    {
+      "id": "technologies-4add517d26",
+      "page": "technologies",
+      "text": "Artificial Intelligence"
+    },
+    {
+      "id": "technologies-a5f4e62018",
+      "page": "technologies",
+      "text": "Software that learns patterns from examples instead of following fixed rules."
+    },
+    {
+      "id": "technologies-d058025dbc",
+      "page": "technologies",
+      "text": "Robotics"
+    },
+    {
+      "id": "technologies-586c46d5b9",
+      "page": "technologies",
+      "text": "Machines that sense the world and move in it, driven by code you write."
+    },
+    {
+      "id": "technologies-8d0ae5771c",
+      "page": "technologies",
+      "text": "Internet of Things"
+    },
+    {
+      "id": "technologies-5ed074422b",
+      "page": "technologies",
+      "text": "Everyday objects connected to the internet so they can report and be controlled."
+    },
+    {
+      "id": "technologies-7b7a8d8e94",
+      "page": "technologies",
+      "text": "Cybersecurity"
+    },
+    {
+      "id": "technologies-b2f148192d",
+      "page": "technologies",
+      "text": "The craft of keeping accounts, devices and private information safe from attackers."
+    },
+    {
+      "id": "technologies-efe3fbaa6d",
+      "page": "technologies",
+      "text": "Blockchain"
+    },
+    {
+      "id": "technologies-2c4e2421ff",
+      "page": "technologies",
+      "text": "A shared record that many computers keep identical copies of, so nobody can quietly change it."
+    },
+    {
+      "id": "technologies-907b083dd6",
+      "page": "technologies",
+      "text": "AR & VR"
+    },
+    {
+      "id": "technologies-c3d82cec3c",
+      "page": "technologies",
+      "text": "Layers of digital information placed on the real world, or a fully built world you step into."
+    },
+    {
+      "id": "technologies-ff8847c806",
+      "page": "technologies",
+      "text": "Cloud Computing"
+    },
+    {
+      "id": "technologies-53a48d243d",
+      "page": "technologies",
+      "text": "Renting computing power over the internet instead of owning a big machine."
+    },
+    {
+      "id": "technologies-b72fdbd391",
+      "page": "technologies",
+      "text": "Data Science"
+    },
+    {
+      "id": "technologies-e90f154890",
+      "page": "technologies",
+      "text": "Finding the story inside numbers and using it to make better decisions."
+    },
+    {
+      "id": "technologies-b90ebc91b3",
+      "page": "technologies",
+      "text": "Drones"
+    },
+    {
+      "id": "technologies-35b74cb8bf",
+      "page": "technologies",
+      "text": "Flying robots with cameras and sensors, controlled by a pilot or by software."
+    },
+    {
+      "id": "technologies-f8395fbcaf",
+      "page": "technologies",
+      "text": "3D Printing"
+    },
+    {
+      "id": "technologies-6a54fc8b24",
+      "page": "technologies",
+      "text": "Building a solid object layer by layer from a digital design."
+    },
+    {
+      "id": "technologies-d8d0976a77",
+      "page": "technologies",
+      "text": "Which one should my child learn first?"
+    },
+    {
+      "id": "technologies-ba5f38beb3",
+      "page": "technologies",
+      "text": "Start with AI literacy and block coding — they are accessible from age six and build the thinking every other technology needs. Robotics and web development follow naturally from about ten. Cybersecurity is worth learning alongside any of them."
+    },
+    {
+      "id": "about-cd70703df3",
+      "page": "about",
+      "text": "AI tools"
+    },
+    {
+      "id": "about-4d970e24b2",
+      "page": "about",
+      "text": "Prompting"
+    },
+    {
+      "id": "about-e5e429bcc9",
+      "page": "about",
+      "text": "Data"
+    },
+    {
+      "id": "about-d058025dbc",
+      "page": "about",
+      "text": "Robotics"
+    },
+    {
+      "id": "about-74a54a555f",
+      "page": "about",
+      "text": "Arduino"
+    },
+    {
+      "id": "about-711bf35988",
+      "page": "about",
+      "text": "Sensors"
+    },
+    {
+      "id": "about-6e3604888c",
+      "page": "about",
+      "text": "Python"
+    },
+    {
+      "id": "about-a8323a2a9b",
+      "page": "about",
+      "text": "Web"
+    },
+    {
+      "id": "about-d9a36850b7",
+      "page": "about",
+      "text": "Apps"
+    },
+    {
+      "id": "about-061d504542",
+      "page": "about",
+      "text": "Canva"
+    },
+    {
+      "id": "about-7d1f936f24",
+      "page": "about",
+      "text": "AI art"
+    },
+    {
+      "id": "about-f4beb9af58",
+      "page": "about",
+      "text": "Typography"
+    },
+    {
+      "id": "technologies-8248b58a72",
+      "page": "technologies",
+      "text": "In real life:"
+    },
+    {
+      "id": "home-779e628e86",
+      "page": "home",
+      "text": "Ages 6 – 9"
+    },
+    {
+      "id": "home-510dd67d17",
+      "page": "home",
+      "text": "Ages 10 – 13"
+    },
+    {
+      "id": "home-0d2b125156",
+      "page": "home",
+      "text": "Ages 14 – 17"
+    }
+  ],
+  "pageImages": [
+    {
+      "id": "about-efc5852225",
+      "page": "about",
+      "image": "/images/photo-1522202176988-66273c2fd55f-1200.jpg",
+      "alt": "Students working together in a classroom"
+    },
+    {
+      "id": "about-5e41017e8b",
+      "page": "about",
+      "image": "/images/photo-1494790108377-be9c29b29330-600.jpg",
+      "alt": "Ayesha Khan"
+    },
+    {
+      "id": "about-bc4c6561d8",
+      "page": "about",
+      "image": "/images/photo-1500648767791-00dcc994a43e-600.jpg",
+      "alt": "Hamza Siddiqui"
+    },
+    {
+      "id": "about-0599dc9732",
+      "page": "about",
+      "image": "/images/photo-1544005313-94ddf0286df2-600.jpg",
+      "alt": "Sana Iqbal"
+    },
+    {
+      "id": "about-c5035651e8",
+      "page": "about",
+      "image": "/images/photo-1517841905240-472988babdf9-600.jpg",
+      "alt": "Fatima Noor"
+    },
+    {
+      "id": "home-852172da0a",
+      "page": "home",
+      "image": "/images/photo-1494790108377-be9c29b29330-80.jpg",
+      "alt": ""
+    },
+    {
+      "id": "home-56952eb020",
+      "page": "home",
+      "image": "/images/photo-1507003211169-0a1dd7228f2d-80.jpg",
+      "alt": ""
+    },
+    {
+      "id": "home-956ba9df99",
+      "page": "home",
+      "image": "/images/photo-1544005313-94ddf0286df2-80.jpg",
+      "alt": ""
+    },
+    {
+      "id": "home-c89b297a74",
+      "page": "home",
+      "image": "/images/photo-1500648767791-00dcc994a43e-80.jpg",
+      "alt": ""
+    }
   ]
 }

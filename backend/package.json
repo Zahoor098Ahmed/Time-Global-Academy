@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch --env-file-if-exists=.env src/server.js",
-    "start": "node --env-file-if-exists=.env src/server.js"
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "admin:grant": "node --env-file-if-exists=.env src/grant-admin.js",
+    "account:create": "node --env-file-if-exists=.env src/create-account.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

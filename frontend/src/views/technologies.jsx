@@ -1,3 +1,4 @@
+import { CmsText } from "../ContentContext.jsx";
 import { SiteLink } from "../interactions.jsx";
 
 export default function Page() {
@@ -8,13 +9,13 @@ export default function Page() {
         <div aria-hidden={"true"} className={"pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-brand-orange/15 blur-3xl"} />
         <div className={"relative mx-auto max-w-7xl px-6 py-14 sm:py-16"}>
           <p className={"text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan-ink"}>
-            {"New technologies"}
+            <CmsText id="technologies-b2f768a67c">{"New technologies"}</CmsText>
           </p>
           <h1 className={"mt-3 max-w-3xl font-heading text-4xl font-extrabold leading-tight sm:text-5xl"}>
-            {"Ten technologies shaping the next ten years"}
+            <CmsText id="technologies-82bfe390de">{"Ten technologies shaping the next ten years"}</CmsText>
           </h1>
           <p className={"mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground"}>
-            {"Each one explained in a single sentence, with a real example your child will recognise. These are the topics our courses are built around."}
+            <CmsText id="technologies-f97e56b5e5">{"Each one explained in a single sentence, with a real example your child will recognise. These are the topics our courses are built around."}</CmsText>
           </p>
         </div>
       </section>
@@ -36,14 +37,14 @@ export default function Page() {
                 </svg>
               </span>
               <h2 className={"mt-4 font-heading text-lg font-bold"}>
-                {"Artificial Intelligence"}
+                <CmsText id="technologies-4add517d26">{"Artificial Intelligence"}</CmsText>
               </h2>
               <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                {"Software that learns patterns from examples instead of following fixed rules."}
+                <CmsText id="technologies-a5f4e62018">{"Software that learns patterns from examples instead of following fixed rules."}</CmsText>
               </p>
               <p className={"mt-auto pt-4 text-xs leading-relaxed text-brand-cyan-ink"}>
                 <span className={"font-semibold"}>
-                  {"In real life:"}
+                  <CmsText id="technologies-8248b58a72">{"In real life:"}</CmsText>
                 </span>
                 {" "}
                 {"A photo app that recognises your cat."}
@@ -63,14 +64,14 @@ export default function Page() {
                 </svg>
               </span>
               <h2 className={"mt-4 font-heading text-lg font-bold"}>
-                {"Robotics"}
+                <CmsText id="technologies-d058025dbc">{"Robotics"}</CmsText>
               </h2>
               <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                {"Machines that sense the world and move in it, driven by code you write."}
+                <CmsText id="technologies-586c46d5b9">{"Machines that sense the world and move in it, driven by code you write."}</CmsText>
               </p>
               <p className={"mt-auto pt-4 text-xs leading-relaxed text-brand-cyan-ink"}>
                 <span className={"font-semibold"}>
-                  {"In real life:"}
+                  <CmsText id="technologies-8248b58a72">{"In real life:"}</CmsText>
                 </span>
                 {" "}
                 {"A robot that follows a line on the floor."}
@@ -88,14 +89,14 @@ export default function Page() {
                 </svg>
               </span>
               <h2 className={"mt-4 font-heading text-lg font-bold"}>
-                {"Internet of Things"}
+                <CmsText id="technologies-8d0ae5771c">{"Internet of Things"}</CmsText>
               </h2>
               <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                {"Everyday objects connected to the internet so they can report and be controlled."}
+                <CmsText id="technologies-5ed074422b">{"Everyday objects connected to the internet so they can report and be controlled."}</CmsText>
               </p>
               <p className={"mt-auto pt-4 text-xs leading-relaxed text-brand-cyan-ink"}>
                 <span className={"font-semibold"}>
-                  {"In real life:"}
+                  <CmsText id="technologies-8248b58a72">{"In real life:"}</CmsText>
                 </span>
                 {" "}
                 {"A plant pot that texts you when it is thirsty."}
@@ -111,14 +112,14 @@ export default function Page() {
                 </svg>
               </span>
               <h2 className={"mt-4 font-heading text-lg font-bold"}>
-                {"Cybersecurity"}
+                <CmsText id="technologies-7b7a8d8e94">{"Cybersecurity"}</CmsText>
               </h2>
               <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                {"The craft of keeping accounts, devices and private information safe from attackers."}
+                <CmsText id="technologies-b2f148192d">{"The craft of keeping accounts, devices and private information safe from attackers."}</CmsText>
               </p>
               <p className={"mt-auto pt-4 text-xs leading-relaxed text-brand-cyan-ink"}>
                 <span className={"font-semibold"}>
-                  {"In real life:"}
+                  <CmsText id="technologies-8248b58a72">{"In real life:"}</CmsText>
                 </span>
                 {" "}
                 {"Strong passwords and two-step verification."}
@@ -135,14 +136,14 @@ export default function Page() {
                 </svg>
               </span>
               <h2 className={"mt-4 font-heading text-lg font-bold"}>
-                {"Blockchain"}
+                <CmsText id="technologies-efe3fbaa6d">{"Blockchain"}</CmsText>
               </h2>
               <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                {"A shared record that many computers keep identical copies of, so nobody can quietly change it."}
+                <CmsText id="technologies-2c4e2421ff">{"A shared record that many computers keep identical copies of, so nobody can quietly change it."}</CmsText>
               </p>
               <p className={"mt-auto pt-4 text-xs leading-relaxed text-brand-cyan-ink"}>
                 <span className={"font-semibold"}>
-                  {"In real life:"}
+                  <CmsText id="technologies-8248b58a72">{"In real life:"}</CmsText>
                 </span>
                 {" "}
                 {"A tamper-proof certificate register."}
@@ -161,14 +162,14 @@ export default function Page() {
                 </svg>
               </span>
               <h2 className={"mt-4 font-heading text-lg font-bold"}>
-                {"AR & VR"}
+                <CmsText id="technologies-907b083dd6">{"AR & VR"}</CmsText>
               </h2>
               <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                {"Layers of digital information placed on the real world, or a fully built world you step into."}
+                <CmsText id="technologies-c3d82cec3c">{"Layers of digital information placed on the real world, or a fully built world you step into."}</CmsText>
               </p>
               <p className={"mt-auto pt-4 text-xs leading-relaxed text-brand-cyan-ink"}>
                 <span className={"font-semibold"}>
-                  {"In real life:"}
+                  <CmsText id="technologies-8248b58a72">{"In real life:"}</CmsText>
                 </span>
                 {" "}
                 {"Seeing a 3D heart on the table in biology class."}
@@ -183,14 +184,14 @@ export default function Page() {
                 </svg>
               </span>
               <h2 className={"mt-4 font-heading text-lg font-bold"}>
-                {"Cloud Computing"}
+                <CmsText id="technologies-ff8847c806">{"Cloud Computing"}</CmsText>
               </h2>
               <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                {"Renting computing power over the internet instead of owning a big machine."}
+                <CmsText id="technologies-53a48d243d">{"Renting computing power over the internet instead of owning a big machine."}</CmsText>
               </p>
               <p className={"mt-auto pt-4 text-xs leading-relaxed text-brand-cyan-ink"}>
                 <span className={"font-semibold"}>
-                  {"In real life:"}
+                  <CmsText id="technologies-8248b58a72">{"In real life:"}</CmsText>
                 </span>
                 {" "}
                 {"Your photos appearing on every device."}
@@ -208,14 +209,14 @@ export default function Page() {
                 </svg>
               </span>
               <h2 className={"mt-4 font-heading text-lg font-bold"}>
-                {"Data Science"}
+                <CmsText id="technologies-b72fdbd391">{"Data Science"}</CmsText>
               </h2>
               <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                {"Finding the story inside numbers and using it to make better decisions."}
+                <CmsText id="technologies-e90f154890">{"Finding the story inside numbers and using it to make better decisions."}</CmsText>
               </p>
               <p className={"mt-auto pt-4 text-xs leading-relaxed text-brand-cyan-ink"}>
                 <span className={"font-semibold"}>
-                  {"In real life:"}
+                  <CmsText id="technologies-8248b58a72">{"In real life:"}</CmsText>
                 </span>
                 {" "}
                 {"Spotting which study habit improves grades."}
@@ -230,14 +231,14 @@ export default function Page() {
                 </svg>
               </span>
               <h2 className={"mt-4 font-heading text-lg font-bold"}>
-                {"Drones"}
+                <CmsText id="technologies-b90ebc91b3">{"Drones"}</CmsText>
               </h2>
               <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                {"Flying robots with cameras and sensors, controlled by a pilot or by software."}
+                <CmsText id="technologies-35b74cb8bf">{"Flying robots with cameras and sensors, controlled by a pilot or by software."}</CmsText>
               </p>
               <p className={"mt-auto pt-4 text-xs leading-relaxed text-brand-cyan-ink"}>
                 <span className={"font-semibold"}>
-                  {"In real life:"}
+                  <CmsText id="technologies-8248b58a72">{"In real life:"}</CmsText>
                 </span>
                 {" "}
                 {"Mapping a farm field in minutes."}
@@ -254,14 +255,14 @@ export default function Page() {
                 </svg>
               </span>
               <h2 className={"mt-4 font-heading text-lg font-bold"}>
-                {"3D Printing"}
+                <CmsText id="technologies-f8395fbcaf">{"3D Printing"}</CmsText>
               </h2>
               <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                {"Building a solid object layer by layer from a digital design."}
+                <CmsText id="technologies-6a54fc8b24">{"Building a solid object layer by layer from a digital design."}</CmsText>
               </p>
               <p className={"mt-auto pt-4 text-xs leading-relaxed text-brand-cyan-ink"}>
                 <span className={"font-semibold"}>
-                  {"In real life:"}
+                  <CmsText id="technologies-8248b58a72">{"In real life:"}</CmsText>
                 </span>
                 {" "}
                 {"Printing a replacement part for a robot."}
@@ -272,10 +273,10 @@ export default function Page() {
         <div className={"mt-12 grid gap-6 rounded-4xl border border-border bg-card p-6 shadow-soft sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-center"}>
           <div>
             <h2 className={"font-heading text-2xl font-extrabold"}>
-              {"Which one should my child learn first?"}
+              <CmsText id="technologies-d8d0976a77">{"Which one should my child learn first?"}</CmsText>
             </h2>
             <p className={"mt-3 text-sm leading-relaxed text-muted-foreground"}>
-              {"Start with AI literacy and block coding — they are accessible from age six and build the thinking every other technology needs. Robotics and web development follow naturally from about ten. Cybersecurity is worth learning alongside any of them."}
+              <CmsText id="technologies-ba5f38beb3">{"Start with AI literacy and block coding — they are accessible from age six and build the thinking every other technology needs. Robotics and web development follow naturally from about ten. Cybersecurity is worth learning alongside any of them."}</CmsText>
             </p>
           </div>
           <div className={"flex flex-wrap gap-3 lg:justify-end"}>

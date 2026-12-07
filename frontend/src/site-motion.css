@@ -1,0 +1,173 @@
+:root {
+  --motion-quick: 180ms;
+  --motion-enter: 320ms;
+  --motion-ease: cubic-bezier(.2, .75, .25, 1);
+}
+
+@keyframes academy-enter {
+  from { opacity: .86; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes academy-settle {
+  from { translate: 0 5px; }
+  to { translate: 0 0; }
+}
+
+@keyframes academy-hero-image-in {
+  from { scale: 1.035; }
+  to { scale: 1; }
+}
+
+@keyframes academy-hero-photo-scroll {
+  to { translate: 0 1.25rem; }
+}
+
+@keyframes academy-section-scroll {
+  from { opacity: .9; translate: 0 .75rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes academy-layer-in {
+  from { opacity: .82; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes academy-menu-open {
+  from { opacity: .86; translate: var(--menu-offset, 12px) 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signin-panel,
+  .portal-header,
+  .academy-admin-layout > section {
+    animation: academy-enter var(--motion-enter) var(--motion-ease);
+  }
+
+  .academy-hero-photo img {
+    animation: academy-hero-image-in 640ms var(--motion-ease);
+  }
+
+  .academy-hero-copy > *,
+  .academy-hero-overlays > * {
+    animation: academy-layer-in 420ms var(--motion-ease) var(--entry-delay, 0ms) backwards;
+  }
+  .academy-hero-copy > :nth-child(2) { --entry-delay: 40ms; }
+  .academy-hero-copy > :nth-child(3) { --entry-delay: 75ms; }
+  .academy-hero-copy > :nth-child(4) { --entry-delay: 110ms; }
+  .academy-hero-copy > :nth-child(5),
+  .academy-hero-overlays > :first-child { --entry-delay: 145ms; }
+  .academy-hero-overlays > :nth-child(2) { --entry-delay: 180ms; }
+
+  .academy-hero-benefits {
+    animation: academy-settle 420ms var(--motion-ease);
+  }
+
+  .academy-site main:not(:has(.academy-hero)) > :is(section, article):first-child {
+    animation: academy-enter 300ms var(--motion-ease);
+  }
+
+  .academy-site [data-section-enter] {
+    animation: academy-layer-in 380ms var(--motion-ease) var(--entry-delay, 0ms) backwards;
+  }
+
+  .academy-site [data-section-enter]:focus-within,
+  .academy-hero-copy > :focus-within,
+  .academy-hero-overlays > :focus-within { animation: none; }
+
+  .academy-main-links a::after {
+    content: "";
+    position: absolute;
+    inset-inline: .85rem;
+    bottom: .15rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--academy-active-link);
+    scale: 0 1;
+    transition: scale var(--motion-quick) var(--motion-ease);
+  }
+  .academy-main-links a:is([aria-current="page"], :focus-visible)::after { scale: 1; }
+
+  .mobile-menu[open] {
+    animation: academy-menu-open 240ms var(--motion-ease);
+  }
+
+  [dir="rtl"] .mobile-menu {
+    --menu-offset: -12px;
+  }
+
+  .academy-site :is(a, button),
+  .academy-signin :is(a, button),
+  .portal :is(a, button),
+  .academy-admin-layout :is(a, button) {
+    transition: color var(--motion-quick) ease, background-color var(--motion-quick) ease,
+      border-color var(--motion-quick) ease, box-shadow var(--motion-quick) ease,
+      translate var(--motion-quick) var(--motion-ease);
+  }
+
+  :is(.academy-site, .academy-signin, .portal, .academy-admin-layout) :is(button:not(:disabled), a[class*="rounded"]):active {
+    translate: 0 1px;
+  }
+
+  :is(.academy-site, .academy-signin, .portal, .academy-admin-layout) :is(input, select, textarea) {
+    transition: background-color var(--motion-quick) ease, border-color var(--motion-quick) ease,
+      box-shadow var(--motion-quick) ease;
+  }
+
+  :is(.academy-site, .portal) details[open] > :not(summary) {
+    animation: academy-enter 220ms var(--motion-ease);
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 55%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .academy-site :is(.academy-paper > section, .academy-stats > div, .academy-lab-cta) {
+      animation: academy-section-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .academy-site :is(.academy-paper, .academy-stats) [data-section-enter] { animation: none; }
+    .academy-site .academy-lab-cta:focus-within { animation: none; }
+  }
+  @media (min-width: 681px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .academy-hero-photo {
+      animation: academy-hero-photo-scroll linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 480px;
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .academy-site main :is(article.bg-card, .academy-tool-card),
+  .portal-course {
+    transition: translate 210ms var(--motion-ease), box-shadow 210ms var(--motion-ease),
+      border-color 210ms ease;
+  }
+
+  .academy-site main :is(article.bg-card, .academy-tool-card):hover,
+  .portal-course:hover {
+    translate: 0 -2px;
+  }
+
+  .academy-site main article.bg-card img {
+    transition: scale 360ms var(--motion-ease);
+  }
+
+  .academy-site main article.bg-card:hover img {
+    scale: 1.025;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academy-site .animate-ping,
+  .academy-site .animate-pulse {
+    animation: none;
+  }
+
+  .academy-site main article.bg-card,
+  .academy-site main article.bg-card img {
+    transform: none;
+  }
+}

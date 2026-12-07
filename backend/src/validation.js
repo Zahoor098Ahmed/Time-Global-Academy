@@ -1,5 +1,3 @@
-import catalog from './catalog.json' with { type: 'json' };
-
 const fields = {
   enrollment: {
     required: ['student_name', 'phone', 'email', 'course', 'mode'],
@@ -27,7 +25,7 @@ export function emailAddress(value) {
   return value.trim().toLowerCase();
 }
 
-export function validateSubmission(kind, body) {
+export async function validateSubmission(kind, body, content) {
   const schema = Object.hasOwn(fields, kind) ? fields[kind] : null;
   if (!schema) throw Object.assign(new Error('Form not found.'), { status: 404 });
   const data = {};
@@ -48,9 +46,22 @@ export function validateSubmission(kind, body) {
     }
   }
   if (schema.required.some(name => !data[name])) throw badRequest('Complete the required fields.');
+  if (kind === 'enrollment' && data.mode !== 'Onsite') {
+    throw badRequest('Courses meet in person at the Karachi campus.');
+  }
   const course = data.course || data['demo-course'];
-  if (course && !catalog.courses.some(item => item.id === course) && !(kind === 'demo' && catalog.events.includes(course))) {
-    throw badRequest('Select an available course.');
+  let demoMode = 'Onsite';
+  if (course) {
+    const options = [{ group: 'courses', 'record.id': course }];
+    if (kind === 'demo') options.push({ group: 'events', 'record.title': course });
+    const available = await content.findOne({ published: true, $or: options }, { projection: { group: 1, 'record.mode': 1 } });
+    if (!available) throw badRequest('Select an available course.');
+    if (available.group === 'events') demoMode = available.record.mode;
+  }
+  if (kind === 'demo') {
+    const submitted = data['demo-mode'];
+    if (demoMode !== 'Both' && submitted && submitted !== demoMode) throw badRequest('Select the class mode offered for this demo.');
+    data['demo-mode'] = submitted || (demoMode === 'Both' ? 'Onsite' : demoMode);
   }
   if (data['demo-date']) {
     const date = new Date(data['demo-date'] + 'T00:00:00Z');

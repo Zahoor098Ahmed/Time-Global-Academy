@@ -39,3 +39,126 @@
     - `.reference/dashboard.html`
     - `.reference/admin.html`
     - `.reference/inspect.py`
+
+## 2026-12-07
+
+- **09:46:48 – 09:46:48** ⏱️ Active Coding Session (**1 min**)
+  - 📁 **Files Worked On (1):**
+    - `.gitignore`
+
+- **09:59:18 – 12:17:37** ⏱️ Active Coding Session (**138 min**)
+  - 📁 **Files Worked On (30):**
+    - `frontend/public/images/academy-logo.png`
+    - `frontend/src/seo.js`
+    - `frontend/src/PublicPage.jsx`
+    - `frontend/src/prerender.jsx`
+    - `frontend/index.html`
+    - `frontend/package.json`
+    - `frontend/src/main.jsx`
+    - `frontend/src/pages.js`
+    - `frontend/src/views/home.jsx`
+    - `frontend/scripts/prerender.mjs`
+    - `README.md`
+    - `frontend/vite.config.js`
+    - `backend/.env`
+    - `backend/.gitignore`
+    - `frontend/.gitignore`
+    - `.reference/mongo-test/mongodb.zip`
+    - `.reference/prepare-cms.py`
+    - `frontend/src/views/courses.jsx`
+    - `frontend/src/views/blog.jsx`
+    - `frontend/src/views/events.jsx`
+    - `frontend/src/views/kids-zone.jsx`
+    - `frontend/src/views/parents.jsx`
+    - `frontend/src/views/Footer.jsx`
+    - `frontend/src/views/Header.jsx`
+    - `frontend/src/views/WhatsApp.jsx`
+    - `frontend/src/views/about.jsx`
+    - `frontend/src/views/admissions.jsx`
+    - `frontend/src/views/admissions_type_demo.jsx`
+    - `frontend/src/views/ai-tools.jsx`
+    - `frontend/src/views/contact.jsx`
+
+- **12:21:26 – 12:53:51** ⏱️ Active Coding Session (**32 min**)
+  - 📁 **Files Worked On (11):**
+    - `backend/.env`
+    - `frontend/src/sign-in.css`
+    - `frontend/src/Admin.jsx`
+    - `frontend/src/admin.css`
+    - `backend/.env.example`
+    - `README.md`
+    - `backend/src/server.js`
+    - `frontend/vite.config.js`
+    - `.gitignore`
+    - `backend/src/content.js`
+    - `backend/src/auth.js`
+
+- **13:12:09 – 13:41:23** ⏱️ Active Coding Session (**29 min**)
+  - 📁 **Files Worked On (10):**
+    - `frontend/src/EnrollmentNotice.jsx`
+    - `frontend/src/interactions.jsx`
+    - `frontend/src/Portal.jsx`
+    - `frontend/src/interactions.css`
+    - `frontend/src/portal.css`
+    - `frontend/src/academy-polish.css`
+    - `backend/src/content.js`
+    - `frontend/src/Admin.jsx`
+    - `frontend/src/admin.css`
+    - `frontend/src/main.jsx`
+
+- **13:47:46 – 14:51:22** ⏱️ Active Coding Session (**64 min**)
+  - 📁 **Files Worked On (23):**
+    - `README.md`
+    - `backend/src/auth.js`
+    - `backend/src/server.js`
+    - `backend/src/portal.js`
+    - `backend/src/trainers.js`
+    - `frontend/src/auth.jsx`
+    - `frontend/src/seo.js`
+    - `frontend/src/LearningRecord.jsx`
+    - `frontend/src/Trainer.jsx`
+    - `frontend/src/TrainerManagement.jsx`
+    - `frontend/src/Admin.jsx`
+    - `frontend/src/Portal.jsx`
+    - `frontend/src/main.jsx`
+    - `frontend/src/portal.css`
+    - `frontend/src/academy.json`
+    - `backend/src/academy-seed.json`
+    - `backend/src/content.js`
+    - `frontend/src/views/about.jsx`
+    - `frontend/src/PublicContent.jsx`
+    - `frontend/src/api.js`
+    - `frontend/src/WorkspaceNavigation.jsx`
+    - `frontend/src/admin.css`
+    - `.gitignore`
+
+- **15:08:34 – 15:45:44** ⏱️ Active Coding Session (**37 min**)
+  - 📁 **Files Worked On (13):**
+    - `backend/src/batches.js`
+    - `backend/src/server.js`
+    - `backend/src/portal.js`
+    - `backend/src/trainers.js`
+    - `frontend/src/BatchManagement.jsx`
+    - `frontend/src/Admin.jsx`
+    - `frontend/src/TrainerScreens.jsx`
+    - `frontend/src/Trainer.jsx`
+    - `frontend/src/portal.css`
+    - `backend/src/classroom.js`
+    - `frontend/src/Classroom.jsx`
+    - `frontend/src/Portal.jsx`
+    - `frontend/src/admin.css`
+
+- **16:09:51 – 16:19:30** ⏱️ Active Coding Session (**10 min**)
+  - 📁 **Files Worked On (7):**
+    - `README.md`
+    - `frontend/src/Admin.jsx`
+    - `frontend/src/admin.css`
+    - `frontend/src/Portal.jsx`
+    - `frontend/src/portal.css`
+    - `backend/src/portal.js`
+    - `frontend/src/Classroom.jsx`
+
+- **16:37:05 – 16:39:26** ⏱️ Active Coding Session (**2 min**)
+  - 📁 **Files Worked On (2):**
+    - `frontend/src/Portal.jsx`
+    - `frontend/src/portal.css`

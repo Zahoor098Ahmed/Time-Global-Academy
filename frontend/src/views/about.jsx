@@ -1,6 +1,8 @@
+import { CmsImage, CmsText, useContent } from "../ContentContext.jsx";
 import { SiteLink } from "../interactions.jsx";
 
 export default function Page() {
+  const instructors = useContent().instructors.filter(profile => profile.showOnAbout);
   return (
     <main className={"flex-1"}>
       <section className={"relative overflow-hidden border-b border-border bg-brand-surface"}>
@@ -8,13 +10,13 @@ export default function Page() {
         <div aria-hidden={"true"} className={"pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-brand-orange/15 blur-3xl"} />
         <div className={"relative mx-auto max-w-7xl px-6 py-14 sm:py-16"}>
           <p className={"text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan-ink"}>
-            {"About us"}
+            <CmsText id="about-3ffb811f9b">{"About us"}</CmsText>
           </p>
           <h1 className={"mt-3 max-w-3xl font-heading text-4xl font-extrabold leading-tight sm:text-5xl"}>
-            {"A learning academy built by people who ship technology"}
+            <CmsText id="about-6f43b274ec">{"A learning academy built by people who ship technology"}</CmsText>
           </h1>
           <p className={"mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground"}>
-            {"Time Global Academy is the education division of Time Global Tech. We take the same tools our own engineers and designers use every day and turn them into classes a nine-year-old can enjoy."}
+            <CmsText id="about-0d76227e7a">{"Time Global Academy is the education division of Time Global Tech. We take the same tools our own engineers and designers use every day and turn them into classes a nine-year-old can enjoy."}</CmsText>
           </p>
         </div>
       </section>
@@ -22,17 +24,17 @@ export default function Page() {
         <div className={"grid gap-10 lg:grid-cols-2 lg:items-center"}>
           <div>
             <h2 className={"font-heading text-3xl font-extrabold leading-tight"}>
-              {"Why we started teaching"}
+              <CmsText id="about-ed9b4b23b2">{"Why we started teaching"}</CmsText>
             </h2>
             <div className={"mt-5 space-y-4 text-[15px] leading-7 text-muted-foreground"}>
               <p>
-                {"Our team has spent years building software for clients. Every year we noticed the same thing: the people who thrived were not the ones who memorised the most, but the ones who were comfortable trying, failing and asking good questions."}
+                <CmsText id="about-cd4f6475cb">{"Our team has spent years building software for clients. Every year we noticed the same thing: the people who thrived were not the ones who memorised the most, but the ones who were comfortable trying, failing and asking good questions."}</CmsText>
               </p>
               <p>
-                {"Children are naturally like that. Somewhere between primary school and university, most of them lose it. So we built a place where the trying is the point — with patient instructors, small groups and projects that actually matter to the student."}
+                <CmsText id="about-71c21bc80d">{"Children are naturally like that. Somewhere between primary school and university, most of them lose it. So we built a place where the trying is the point — with patient instructors, small groups and projects that actually matter to the student."}</CmsText>
               </p>
               <p>
-                {"We teach in plain language, in English and Urdu, online and at our campus in the city. Parents are always welcome to sit in on a demo class before paying anything."}
+                <CmsText id="about-3d2d7afc68">{"We teach in plain language, in English and Urdu, at our Time Global Tech campus in Karachi. Parents can sit in on a free demo class."}</CmsText>
               </p>
             </div>
             <div className={"mt-7 flex flex-wrap gap-3"}>
@@ -45,7 +47,7 @@ export default function Page() {
             </div>
           </div>
           <div className={"relative h-72 overflow-hidden rounded-4xl shadow-lift sm:h-96"}>
-            <img src={"/images/photo-1522202176988-66273c2fd55f-1200.jpg"} alt={"Students working together in a classroom"} className={"h-full w-full object-cover"} />
+            <CmsImage id="about-efc5852225" src={"/images/photo-1522202176988-66273c2fd55f-1200.jpg"} alt={"Students working together in a classroom"} className={"h-full w-full object-cover"} />
           </div>
         </div>
         <div className={"mt-14 grid grid-cols-2 gap-4 rounded-4xl border border-border bg-card p-6 shadow-soft sm:grid-cols-4 sm:p-8"}>
@@ -55,7 +57,7 @@ export default function Page() {
               {"+"}
             </p>
             <p className={"mt-1 text-xs font-medium text-muted-foreground"}>
-              {"Students trained"}
+              <CmsText id="about-51bbe14f5f">{"Students trained"}</CmsText>
             </p>
           </div>
           <div className={"text-center"}>
@@ -63,7 +65,7 @@ export default function Page() {
               {"24"}
             </p>
             <p className={"mt-1 text-xs font-medium text-muted-foreground"}>
-              {"Courses"}
+              <CmsText id="about-a16536d78d">{"Courses"}</CmsText>
             </p>
           </div>
           <div className={"text-center"}>
@@ -71,7 +73,7 @@ export default function Page() {
               {"18"}
             </p>
             <p className={"mt-1 text-xs font-medium text-muted-foreground"}>
-              {"Expert instructors"}
+              <CmsText id="about-55cd525a6b">{"Expert instructors"}</CmsText>
             </p>
           </div>
           <div className={"text-center"}>
@@ -80,7 +82,7 @@ export default function Page() {
               {"%"}
             </p>
             <p className={"mt-1 text-xs font-medium text-muted-foreground"}>
-              {"Success rate"}
+              <CmsText id="about-1237410463">{"Success rate"}</CmsText>
             </p>
           </div>
         </div>
@@ -89,10 +91,10 @@ export default function Page() {
         <div className={"mx-auto max-w-7xl px-4 sm:px-6"}>
           <div className={"mx-auto max-w-2xl text-center "}>
             <p className={"mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan-ink"}>
-              {"What we believe"}
+              <CmsText id="about-eea0753847">{"What we believe"}</CmsText>
             </p>
             <h2 className={"font-heading text-3xl font-bold sm:text-4xl"}>
-              {"Four principles behind every class"}
+              <CmsText id="about-b031fef134">{"Four principles behind every class"}</CmsText>
             </h2>
           </div>
           <div className={"mt-10 grid gap-5 sm:grid-cols-2"}>
@@ -107,10 +109,10 @@ export default function Page() {
                 </span>
                 <div>
                   <h3 className={"font-heading text-base font-bold"}>
-                    {"Curiosity before tools"}
+                    <CmsText id="about-7d9ec64eca">{"Curiosity before tools"}</CmsText>
                   </h3>
                   <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                    {"We teach children how to think about technology, not just which buttons to press. Tools change every year; judgement does not."}
+                    <CmsText id="about-0ea33d1d13">{"We teach children how to think about technology, not just which buttons to press. Tools change every year; judgement does not."}</CmsText>
                   </p>
                 </div>
               </div>
@@ -125,10 +127,10 @@ export default function Page() {
                 </span>
                 <div>
                   <h3 className={"font-heading text-base font-bold"}>
-                    {"Safety is not an afterthought"}
+                    <CmsText id="about-f44d53de94">{"Safety is not an afterthought"}</CmsText>
                   </h3>
                   <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                    {"Every AI class includes privacy, honesty and what to do when something feels wrong online."}
+                    <CmsText id="about-6cc277ab25">{"Every AI class includes privacy, honesty and what to do when something feels wrong online."}</CmsText>
                   </p>
                 </div>
               </div>
@@ -145,10 +147,10 @@ export default function Page() {
                 </span>
                 <div>
                   <h3 className={"font-heading text-base font-bold"}>
-                    {"Small groups, real attention"}
+                    <CmsText id="about-affc4bdd98">{"Small groups, real attention"}</CmsText>
                   </h3>
                   <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                    {"Batches stay small so a shy child gets the same patience as a loud one."}
+                    <CmsText id="about-c88ecae2bf">{"Batches stay small so a shy child gets the same patience as a loud one."}</CmsText>
                   </p>
                 </div>
               </div>
@@ -166,10 +168,10 @@ export default function Page() {
                 </span>
                 <div>
                   <h3 className={"font-heading text-base font-bold"}>
-                    {"Something to show at the end"}
+                    <CmsText id="about-96ba29b871">{"Something to show at the end"}</CmsText>
                   </h3>
                   <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                    {"No course ends with a certificate alone. It ends with a project the student built, tested and presented."}
+                    <CmsText id="about-8d292fad03">{"No course ends with a certificate alone. It ends with a project the student built, tested and presented."}</CmsText>
                   </p>
                 </div>
               </div>
@@ -177,191 +179,88 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className={"mx-auto max-w-7xl px-4 py-14 sm:px-6"}>
+      {instructors.length > 0 && <section className={"mx-auto max-w-7xl px-4 py-14 sm:px-6"}>
         <div className={"mx-auto max-w-2xl text-center "}>
           <p className={"mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan-ink"}>
-            {"Our instructors"}
+            <CmsText id="about-c6fb75c4bb">{"Our instructors"}</CmsText>
           </p>
           <h2 className={"font-heading text-3xl font-bold sm:text-4xl"}>
-            {"Working professionals, part-time teachers"}
+            <CmsText id="about-e6488fe52e">{"Working professionals, part-time teachers"}</CmsText>
           </h2>
         </div>
-        <div className={"mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"}>
-          <div className={"h-full"}>
-            <div className={"flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft"}>
-              <div className={"relative h-52"}>
-                <img src={"/images/photo-1494790108377-be9c29b29330-600.jpg"} alt={"Ayesha Khan"} className={"h-full w-full object-cover"} />
-              </div>
-              <div className={"flex flex-1 flex-col p-5"}>
-                <h3 className={"font-heading text-base font-bold"}>
-                  {"Ayesha Khan"}
-                </h3>
-                <p className={"text-xs font-medium text-brand-cyan-ink"}>
-                  {"AI Curriculum Lead"}
-                </p>
-                <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                  {"Ten years in data science, now designing the AI curriculum every student at the academy follows."}
-                </p>
-                <div className={"mt-auto flex flex-wrap gap-1.5 pt-3"}>
-                  <span className={"rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground"}>
-                    {"AI tools"}
-                  </span>
-                  <span className={"rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground"}>
-                    {"Prompting"}
-                  </span>
-                  <span className={"rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground"}>
-                    {"Data"}
-                  </span>
-                </div>
-              </div>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {instructors.map(profile => <article key={profile.id} className="academy-media-card flex h-full flex-col overflow-hidden rounded-4xl border border-border bg-card shadow-soft">
+            {profile.image && <div className="h-52 overflow-hidden">
+              <img src={profile.image} alt="" className="h-full w-full object-cover" loading="lazy" />
+            </div>}
+            <div className="academy-card-body flex flex-1 flex-col">
+              <h3 className="font-heading text-base font-bold">{profile.name}</h3>
+              {profile.title && <p className="text-xs font-medium text-brand-cyan-ink">{profile.title}</p>}
+              {profile.bio && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{profile.bio}</p>}
+              {profile.specialties.length > 0 && <ul className="mt-auto flex flex-wrap gap-1.5 pt-3">
+                {profile.specialties.map((specialty, index) => <li key={index} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-muted-foreground">{specialty}</li>)}
+              </ul>}
             </div>
-          </div>
-          <div className={"h-full"}>
-            <div className={"flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft"}>
-              <div className={"relative h-52"}>
-                <img src={"/images/photo-1500648767791-00dcc994a43e-600.jpg"} alt={"Hamza Siddiqui"} className={"h-full w-full object-cover"} />
-              </div>
-              <div className={"flex flex-1 flex-col p-5"}>
-                <h3 className={"font-heading text-base font-bold"}>
-                  {"Hamza Siddiqui"}
-                </h3>
-                <p className={"text-xs font-medium text-brand-cyan-ink"}>
-                  {"Robotics Engineer & Trainer"}
-                </p>
-                <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                  {"Builds industrial robots by day and runs the academy's robotics lab on weekends."}
-                </p>
-                <div className={"mt-auto flex flex-wrap gap-1.5 pt-3"}>
-                  <span className={"rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground"}>
-                    {"Robotics"}
-                  </span>
-                  <span className={"rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground"}>
-                    {"Arduino"}
-                  </span>
-                  <span className={"rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground"}>
-                    {"Sensors"}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className={"h-full"}>
-            <div className={"flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft"}>
-              <div className={"relative h-52"}>
-                <img src={"/images/photo-1544005313-94ddf0286df2-600.jpg"} alt={"Sana Iqbal"} className={"h-full w-full object-cover"} />
-              </div>
-              <div className={"flex flex-1 flex-col p-5"}>
-                <h3 className={"font-heading text-base font-bold"}>
-                  {"Sana Iqbal"}
-                </h3>
-                <p className={"text-xs font-medium text-brand-cyan-ink"}>
-                  {"Software Engineer"}
-                </p>
-                <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                  {"Full-stack developer who believes every teenager should ship at least one real project."}
-                </p>
-                <div className={"mt-auto flex flex-wrap gap-1.5 pt-3"}>
-                  <span className={"rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground"}>
-                    {"Python"}
-                  </span>
-                  <span className={"rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground"}>
-                    {"Web"}
-                  </span>
-                  <span className={"rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground"}>
-                    {"Apps"}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className={"h-full"}>
-            <div className={"flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft"}>
-              <div className={"relative h-52"}>
-                <img src={"/images/photo-1517841905240-472988babdf9-600.jpg"} alt={"Fatima Noor"} className={"h-full w-full object-cover"} />
-              </div>
-              <div className={"flex flex-1 flex-col p-5"}>
-                <h3 className={"font-heading text-base font-bold"}>
-                  {"Fatima Noor"}
-                </h3>
-                <p className={"text-xs font-medium text-brand-cyan-ink"}>
-                  {"Design Trainer"}
-                </p>
-                <p className={"mt-2 text-sm leading-relaxed text-muted-foreground"}>
-                  {"Brand designer teaching students that good taste is a skill you can practise."}
-                </p>
-                <div className={"mt-auto flex flex-wrap gap-1.5 pt-3"}>
-                  <span className={"rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground"}>
-                    {"Canva"}
-                  </span>
-                  <span className={"rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground"}>
-                    {"AI art"}
-                  </span>
-                  <span className={"rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground"}>
-                    {"Typography"}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
+          </article>)}
         </div>
-      </section>
+      </section>}
       <section className={"border-y border-border bg-brand-surface py-14"}>
         <div className={"mx-auto max-w-7xl px-4 sm:px-6"}>
           <div className={"mx-auto max-w-2xl text-center "}>
             <p className={"mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan-ink"}>
-              {"Why families choose us"}
+              <CmsText id="about-ed6f40cec1">{"Why families choose us"}</CmsText>
             </p>
             <h2 className={"font-heading text-3xl font-bold sm:text-4xl"}>
-              {"Six things we do differently"}
+              <CmsText id="about-631d0e0953">{"Six things we do differently"}</CmsText>
             </h2>
           </div>
           <div className={"mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"}>
             <div className={"rounded-3xl border border-border bg-card p-5 shadow-soft"}>
               <h3 className={"font-heading text-base font-bold"}>
-                {"Expert trainers"}
+                <CmsText id="about-4469b0e9a8">{"Expert trainers"}</CmsText>
               </h3>
               <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                {"Working engineers and designers who teach part-time and know the industry first-hand."}
+                <CmsText id="about-b436914b45">{"Working engineers and designers who teach part-time and know the industry first-hand."}</CmsText>
               </p>
             </div>
             <div className={"rounded-3xl border border-border bg-card p-5 shadow-soft"}>
               <h3 className={"font-heading text-base font-bold"}>
-                {"Hands-on projects"}
+                <CmsText id="about-148ad184fe">{"Hands-on projects"}</CmsText>
               </h3>
               <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                {"Every course ends with something real your child built, tested and can show off."}
+                <CmsText id="about-60b86ab6b8">{"Every course ends with something real your child built, tested and can show off."}</CmsText>
               </p>
             </div>
             <div className={"rounded-3xl border border-border bg-card p-5 shadow-soft"}>
               <h3 className={"font-heading text-base font-bold"}>
-                {"Kid-friendly teaching"}
+                <CmsText id="about-bb21d9a9f4">{"Kid-friendly teaching"}</CmsText>
               </h3>
               <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                {"Small groups, simple language and lots of encouragement — no jargon, no pressure."}
+                <CmsText id="about-db574b7c21">{"Small groups, simple language and lots of encouragement — no jargon, no pressure."}</CmsText>
               </p>
             </div>
             <div className={"rounded-3xl border border-border bg-card p-5 shadow-soft"}>
               <h3 className={"font-heading text-base font-bold"}>
-                {"Certificates"}
+                <CmsText id="about-b3e4eb01f1">{"Certificates"}</CmsText>
               </h3>
               <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                {"A verifiable certificate after every completed course, ready to download and share."}
+                <CmsText id="about-bd59dec305">{"A verifiable certificate after every completed course, ready to download and share."}</CmsText>
               </p>
             </div>
             <div className={"rounded-3xl border border-border bg-card p-5 shadow-soft"}>
               <h3 className={"font-heading text-base font-bold"}>
-                {"Flexible timings"}
+                <CmsText id="about-94486822e5">{"Flexible timings"}</CmsText>
               </h3>
               <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                {"Weekday evenings and weekend batches, online or onsite, so school always comes first."}
+                <CmsText id="about-dc4b74a188">{"Evening and weekend batches take place at our Karachi campus, so school always comes first."}</CmsText>
               </p>
             </div>
             <div className={"rounded-3xl border border-border bg-card p-5 shadow-soft"}>
               <h3 className={"font-heading text-base font-bold"}>
-                {"Affordable fees"}
+                <CmsText id="about-7986275a4d">{"Affordable fees"}</CmsText>
               </h3>
               <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                {"Clear pricing with instalment options and sibling discounts — no hidden charges."}
+                <CmsText id="about-ef8623aadd">{"Clear pricing with instalment options and sibling discounts — no hidden charges."}</CmsText>
               </p>
             </div>
           </div>
@@ -373,10 +272,10 @@ export default function Page() {
             {"Our parent company"}
           </div>
           <h2 className={"mt-4 font-heading text-2xl font-extrabold sm:text-3xl"}>
-            {"Time Global Tech"}
+            <CmsText id="about-3d37481cdb">{"Time Global Tech"}</CmsText>
           </h2>
           <p className={"mt-3 max-w-2xl text-sm leading-relaxed opacity-80 sm:text-base"}>
-            {"Time Global Tech builds software, automation and digital products for businesses. The academy exists because our own team kept being asked the same question by parents: how do we prepare our children for this world? The answer became a school."}
+            <CmsText id="about-2dc44a9c56">{"Time Global Tech builds software, automation and digital products for businesses. The academy exists because our own team kept being asked the same question by parents: how do we prepare our children for this world? The answer became a school."}</CmsText>
           </p>
           <div className={"mt-6 flex flex-wrap gap-3"}>
             <a href={"https://timeglobaltech.com"} target={"_blank"} rel={"noreferrer"} className={"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 shadow h-9 px-4 py-2 rounded-full bg-brand-cyan text-brand-orange-ink hover:bg-brand-cyan/90"}>

@@ -1,3 +1,4 @@
+import { ContactLink, SiteSetting, CmsText } from "../ContentContext.jsx";
 import { SubmissionForm } from "../interactions.jsx";
 
 export default function Page() {
@@ -8,20 +9,20 @@ export default function Page() {
         <div aria-hidden={"true"} className={"pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-brand-orange/15 blur-3xl"} />
         <div className={"relative mx-auto max-w-7xl px-6 py-14 sm:py-16"}>
           <p className={"text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan-ink"}>
-            {"Contact"}
+            <CmsText id="contact-b37456c453">{"Contact"}</CmsText>
           </p>
           <h1 className={"mt-3 max-w-3xl font-heading text-4xl font-extrabold leading-tight sm:text-5xl"}>
-            {"Talk to a human"}
+            <CmsText id="contact-4a3d9c403a">{"Talk to a human"}</CmsText>
           </h1>
           <p className={"mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground"}>
-            {"Questions about a course, a timing or a fee — message us and a real instructor or advisor replies, usually within one working day."}
+            <CmsText id="contact-00f21150d6">{"Questions about a course, a timing or a fee — message us and a real instructor or advisor replies, usually within one working day."}</CmsText>
           </p>
         </div>
       </section>
       <section className={"mx-auto max-w-7xl px-4 py-12 sm:px-6"}>
         <div className={"grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-start"}>
           <div className={"space-y-3"}>
-            <a href={"tel:+923001234567"} rel={"noreferrer"} className={"flex items-center gap-4 rounded-3xl border border-border bg-card p-4 shadow-soft transition-colors hover:border-brand-cyan/60"}>
+            <ContactLink kind="phone" rel={"noreferrer"} className={"flex items-center gap-4 rounded-3xl border border-border bg-card p-4 shadow-soft transition-colors hover:border-brand-cyan/60"}>
               <span className={"grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-brand-cyan/15 text-brand-cyan-ink"}>
                 <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-phone h-5 w-5"}>
                   <path d={"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"} />
@@ -32,11 +33,11 @@ export default function Page() {
                   {"Phone"}
                 </span>
                 <span className={"mt-0.5 block break-words text-sm font-medium"}>
-                  {"+92 300 1234567"}
+                  <SiteSetting name="phone" />
                 </span>
               </span>
-            </a>
-            <a href={"https://wa.me/923001234567"} target={"_blank"} rel={"noreferrer"} className={"flex items-center gap-4 rounded-3xl border border-border bg-card p-4 shadow-soft transition-colors hover:border-brand-cyan/60"}>
+            </ContactLink>
+            <ContactLink kind="whatsapp" target={"_blank"} rel={"noreferrer"} className={"flex items-center gap-4 rounded-3xl border border-border bg-card p-4 shadow-soft transition-colors hover:border-brand-cyan/60"}>
               <span className={"grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-brand-cyan/15 text-brand-cyan-ink"}>
                 <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-message-circle h-5 w-5"}>
                   <path d={"M7.9 20A9 9 0 1 0 4 16.1L2 22Z"} />
@@ -47,11 +48,11 @@ export default function Page() {
                   {"WhatsApp"}
                 </span>
                 <span className={"mt-0.5 block break-words text-sm font-medium"}>
-                  {"+92 300 1234567"}
+                  <SiteSetting name="whatsapp" />
                 </span>
               </span>
-            </a>
-            <a href={"mailto:hello@timeglobalacademy.com"} rel={"noreferrer"} className={"flex items-center gap-4 rounded-3xl border border-border bg-card p-4 shadow-soft transition-colors hover:border-brand-cyan/60"}>
+            </ContactLink>
+            <ContactLink kind="email" rel={"noreferrer"} className={"flex items-center gap-4 rounded-3xl border border-border bg-card p-4 shadow-soft transition-colors hover:border-brand-cyan/60"}>
               <span className={"grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-brand-cyan/15 text-brand-cyan-ink"}>
                 <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-mail h-5 w-5"}>
                   <rect width={"20"} height={"16"} x={"2"} y={"4"} rx={"2"} />
@@ -63,10 +64,10 @@ export default function Page() {
                   {"Email"}
                 </span>
                 <span className={"mt-0.5 block break-words text-sm font-medium"}>
-                  {"hello@timeglobalacademy.com"}
+                  <SiteSetting name="email" />
                 </span>
               </span>
-            </a>
+            </ContactLink>
             <div className={"flex items-center gap-4 rounded-3xl border border-border bg-card p-4 shadow-soft"}>
               <span className={"grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-brand-cyan/15 text-brand-cyan-ink"}>
                 <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-map-pin h-5 w-5"}>
@@ -79,7 +80,7 @@ export default function Page() {
                   {"Campus"}
                 </span>
                 <span className={"mt-0.5 block break-words text-sm font-medium"}>
-                  {"3rd Floor, Time Global Tech, Shahrah-e-Faisal, Karachi"}
+                  <SiteSetting name="address" />
                 </span>
               </span>
             </div>
@@ -102,10 +103,10 @@ export default function Page() {
           </div>
           <div className={"rounded-4xl border border-border bg-card p-5 shadow-soft sm:p-8"}>
             <h2 className={"font-heading text-xl font-bold"}>
-              {"Send a message"}
+              <CmsText id="contact-dc2661eea8">{"Send a message"}</CmsText>
             </h2>
             <p className={"mt-1 text-sm text-muted-foreground"}>
-              {"Tell us the student's age and what they are curious about."}
+              <CmsText id="contact-3fdeadcdea">{"Tell us the student's age and what they are curious about."}</CmsText>
             </p>
             <div className={"mt-6"}>
               <SubmissionForm className={"space-y-4"} kind={"contact"}>

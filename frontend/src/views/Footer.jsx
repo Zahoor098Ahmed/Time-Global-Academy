@@ -1,4 +1,4 @@
-import { ContactLink, SiteSetting, SocialLink, CmsText } from "../ContentContext.jsx";
+import { ContactLink, SiteSetting, SocialLink, SettingLink, CmsText } from "../ContentContext.jsx";
 import { PopularLinks } from "../PublicContent.jsx";
 import { Copy, SubmissionForm, SiteLink } from "../interactions.jsx";
 
@@ -175,12 +175,12 @@ export default function Footer() {
             {" "}<SiteSetting name="name" />{". A Time Global Tech Company."}
           </p>
           <div className={"flex items-center gap-5"}>
-            <SiteLink className={"hover:text-foreground"} href={"/privacy"}>
+            <SettingLink className={"hover:text-foreground"} name="privacyUrl" fallback="/privacy">
               {"Privacy"}
-            </SiteLink>
-            <SiteLink className={"hover:text-foreground"} href={"/terms"}>
+            </SettingLink>
+            <SettingLink className={"hover:text-foreground"} name="termsUrl" fallback="/terms">
               {"Terms"}
-            </SiteLink>
+            </SettingLink>
             <SiteLink className={"inline-flex items-center gap-1 font-semibold text-foreground hover:text-brand-cyan-ink"} href={"/about#time-global-tech"}>
               <Copy ur={"ٹائم گلوبل ٹیک پر واپس"}>{"Back to Time Global Tech"}</Copy>
               <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-arrow-up-right h-3 w-3"}>

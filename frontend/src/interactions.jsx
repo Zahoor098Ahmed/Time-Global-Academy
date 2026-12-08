@@ -7,6 +7,7 @@ import { Brand, ThemeToggle } from './brand';
 
 import { Copy, SiteLink, LanguageButton } from './preferences';
 import EnrollmentNotice from './EnrollmentNotice';
+import { courseFormats } from './class-format';
 
 export { Copy, SiteLink, LanguageButton, Preferences } from './preferences';
 const SelectedCourse = createContext();
@@ -44,7 +45,7 @@ export function MobileMenu({ children, signedIn, ...props }) {
   </>;
 }
 
-const initialFilters = { search: '', category: 'All', age: 'All', sort: 'popular' };
+const initialFilters = { search: '', category: 'All', age: 'All', format: 'All', sort: 'popular' };
 export function PageInteractions({ children }) {
   const [filters, setFilters] = useState(initialFilters);
   const academy = useContent();
@@ -67,7 +68,8 @@ export function PageInteractions({ children }) {
   const courses = academy.courses.filter(item =>
     (!keyword || [item.title, item.description, item.category].some(value => value.toLowerCase().includes(keyword))) &&
     (filters.category === 'All' || item.category === filters.category) &&
-    (filters.age === 'All' || item.age_group === filters.age)
+    (filters.age === 'All' || item.age_group === filters.age) &&
+    (filters.format === 'All' || courseFormats(item.mode).includes(filters.format))
   ).sort(order);
   return <Catalogue.Provider value={{ filters, setFilter, courses, reset: () => setFilters(initialFilters) }}>
       <SelectedCourse.Provider value={{ course, setCourse }}>
@@ -89,6 +91,7 @@ export function CourseSearch(props) {
 }
 
 const selectors = {
+  'Filter by class format': ['format', [['All', 'Online & in person'], ['Online', 'Online classes'], ['Onsite', 'In-person classes']]],
   'Sort courses': ['sort', [['popular', 'Most popular'], ['rating', 'Highest rated'], ['price-asc', 'Fee: low to high'], ['price-desc', 'Fee: high to low']]],
 };
 const modeChoices = [['Onsite', 'In person'], ['Online', 'Online'], ['Either', 'Either is fine']];
@@ -102,13 +105,15 @@ export function FilterSelect({ control, className }) {
     ? ['age', [['All', 'All ages'], ...ages.map(age => [age, 'Ages ' + age])]]
     : selectors[control];
   const isCourse = control.endsWith('course');
-  const eventMode = academy.events.find(item => item.title === course)?.mode;
-  const modes = eventMode === 'Both' ? modeChoices : modeChoices.filter(([value]) => value === (eventMode || 'Onsite'));
+  // A demo can be for an event (matched by title) or a course; enrolments choose online or in person, not either.
+  const offered = (academy.events.find(item => item.title === course) || academy.courses.find(item => item.id === course))?.mode || 'Both';
+  const allowed = control === 'mode' ? modeChoices.filter(([value]) => value !== 'Either') : modeChoices;
+  const modes = offered === 'Both' ? allowed : allowed.filter(([value]) => value === offered);
   const choices = filter?.[1] || (isCourse ? [
     ...(control === 'demo-course' ? [['', 'Any course'], ...academy.events.map(({ title }) => [title, title])] : []),
     ...academy.courses.map(({ id, title }) => [id, title]),
   ] : modes);
-  return <select key={control === 'demo-mode' ? course : control} className={className + ' academy-select'} id={filter ? undefined : control} name={filter ? undefined : control}
+  return <select key={control.endsWith('mode') ? control + ':' + course : control} className={className + ' academy-select'} id={filter ? undefined : control} name={filter ? undefined : control}
     aria-label={filter ? control : undefined} value={filter ? filters[filter[0]] : isCourse ? course : undefined}
     defaultValue={!filter && !isCourse ? modes[0]?.[0] : undefined}
     onChange={filter ? event => setFilter(filter[0], event.target.value) : isCourse ? event => setCourse(event.target.value) : undefined}>

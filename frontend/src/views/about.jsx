@@ -34,7 +34,7 @@ export default function Page() {
                 <CmsText id="about-71c21bc80d">{"Children are naturally like that. Somewhere between primary school and university, most of them lose it. So we built a place where the trying is the point — with patient instructors, small groups and projects that actually matter to the student."}</CmsText>
               </p>
               <p>
-                <CmsText id="about-3d2d7afc68">{"We teach in plain language, in English and Urdu, at our Time Global Tech campus in Karachi. Parents can sit in on a free demo class."}</CmsText>
+                <CmsText id="about-3d2d7afc68">{"We teach in plain language, in English and Urdu, online and at our Time Global Tech campus in Karachi. Parents can sit in on a free demo class."}</CmsText>
               </p>
             </div>
             <div className={"mt-7 flex flex-wrap gap-3"}>
@@ -252,7 +252,7 @@ export default function Page() {
                 <CmsText id="about-94486822e5">{"Flexible timings"}</CmsText>
               </h3>
               <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                <CmsText id="about-dc4b74a188">{"Evening and weekend batches take place at our Karachi campus, so school always comes first."}</CmsText>
+                <CmsText id="about-dc4b74a188">{"Evening and weekend batches run online and at our Karachi campus, so school always comes first."}</CmsText>
               </p>
             </div>
             <div className={"rounded-3xl border border-border bg-card p-5 shadow-soft"}>

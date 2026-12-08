@@ -96,7 +96,7 @@ export default function Page() {
                   {"Opening hours"}
                 </span>
                 <span className={"mt-0.5 block break-words text-sm font-medium"}>
-                  {"Mon – Sat, 10:00 AM – 8:00 PM"}
+                  <SiteSetting name="hours" />
                 </span>
               </span>
             </div>

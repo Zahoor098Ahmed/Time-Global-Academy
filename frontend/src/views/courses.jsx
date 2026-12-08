@@ -15,7 +15,7 @@ export default function Page() {
             <CmsText id="courses-e92898bc1a">{"Find the right class for your child"}</CmsText>
           </h1>
           <p className={"mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground"}>
-            <CmsText id="courses-abf4141790">{"Every course is small-group, project-based and taught by a working professional. All classes meet at our Karachi campus. Filter by category or age group."}</CmsText>
+            <CmsText id="courses-abf4141790">{"Every course is small-group, project-based and taught by a working professional. Join live online or in person at our Karachi campus. Filter by category, age group or class format."}</CmsText>
           </p>
           <div className={"relative mt-7 max-w-xl"}>
             <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-search absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"}>
@@ -30,6 +30,7 @@ export default function Page() {
         <Categories type="courses" />
         <div className={"mt-6 flex flex-wrap items-center gap-3"}>
           <FilterSelect control={"Filter by age group"} className={"flex h-9 items-center justify-between whitespace-nowrap border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background data-[placeholder]:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 w-[150px] rounded-full"} />
+          <FilterSelect control={"Filter by class format"} className={"flex h-9 items-center justify-between whitespace-nowrap border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background data-[placeholder]:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 w-[150px] rounded-full"} />
           <FilterSelect control={"Sort courses"} className={"flex h-9 items-center justify-between whitespace-nowrap border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background data-[placeholder]:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 w-[180px] rounded-full"} />
           <CourseCount />
         </div>

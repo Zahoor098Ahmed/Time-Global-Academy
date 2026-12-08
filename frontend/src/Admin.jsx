@@ -7,6 +7,7 @@ import TrainerManagement from './TrainerManagement';
 import { LearningEditor } from './LearningRecord';
 import WorkspaceNavigation from './WorkspaceNavigation';
 import BatchManagement from './BatchManagement';
+import { courseFormats, formatLabel, formatOptions } from './class-format';
 import './admin.css';
 
 const groups = {
@@ -38,6 +39,13 @@ function Field({ name, example, draft, change }) {
   if (typeof example === 'boolean') return <label className="flex items-center gap-2 text-sm font-medium">
     <input type="checkbox" checked={Boolean(value)} onChange={event => change(name, event.target.checked)} /> {label}
   </label>;
+  if (name === 'mode') return <label className="block space-y-1 text-sm font-medium">
+    <span>Class format</span>
+    <select className={input} value={value || 'Onsite'} onChange={event => change(name, event.target.value)}>
+      {formatOptions.map(([key, title]) => <option key={key} value={key}>{title}</option>)}
+    </select>
+    <span className="text-xs text-muted-foreground">In person classes meet at the Karachi campus. With both, students choose when they enrol.</span>
+  </label>;
   const control = Array.isArray(example) || ['text', 'description', 'content', 'quote', 'excerpt', 'a', 'explanation'].includes(name)
     ? <textarea className={input} rows={name === 'content' ? 10 : Array.isArray(example) ? 4 : 3} value={value ?? ''} onChange={event => change(name, event.target.value)} />
     : <input className={input} type={typeof example === 'number' ? 'number' : name === 'date' ? 'date' : name === 'email' ? 'email' : 'text'}
@@ -48,6 +56,9 @@ function Field({ name, example, draft, change }) {
     {name === 'syllabus' && <span className="text-xs text-muted-foreground">One lesson per line, in the format Week number | Title | Detail.</span>}
     {Array.isArray(example) && name !== 'syllabus' && <span className="text-xs text-muted-foreground">One item per line.</span>}
     {name === 'content' && <span className="text-xs text-muted-foreground">Start a heading with ## and a bullet with -.</span>}
+    {name.endsWith('Url') && <span className="text-xs text-muted-foreground">
+      {['privacyUrl', 'termsUrl'].includes(name) ? 'Leave empty to use the academy’s own ' + (name === 'termsUrl' ? '/terms' : '/privacy') + ' page, or enter another page or HTTPS link.'
+        : 'The academy’s own profile page, such as https://www.facebook.com/timeglobalacademy. Leave empty to hide it on the website.'}</span>}
   </label>;
 }
 
@@ -92,7 +103,7 @@ function ContentEditor({ group }) {
   function edit(item) {
     setStatus({});
     const record = item?.record || Object.fromEntries(Object.entries(list.template).map(([name, value]) => [
-      name, Array.isArray(value) ? [] : typeof value === 'string' ? '' : typeof value === 'number' ? 0 : false,
+      name, name === 'mode' ? 'Both' : Array.isArray(value) ? [] : typeof value === 'string' ? '' : typeof value === 'number' ? 0 : false,
     ]));
     setDraft({ fields: draftFields(record), published: item?.published ?? false, revision: item ? item.revision || 0 : null });
   }
@@ -152,10 +163,9 @@ function ContentEditor({ group }) {
             {list.profiles?.map(({ record, published }) => <option key={record.id} value={record.id}>{record.name}{published ? '' : ' (Draft)'}</option>)}
           </select>
         </label>}
-        {Object.entries(list.template).filter(([name]) => !['id', 'page', 'instructorProfile'].includes(name) && !(group === 'courses' && (name === 'mode' || ((draft.fields.instructorProfile || draft.fields.instructorProfile === null) && name.startsWith('instructor'))))).map(([name, example]) =>
+        {Object.entries(list.template).filter(([name]) => !['id', 'page', 'instructorProfile'].includes(name) && !(group === 'courses' && (draft.fields.instructorProfile || draft.fields.instructorProfile === null) && name.startsWith('instructor'))).map(([name, example]) =>
           <Field key={name} name={name} example={example} draft={draft.fields}
             change={(key, value) => setDraft(current => ({ ...current, fields: { ...current.fields, [key]: value } }))} />)}
-        {group === 'courses' && <p className="text-sm text-muted-foreground">Class format: In person at the Karachi campus</p>}
         {!list.fixed && <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" checked={draft.published}
           onChange={event => setDraft(current => ({ ...current, published: event.target.checked }))} /> Published</label>}
         <Alert {...status} />
@@ -204,7 +214,7 @@ function FeeEditor({ item, onSave }) {
 const enrollmentDate = new Intl.DateTimeFormat('en-PK', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Karachi' });
 const enrollmentFee = new Intl.NumberFormat('en-PK', { style: 'currency', currency: 'PKR' });
 
-function EnrollmentInbox({ snapshot, batches, status, page, setPage, onStatus, onBatch, onSave }) {
+function EnrollmentInbox({ snapshot, batches, courseModes, status, page, setPage, onStatus, onBatch, onMode, onSave }) {
   const [selected, setSelected] = useState('');
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState('overview');
@@ -216,7 +226,6 @@ function EnrollmentInbox({ snapshot, batches, status, page, setPage, onStatus, o
   const enrolled = item?.createdAt ? new Date(item.createdAt) : null;
   const details = item ? [
     ['Phone', item.phone], ['Email', item.email],
-    ['Class format', item.mode === 'Onsite' ? 'In person' : item.mode],
     ['Student age', item.student_age], ['Parent name', item.parent_name],
     ['City', item.city], ['Preferred time', item.timing],
   ].filter(([, value]) => value && String(value).trim().toLowerCase() !== 'n/a') : [];
@@ -233,7 +242,7 @@ function EnrollmentInbox({ snapshot, batches, status, page, setPage, onStatus, o
         <ul className="academy-admin-record-list admin-enrollment-rows">
           {shown.map(row => <li key={row._id}><button type="button" aria-pressed={item?._id === row._id}
             onClick={() => { setSelected(row._id); setTab('overview'); }}>
-            <span><strong>{row.student_name || 'Student'}</strong><small>{row.courseTitle || row.course}</small></span>
+            <span><strong>{row.student_name || 'Student'}</strong><small>{row.courseTitle || row.course} · {formatLabel(row.mode)}</small></span>
             <span className="academy-admin-status" data-status={row.status || 'new'}>{human(row.status || 'new')}</span>
           </button></li>)}
         </ul>
@@ -277,10 +286,16 @@ function EnrollmentInbox({ snapshot, batches, status, page, setPage, onStatus, o
                   onChange={event => onStatus(item, event.target.value)}>
                   {snapshot.statuses.map(value => <option key={value} value={value}>{human(value)}</option>)}
                 </select></label>
+                <label>Class format<select className={input} value={item.mode || 'Onsite'} disabled={status.busy === item._id}
+                  onChange={event => onMode(item, event.target.value)}>
+                  {[...new Set([item.mode || 'Onsite', ...courseFormats(courseModes?.get(item.course))])].map(mode =>
+                    <option key={mode} value={mode}>{formatLabel(mode)}</option>)}
+                </select></label>
                 {batches && <label>Course batch<select className={input} value={item.batchId || ''} disabled={status.busy === item._id}
                   onChange={event => onBatch(item, event.target.value)}>
                   <option value="">Unassigned</option>
-                  {batches.filter(batch => batch.course === item.course).map(batch => <option key={batch._id} value={batch._id}>{batch.name} ({batch.status})</option>)}
+                  {batches.filter(batch => batch.course === item.course && (batch.mode || 'Onsite') === (item.mode || 'Onsite'))
+                    .map(batch => <option key={batch._id} value={batch._id}>{batch.name} ({batch.status})</option>)}
                 </select></label>}
               </div>
             </section>
@@ -303,10 +318,15 @@ function Inbox({ kind }) {
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState({});
   const [batches, setBatches] = useState(null);
+  const [courseModes, setCourseModes] = useState(null);
   useEffect(() => {
     if (kind !== 'enrollment') return;
     let current = true;
-    api('/admin/batches').then(data => { if (current) setBatches(data.batches); })
+    api('/admin/batches').then(data => {
+      if (!current) return;
+      setBatches(data.batches);
+      setCourseModes(new Map(data.courses.map(course => [course.id, course.mode])));
+    })
       .catch(error => { if (current) setStatus({ error: error.message }); });
     return () => { current = false; };
   }, [kind]);
@@ -335,8 +355,17 @@ function Inbox({ kind }) {
       setStatus({ message: 'Batch assignment updated.' });
     } catch (error) { setStatus({ error: error.message }); }
   }
-  if (kind === 'enrollment') return <EnrollmentInbox snapshot={snapshot} batches={batches} status={status} page={page} setPage={setPage}
-    onStatus={change} onBatch={changeBatch} onSave={(id, updates) => {
+  async function changeMode(item, mode) {
+    setStatus({ busy: item._id });
+    try {
+      const updates = await api('/admin/enrollments/' + item._id + '/mode', { method: 'PATCH', data: { mode } });
+      setSnapshot(current => ({ ...current, items: current.items.map(row => row._id === item._id ? { ...row, ...updates } : row) }));
+      setStatus({ message: updates.batchId ? 'Class format updated and moved to the current ' + formatLabel(mode).toLowerCase() + ' batch.'
+        : 'Class format updated. No current ' + formatLabel(mode).toLowerCase() + ' batch, so the student is unassigned.' });
+    } catch (error) { setStatus({ error: error.message }); }
+  }
+  if (kind === 'enrollment') return <EnrollmentInbox snapshot={snapshot} batches={batches} courseModes={courseModes} status={status} page={page} setPage={setPage}
+    onStatus={change} onBatch={changeBatch} onMode={changeMode} onSave={(id, updates) => {
       setSnapshot(current => ({ ...current, items: current.items.map(row => row._id === id ? { ...row, ...updates } : row) }));
     }} />;
   return <section className={panel}>

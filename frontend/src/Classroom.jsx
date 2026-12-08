@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from './api';
+import { formatLabel } from './class-format';
 
 const types = {
   announcement: 'Announcement', lesson: 'Lesson material',
@@ -97,6 +98,7 @@ function Attendance({ endpoint, data, update, readOnly }) {
   const [date, setDate] = useState(portalDate);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
+  const [format, setFormat] = useState('');
   async function mark(enrollmentId, status) {
     setBusy(enrollmentId);
     setError('');
@@ -106,14 +108,20 @@ function Attendance({ endpoint, data, update, readOnly }) {
     } catch (error) { setError(error.message); }
     finally { setBusy(''); }
   }
-  const counts = data.attendance.filter(item => item.date === date);
+  const roster = data.roster.filter(student => !format || (student.mode || 'Onsite') === format);
+  const counts = data.attendance.filter(item => item.date === date && roster.some(student => student._id === item.enrollmentId));
   return <div>
-    <label className="trainer-page-filter">Class date <input type="date" value={date} onChange={event => { if (event.target.value) setDate(event.target.value); }} /></label>
-    <p className="text-sm text-muted-foreground mt-2">{counts.length} of {data.roster.length} marked</p>
+    <div className="trainer-roster-filters">
+      <label className="trainer-page-filter">Class date <input type="date" value={date} onChange={event => { if (event.target.value) setDate(event.target.value); }} /></label>
+      <label className="trainer-page-filter">Class format <select value={format} onChange={event => setFormat(event.target.value)}>
+        <option value="">All students</option><option value="Online">Online</option><option value="Onsite">In person</option>
+      </select></label>
+    </div>
+    <p className="text-sm text-muted-foreground mt-2">{counts.length} of {roster.length} marked</p>
     {error && <p role="alert" className="classroom-error">{error}</p>}
-    <ul className="classroom-attendance-list">{data.roster.map(student => {
+    <ul className="classroom-attendance-list">{roster.map(student => {
       const record = counts.find(item => item.enrollmentId === student._id);
-      return <li key={student._id}><strong>{student.student_name}</strong>
+      return <li key={student._id}><strong>{student.student_name} <span className="portal-meta">{formatLabel(student.mode)}</span></strong>
         {readOnly ? <span>{record?.status || 'Not marked'}</span> : <select aria-label={'Attendance for ' + student.student_name} value={record?.status || ''}
           disabled={Boolean(busy)} onChange={event => { if (event.target.value) mark(student._id, event.target.value); }}>
           <option value="" disabled>Not marked</option>
@@ -121,7 +129,7 @@ function Attendance({ endpoint, data, update, readOnly }) {
         </select>}
       </li>;
     })}</ul>
-    {!data.roster.length && <p className="text-sm text-muted-foreground">No students enrolled yet.</p>}
+    {!roster.length && <p className="text-sm text-muted-foreground">{data.roster.length ? 'No students in this class format.' : 'No students enrolled yet.'}</p>}
   </div>;
 }
 

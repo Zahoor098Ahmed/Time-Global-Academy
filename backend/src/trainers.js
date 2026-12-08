@@ -1,6 +1,7 @@
 import { ObjectId } from 'mongodb';
 import { passwordRecord } from './auth.js';
 import { badRequest, emailAddress } from './validation.js';
+import { batchDetails } from './batches.js';
 
 const failure = (status, message) => Object.assign(new Error(message), { status });
 const objectId = value => typeof value === 'string' && /^[a-f\d]{24}$/i.test(value) ? new ObjectId(value) : null;
@@ -129,7 +130,7 @@ export function attachTrainers(app, db, currentUser) {
         { $match: { course: { $in: assigned } } },
         { $sort: { createdAt: -1 } },
         { $project: {
-          course: 1, student_name: 1, progress: 1, result: 1, learningWork: 1, learningRevision: 1, status: 1, batchId: 1, createdAt: 1,
+          course: 1, student_name: 1, mode: { $ifNull: ['$mode', 'Onsite'] }, progress: 1, result: 1, learningWork: 1, learningRevision: 1, status: 1, batchId: 1, createdAt: 1,
           feeStatus: { $cond: [
             { $and: [
               { $isNumber: '$feeDue' },
@@ -149,6 +150,20 @@ export function attachTrainers(app, db, currentUser) {
     res.json(trainer.mustChangePassword ? {
       mustChangePassword: true, greeting: trainerGreeting(trainer),
     } : await dashboard(trainer));
+  });
+
+  // Trainers keep the class schedule, online class link or campus room of their own batches up to date.
+  app.patch('/api/trainer/batches/:id', async (req, res) => {
+    const trainer = res.locals.trainer;
+    if (trainer.mustChangePassword) throw failure(403, 'Change your temporary password first.');
+    const _id = objectId(req.params.id);
+    const batches = db.collection('course_batches');
+    const batch = _id && await batches.findOne({ _id, course: { $in: await assignedCourses(trainer._id) } });
+    if (!batch) throw failure(404, 'Batch not found.');
+    const saved = await batches.findOneAndUpdate({ _id }, {
+      $set: { ...batchDetails({ ...batch, ...req.body }, batch.mode || 'Onsite'), updatedAt: new Date() },
+    }, { returnDocument: 'after' });
+    res.json({ batch: saved });
   });
 
   app.get('/api/admin/trainers/:id/dashboard', async (req, res) => {

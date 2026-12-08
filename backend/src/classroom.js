@@ -71,7 +71,7 @@ export function attachClassroom(app, db, currentUser) {
       items.find({ course }).sort({ createdAt: -1 }).toArray(),
       submissions.find({ course }).sort({ submittedAt: -1 }).toArray(),
       attendance.find({ course }).sort({ date: -1 }).toArray(),
-      enrolments.find({ course }, { projection: { student_name: 1, status: 1 } }).sort({ student_name: 1 }).toArray(),
+      enrolments.find({ course }, { projection: { student_name: 1, status: 1, mode: 1, batchId: 1 } }).sort({ student_name: 1 }).toArray(),
     ]);
     return { items: materials, submissions: work, attendance: records, roster };
   }

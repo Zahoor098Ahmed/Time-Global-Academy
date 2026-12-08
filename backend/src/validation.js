@@ -14,8 +14,23 @@ const fields = {
   newsletter: { required: ['email'], optional: [] },
 };
 
+export const courseModes = ['Online', 'Onsite', 'Both'];
+export const classModes = ['Online', 'Onsite'];
+export const modeLabel = mode => mode === 'Onsite' ? 'in person' : mode === 'Online' ? 'online' : 'online or in person';
+// Records saved before online classes existed have no mode, which means in person.
+export const offersMode = (courseMode, mode) => (courseMode || 'Onsite') === 'Both' || (courseMode || 'Onsite') === mode;
+
 export function badRequest(message) {
   return Object.assign(new Error(message), { status: 400 });
+}
+
+export function httpsLink(value, label = 'link') {
+  if (value === undefined || value === null || value === '') return '';
+  if (typeof value !== 'string' || value.trim().length > 1000) throw badRequest('Enter a valid ' + label + '.');
+  let url;
+  try { url = new URL(value.trim()); } catch { throw badRequest('Enter an HTTPS ' + label + '.'); }
+  if (url.protocol !== 'https:' || url.username || url.password) throw badRequest('Enter an HTTPS ' + label + '.');
+  return url.href;
 }
 
 export function emailAddress(value) {
@@ -41,27 +56,28 @@ export async function validateSubmission(kind, body, content) {
     if (['student_age', 'demo-age'].includes(name) && (!/^\d+$/.test(cleaned) || Number(cleaned) < 5 || Number(cleaned) > 70)) {
       throw badRequest('Enter an age from 5 to 70.');
     }
-    if (name.endsWith('mode') && !['Online', 'Onsite', 'Either'].includes(cleaned)) {
-      throw badRequest('Select an available class mode.');
+    const allowedModes = name === 'mode' ? classModes : [...classModes, 'Either'];
+    if (name.endsWith('mode') && !allowedModes.includes(cleaned)) {
+      throw badRequest('Select an available class format.');
     }
   }
   if (schema.required.some(name => !data[name])) throw badRequest('Complete the required fields.');
-  if (kind === 'enrollment' && data.mode !== 'Onsite') {
-    throw badRequest('Courses meet in person at the Karachi campus.');
-  }
   const course = data.course || data['demo-course'];
-  let demoMode = 'Onsite';
+  let offered = 'Both';
   if (course) {
     const options = [{ group: 'courses', 'record.id': course }];
     if (kind === 'demo') options.push({ group: 'events', 'record.title': course });
     const available = await content.findOne({ published: true, $or: options }, { projection: { group: 1, 'record.mode': 1 } });
     if (!available) throw badRequest('Select an available course.');
-    if (available.group === 'events') demoMode = available.record.mode;
+    offered = available.record.mode || 'Onsite';
+  }
+  if (kind === 'enrollment' && !offersMode(offered, data.mode)) {
+    throw badRequest('This course runs ' + modeLabel(offered) + ' only. Choose that class format.');
   }
   if (kind === 'demo') {
     const submitted = data['demo-mode'];
-    if (demoMode !== 'Both' && submitted && submitted !== demoMode) throw badRequest('Select the class mode offered for this demo.');
-    data['demo-mode'] = submitted || (demoMode === 'Both' ? 'Onsite' : demoMode);
+    if (offered !== 'Both' && submitted && submitted !== offered) throw badRequest('Select the class format offered for this demo.');
+    data['demo-mode'] = submitted || (offered === 'Both' ? 'Either' : offered);
   }
   if (data['demo-date']) {
     const date = new Date(data['demo-date'] + 'T00:00:00Z');

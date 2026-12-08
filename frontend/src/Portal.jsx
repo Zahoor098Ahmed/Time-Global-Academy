@@ -7,6 +7,7 @@ import EnrollmentNotice from './EnrollmentNotice';
 import { LearningWork } from './LearningRecord';
 import { StudentClassroom } from './Classroom';
 import WorkspaceNavigation from './WorkspaceNavigation';
+import { courseFormats, formatLabel } from './class-format';
 import './admin.css';
 import './portal.css';
 
@@ -14,6 +15,20 @@ const courseLayoutKey = 'tga:student-course-layout';
 
 const money = value => 'PKR ' + (value || 0).toLocaleString('en-PK');
 const label = value => value === 'new' ? 'Awaiting confirmation' : value.charAt(0).toUpperCase() + value.slice(1);
+
+// Where and when the class meets: the join link for online batches, the campus room for in-person ones.
+function ClassDetails({ item }) {
+  const { batch } = item;
+  const online = item.mode === 'Online';
+  return <div className="portal-class-details">
+    <p><strong>{formatLabel(item.mode)}</strong>{batch?.schedule && <> · {batch.schedule}</>}</p>
+    {!batch ? <p className="portal-meta">The academy will share your class timing once you are placed in a batch.</p>
+      : online ? (batch.meetingLink
+        ? <a className="portal-action" href={batch.meetingLink} target="_blank" rel="noopener noreferrer">Join online class <span aria-hidden="true">↗</span></a>
+        : <p className="portal-meta">{batch.linkPending ? 'Your class link appears here once your enrolment is confirmed.' : 'Your trainer will share the class link here before the first class.'}</p>)
+      : <p className="portal-meta">Time Global Tech campus, Karachi{batch.location && ' · ' + batch.location}</p>}
+  </div>;
+}
 
 function EnrollmentCard({ item, course }) {
   const progress = item.progress || 0;
@@ -24,8 +39,9 @@ function EnrollmentCard({ item, course }) {
     <div className="portal-course-body">
     <div className="portal-card-head"><div className="portal-course-identity">
       <div><h3><SiteLink href={'/courses/' + item.course}>{item.courseTitle || item.course}</SiteLink></h3>
-        <p className="portal-meta">{item.student_name} · {item.mode === "Onsite" ? "In person" : item.mode}</p></div></div>
+        <p className="portal-meta">{item.student_name} · {formatLabel(item.mode)}</p></div></div>
       <span className="portal-badge" data-completed={progress === 100}>{progress === 100 ? 'Completed' : label(item.status || 'new')}</span></div>
+    <ClassDetails item={item} />
     <div className="portal-progress"><label>Course progress <strong>{progress}%</strong></label><progress max={100} value={progress} aria-label="Course progress">{progress}%</progress></div>
     <dl className="portal-details">
       <div><dt>Fee status</dt><dd>{due == null ? 'Fee to be announced' : due === 0 ? 'No fee due' : paid >= due ? 'Paid' : paid ? 'Partially paid' : 'Unpaid'}</dd>{due != null && <dd className="portal-meta">{money(paid)} paid · {money(Math.max(0, due - paid))} outstanding</dd>}</div>
@@ -42,7 +58,10 @@ function EnrollmentForm({ user, onSave }) {
   const { courses } = useContent();
   const [params] = useSearchParams();
   const [courseId, setCourse] = useState(params.get('course') || '');
+  const [mode, setMode] = useState('');
   const [status, setStatus] = useState({});
+  const formats = courseFormats(courses.find(course => course.id === courseId)?.mode);
+  const chosenMode = formats.includes(mode) ? mode : formats[0];
   async function submit(event) {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.currentTarget));
@@ -58,10 +77,13 @@ function EnrollmentForm({ user, onSave }) {
     <h3>Enrol in a course</h3>
     <p className="portal-meta">Enrolling as <strong>{user.name}</strong></p>
     <label>Course<select name="course" value={courseId} onChange={event => setCourse(event.target.value)} required>
-      <option value="">Select a course</option>{courses.map(course => <option key={course.id} value={course.id}>{course.title}</option>)}
+      <option value="">Select a course</option>{courses.map(course => <option key={course.id} value={course.id}>{course.title} ({formatLabel(course.mode)})</option>)}
     </select></label>
-    <p className="portal-meta">In person at the Karachi campus</p>
-    <input type="hidden" name="mode" value="Onsite" />
+    {courseId && <fieldset className="portal-format-choice">
+      <legend>Class format</legend>
+      {formats.map(value => <label key={value}><input type="radio" name="mode" value={value} checked={chosenMode === value} onChange={() => setMode(value)} required />
+        {value === 'Online' ? 'Online: live classes from home' : 'In person: at the Karachi campus'}</label>)}
+    </fieldset>}
     <label>Phone / WhatsApp<input name="phone" type="tel" required maxLength={40} /></label>
     <button type="submit" className="portal-action" disabled={status.busy}>{status.busy ? 'Submitting…' : 'Submit enrolment'}</button>
     {status.message && <p>{status.message}</p>}{status.error && <p role="alert">{status.error}</p>}
@@ -237,6 +259,7 @@ export default function Portal() {
         {view === 'classroom' && <section className="student-panel">
           <div className="student-panel-heading"><h2>{activeCourse ? courseTitle(activeCourse) : 'Classroom unavailable'}</h2>
             <SiteLink href={accountLink('courses')}>My courses &rarr;</SiteLink></div>
+          {activeCourse && <ClassDetails item={activeCourse} />}
           {activeCourse && <StudentClassroom key={activeCourse._id + ':' + params.get('tab')} enrollmentId={activeCourse._id}
             initialTab={params.get('tab') === 'attendance' ? 'attendance' : 'material'} onSubmission={reload} />}
         </section>}

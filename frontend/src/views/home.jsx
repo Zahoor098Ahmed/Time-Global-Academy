@@ -183,7 +183,7 @@ export default function Page() {
                       <CmsText id="home-94486822e5">{"Flexible timings"}</CmsText>
                     </h3>
                     <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                      <CmsText id="home-dc4b74a188">{"Evening and weekend batches take place at our Karachi campus, so school always comes first."}</CmsText>
+                      <CmsText id="home-dc4b74a188">{"Evening and weekend batches run online and at our Karachi campus, so school always comes first."}</CmsText>
                     </p>
                   </div>
                 </div>

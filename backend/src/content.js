@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb';
 import seed from './academy-seed.json' with { type: 'json' };
-import { badRequest, emailAddress } from './validation.js';
+import { badRequest, courseModes, emailAddress } from './validation.js';
 
 const groups = ['courses', 'articles', 'events', 'faqs', 'testimonials', 'quiz', 'projects', 'settings', 'pageCopy', 'pageImages', 'instructors'];
 const fixedGroups = new Set(['settings', 'pageCopy', 'pageImages']);
@@ -52,6 +52,11 @@ export async function seedContent(db) {
     { _id: 'settings/general', $or: Object.keys(seed.settings[0]).map(key => ({ ['record.' + key]: { $exists: false } })) },
     [{ $set: { record: { $mergeObjects: [{ $literal: seed.settings[0] }, '$record'] }, revision: { $add: [{ $ifNull: ['$revision', 0] }, 1] } } }],
   );
+  // Office hours changed to 9 AM – 5 PM. Update only the original seeded value, not hours set in the admin panel.
+  await db.collection('site_content').updateOne(
+    { _id: 'settings/general', 'record.hours': { $in: ['Mon ? Sat, 10:00 AM ? 8:00 PM', 'Mon – Sat, 10:00 AM – 8:00 PM'] } },
+    { $set: { 'record.hours': seed.settings[0].hours }, $inc: { revision: 1 } },
+  );
   // Refresh the original hero copy while preserving text edited in the admin panel.
   const originalHeroCopy = {
     heroTitle: "Learn AI & New Technologies",
@@ -70,26 +75,8 @@ export async function seedContent(db) {
       update: { $set: { 'record.instructorProfile': course.instructorProfile }, $inc: { revision: 1 } },
     },
   })));
-  await collection.updateMany({ group: 'courses', 'record.mode': { $ne: 'Onsite' } }, {
-    $set: { 'record.mode': 'Onsite' }, $inc: { revision: 1 },
-  });
-  const campusCopy = new Set(['about-3d2d7afc68', 'about-dc4b74a188', 'home-dc4b74a188', 'parents-59eefcfb4c', 'parents-1083b305f8', 'courses-abf4141790']);
-  const updates = seed.pageCopy.filter(item => campusCopy.has(item.id)).map(item => ({
-    updateOne: {
-      filter: { _id: 'pageCopy/' + item.id, 'record.text': /online|whichever mode|how you want to attend/i },
-      update: { $set: { 'record.text': item.text }, $inc: { revision: 1 } },
-    },
-  }));
-  updates.push({ updateOne: {
-    filter: { _id: 'settings/general', 'record.heroDescription': /online/i },
-    update: { $set: { 'record.heroDescription': seed.settings[0].heroDescription }, $inc: { revision: 1 } },
-  } });
-  for (const faq of seed.faqs.filter(item => ['faq-5', 'faq-6'].includes(item.id))) {
-    updates.push({ updateOne: {
-      filter: { _id: 'faqs/' + faq.id, 'record.a': /online/i },
-      update: { $set: { 'record.q': faq.q, 'record.a': faq.a }, $inc: { revision: 1 } },
-    } });
-  }
+  await offerOnlineClasses(db);
+  const updates = [];
   // Refresh seeded AI tool copy while retaining changes made in the admin panel.
   const previousToolCopy = {
     "ai-tools-e88d9290f4": "The tools everyone is talking about, explained honestly",
@@ -132,6 +119,40 @@ export async function seedContent(db) {
   await db.collection('site_content').createIndex({ group: 1, published: 1, order: 1 });
 }
 
+// The academy now runs online and in-person classes. Run once, so formats and text set later in the admin panel stay.
+async function offerOnlineClasses(db) {
+  const migrations = db.collection('content_migrations');
+  if (await migrations.findOne({ _id: 'online-and-onsite-classes' })) return;
+  const collection = db.collection('site_content');
+  await collection.updateMany({ group: 'courses', 'record.mode': { $in: ['Onsite', null] } }, {
+    $set: { 'record.mode': 'Both' }, $inc: { revision: 1 },
+  });
+  // Replace campus-only wording only where it is still the original text.
+  const campusOnly = {
+    'pageCopy/about-3d2d7afc68': 'We teach in plain language, in English and Urdu, at our Time Global Tech campus in Karachi. Parents can sit in on a free demo class.',
+    'pageCopy/about-dc4b74a188': 'Evening and weekend batches take place at our Karachi campus, so school always comes first.',
+    'pageCopy/home-dc4b74a188': 'Evening and weekend batches take place at our Karachi campus, so school always comes first.',
+    'pageCopy/courses-abf4141790': 'Every course is small-group, project-based and taught by a working professional. All classes meet at our Karachi campus. Filter by category or age group.',
+    'pageCopy/parents-59eefcfb4c': 'In-person classes in Karachi',
+    'pageCopy/parents-1083b305f8': 'Students attend small-group classes at our Karachi campus and work directly with their instructors.',
+  };
+  const updates = seed.pageCopy.filter(item => Object.hasOwn(campusOnly, 'pageCopy/' + item.id)).map(item => ({ updateOne: {
+    filter: { _id: 'pageCopy/' + item.id, 'record.text': campusOnly['pageCopy/' + item.id] },
+    update: { $set: { 'record.text': item.text }, $inc: { revision: 1 } },
+  } }));
+  updates.push({ updateOne: {
+    filter: { _id: 'settings/general', 'record.heroDescription': 'Hands-on AI, coding, and robotics classes for kids and teens. Build real projects with expert instructors at our Karachi campus.' },
+    update: { $set: { 'record.heroDescription': seed.settings[0].heroDescription }, $inc: { revision: 1 } },
+  } });
+  const faq = seed.faqs.find(item => item.id === 'faq-5');
+  updates.push({ updateOne: {
+    filter: { _id: 'faqs/faq-5', 'record.a': 'All courses are taught in person at the Time Global Tech campus in Karachi. Classes run in small groups.' },
+    update: { $set: { 'record.a': faq.a }, $inc: { revision: 1 } },
+  } });
+  await collection.bulkWrite(updates);
+  await migrations.updateOne({ _id: 'online-and-onsite-classes' }, { $set: { completedAt: new Date() } }, { upsert: true });
+}
+
 function validImage(value) {
   return /^\/images\/[a-zA-Z0-9._-]+$/.test(value) || /^https:\/\/[^\s]+$/i.test(value);
 }
@@ -142,10 +163,6 @@ function cleanRecord(group, id, input, previous) {
   const record = { id };
   for (const [key, example] of Object.entries(template)) {
     if (key === 'id') continue;
-    if (key === 'mode' && group === 'courses') {
-      record.mode = 'Onsite';
-      continue;
-    }
     const value = key === 'page' ? previous?.page : key === 'instructorProfile' && input[key] === undefined ? (previous && Object.hasOwn(previous, key) ? previous[key] : '') : input[key];
     if (key === 'instructorProfile' && value === null) {
       record[key] = null;
@@ -155,7 +172,8 @@ function cleanRecord(group, id, input, previous) {
       if (typeof value !== 'string' || value.length > (key === 'content' ? 20000 : 3000)) throw badRequest('Enter a valid value for ' + key + '.');
       record[key] = value.trim();
       if (/image/i.test(key) && record[key] && !validImage(record[key])) throw badRequest('Images need an HTTPS URL or a local /images/ path.');
-      if (key.endsWith('Url') && record[key] && !/^https:\/\/[^\s]+$/i.test(record[key])) throw badRequest('Enter an HTTPS link for ' + key + '.');
+      const sitePath = ['privacyUrl', 'termsUrl'].includes(key) && /^\/[a-z0-9/_-]*$/i.test(record[key]) && !record[key].startsWith('//');
+      if (key.endsWith('Url') && record[key] && !sitePath && !/^https:\/\/[^\s]+$/i.test(record[key])) throw badRequest('Enter an HTTPS link for ' + key + '.');
     } else if (key === 'price' && value === null) {
       record[key] = null;
     } else if (typeof example === 'number') {
@@ -179,7 +197,7 @@ function cleanRecord(group, id, input, previous) {
   }
   const primary = { courses: 'title', articles: 'title', events: 'title', faqs: 'q', testimonials: 'name', quiz: 'question', projects: 'title', settings: 'name', pageCopy: 'text', pageImages: 'image', instructors: 'name' }[group];
   if (!record[primary]) throw badRequest('Enter a value for ' + primary + '.');
-  if (group === 'events' && !['Online', 'Onsite', 'Both'].includes(record.mode)) throw badRequest('Mode must be Online, Onsite or Both.');
+  if (['events', 'courses'].includes(group) && !courseModes.includes(record.mode)) throw badRequest('Choose a class format: Online, Onsite or Both.');
   if (group === 'courses' && (!record.category || !record.age_group || !record.description)) throw badRequest('Course category, age group and description are required.');
   if (group === 'events' && !/^\d{4}-\d{2}-\d{2}$/.test(record.date)) throw badRequest('Enter a date as YYYY-MM-DD.');
   if (group === 'quiz' && (record.options.length < 2 || !Number.isInteger(record.correct_index) || record.correct_index >= record.options.length)) {

@@ -7,6 +7,7 @@ import { PasswordField, SignInHeader } from './auth';
 import WorkspaceNavigation from './WorkspaceNavigation';
 import { TrainerBatchList, TrainerClassrooms, TrainerRecordsTable } from './TrainerScreens';
 import { TeachingClassroom } from './Classroom';
+import { formatLabel } from './class-format';
 import './admin.css';
 
 const trainerScreens = {
@@ -33,6 +34,7 @@ export default function Trainer({ previewId }) {
   const [selectedStudent, setSelectedStudent] = useState('');
   const [studentQuery, setStudentQuery] = useState('');
   const [feeFilter, setFeeFilter] = useState('');
+  const [formatFilter, setFormatFilter] = useState('');
   const [batchFilter, setBatchFilter] = useState('');
   const [historyBatch, setHistoryBatch] = useState('');
   const [resultFilter, setResultFilter] = useState('');
@@ -122,6 +124,7 @@ export default function Trainer({ previewId }) {
   const paid = visible.filter(student => student.feeStatus === 'Paid').length;
   const completed = visible.filter(student => student.progress === 100).length;
   const matching = visible.filter(student => (!feeFilter || student.feeStatus === feeFilter) &&
+    (!formatFilter || student.mode === formatFilter) &&
     (!batchFilter || student.batchId === batchFilter) &&
     (student.student_name || '').toLowerCase().includes(studentQuery.trim().toLowerCase()));
   const active = matching.find(student => student._id === selectedStudent) || matching[0];
@@ -134,6 +137,9 @@ export default function Trainer({ previewId }) {
   function updateStudent(id, learning) {
     setState(current => ({ data: { ...current.data, students: current.data.students.map(student =>
       student._id === id ? { ...student, ...learning } : student) } }));
+  }
+  function updateBatch(batch) {
+    setState(current => ({ data: { ...current.data, batches: current.data.batches.map(row => row._id === batch._id ? batch : row) } }));
   }
   function openScreen(view, courseId = activeCourse) {
     const next = new URLSearchParams(params);
@@ -153,6 +159,7 @@ export default function Trainer({ previewId }) {
   function openBatch(id) {
     setStudentQuery('');
     setFeeFilter('');
+    setFormatFilter('');
     setBatchFilter(id);
     setSelectedStudent('');
     openScreen('students');
@@ -198,6 +205,7 @@ export default function Trainer({ previewId }) {
           <dl className="trainer-workspace-metrics">
             <div><dt>Enrolments</dt><dd>{visible.length.toLocaleString()}</dd></div>
             <div><dt>In current batches</dt><dd>{currentEnrolments.toLocaleString()}</dd></div>
+            <div><dt>Online / in person</dt><dd>{visible.filter(student => student.mode === 'Online').length.toLocaleString()} / {visible.filter(student => student.mode !== 'Online').length.toLocaleString()}</dd></div>
             <div><dt>Completed</dt><dd>{completed.toLocaleString()}</dd></div>
             <div><dt>Fee pending</dt><dd>{(visible.length - paid).toLocaleString()}</dd></div>
           </dl>
@@ -211,13 +219,13 @@ export default function Trainer({ previewId }) {
             <TrainerRecordsTable {...tableProps} students={visible.slice(0, 5)} />
           </section>
           <section className="trainer-workspace-panel trainer-dashboard-batches"><h2>Current batches</h2>
-            <TrainerBatchList batches={currentBatches} students={visible} courseNames={courseNames} onOpen={openBatch} />
+            <TrainerBatchList batches={currentBatches} students={visible} courseNames={courseNames} onOpen={openBatch} onSaveBatch={previewId ? undefined : updateBatch} />
           </section>
         </div>
         </>}
         {screen === 'batches' && <section className="trainer-workspace-panel">
           <h2>{courseNames.get(activeCourse) || 'All assigned courses'}</h2>
-          <TrainerBatchList batches={currentBatches} students={visible} courseNames={courseNames} onOpen={openBatch} />
+          <TrainerBatchList batches={currentBatches} students={visible} courseNames={courseNames} onOpen={openBatch} onSaveBatch={previewId ? undefined : updateBatch} />
         </section>}
         {screen === 'history' && <section className="trainer-workspace-panel">
           <h2>{courseNames.get(activeCourse) || 'All assigned courses'}</h2>
@@ -251,19 +259,22 @@ export default function Trainer({ previewId }) {
               <label>Fee status<select value={feeFilter} onChange={event => setFeeFilter(event.target.value)}>
                 <option value="">All</option><option>Paid</option><option>Pending</option>
               </select></label>
+              <label>Class format<select value={formatFilter} onChange={event => setFormatFilter(event.target.value)}>
+                <option value="">All</option><option value="Online">Online</option><option value="Onsite">In person</option>
+              </select></label>
             </div>}
             {!visible.length && <p className="text-sm text-muted-foreground">{courses.length ? 'No students enrolled in this selection yet.' : 'An admin can assign a course to this account.'}</p>}
             {!!visible.length && !matching.length && <p className="text-sm text-muted-foreground">No matching students.</p>}
             <ul className="academy-admin-record-list trainer-student-list">
               {matching.map(student => <li key={student._id}><button type="button" aria-pressed={active?._id === student._id} onClick={() => setSelectedStudent(student._id)}>
-                <span className="trainer-student-name"><strong>{student.student_name}</strong><span>{courseNames.get(student.course) || student.course}</span></span>
+                <span className="trainer-student-name"><strong>{student.student_name}</strong><span>{courseNames.get(student.course) || student.course} · {formatLabel(student.mode)}</span></span>
                 <span className="portal-badge" data-completed={student.feeStatus === 'Paid'}>Fee {student.feeStatus.toLowerCase()}</span>
               </button></li>)}
             </ul>
           </section>
           {active && <article className="trainer-workspace-panel trainer-record-panel" aria-label="Student learning record">
             <div className="portal-card-head">
-              <div className="trainer-record-identity"><span aria-hidden="true">{active.student_name?.trim().slice(0, 1).toUpperCase()}</span><div><h2>{active.student_name}</h2><p className="text-sm text-muted-foreground">{courseNames.get(active.course) || active.course}</p></div></div>
+              <div className="trainer-record-identity"><span aria-hidden="true">{active.student_name?.trim().slice(0, 1).toUpperCase()}</span><div><h2>{active.student_name}</h2><p className="text-sm text-muted-foreground">{courseNames.get(active.course) || active.course} · {formatLabel(active.mode)}{batchMap.get(active.batchId) ? ' · ' + batchMap.get(active.batchId).name : ''}</p></div></div>
               <span className="portal-badge" data-completed={active.feeStatus === 'Paid'}>Fee {active.feeStatus.toLowerCase()}</span>
             </div>
             <div className="trainer-record-scroll" key={active._id} tabIndex={0} role="region" aria-label="Progress, coursework and tests">

@@ -9,7 +9,9 @@ import Events from './views/events.jsx';
 import Home from './views/home.jsx';
 import KidsZone from './views/kids-zone.jsx';
 import Parents from './views/parents.jsx';
+import Privacy from './views/privacy.jsx';
 import Technologies from './views/technologies.jsx';
+import Terms from './views/terms.jsx';
 
 export const pages = {
   '/': Home,
@@ -23,5 +25,7 @@ export const pages = {
   '/events': Events,
   '/kids-zone': KidsZone,
   '/parents': Parents,
+  '/privacy': Privacy,
   '/technologies': Technologies,
+  '/terms': Terms,
 };

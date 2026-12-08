@@ -79,7 +79,20 @@ export function HeroImage(props) {
   return <img {...props} src={heroImage || props.src} />;
 }
 
+// A placeholder such as https://www.facebook.com/ is not the academy's own profile, so it stays hidden.
+export function isProfileUrl(value) {
+  try { return new URL(value).pathname.replace(/\/+$/, '') !== ''; } catch { return false; }
+}
+
 export function SocialLink({ name, children, ...props }) {
   const href = useSettings()[name];
-  return href ? <a {...props} href={href}>{children}</a> : null;
+  return isProfileUrl(href) ? <a {...props} href={href}>{children}</a> : null;
+}
+
+// Links set in Site settings, such as the privacy policy. Without a setting, the fallback page is used, or the link is hidden.
+export function SettingLink({ name, fallback, children, ...props }) {
+  const href = useSettings()[name] || fallback;
+  if (!href) return null;
+  const external = !href.startsWith('/');
+  return <a {...props} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{children}</a>;
 }

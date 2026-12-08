@@ -77,8 +77,10 @@ export default function Page() {
                       <FilterSelect control={"course"} className={"flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background data-[placeholder]:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 mt-1.5"} />
                     </div>
                     <div>
-                      <p className="text-sm font-medium">In person at the Karachi campus</p>
-                      <input type="hidden" name="mode" value="Onsite" />
+                      <label className={"text-sm font-medium leading-none"} htmlFor={"mode"}>
+                        {"Class format *"}
+                      </label>
+                      <FilterSelect control={"mode"} className={"flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 mt-1.5"} />
                     </div>
                     <div className={"sm:col-span-2"}>
                       <label className={"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"} htmlFor={"timing"}>

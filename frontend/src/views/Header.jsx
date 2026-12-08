@@ -57,7 +57,7 @@ export default function Header() {
       <div className="academy-utility hidden md:block">
         <div className={"mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-2 text-[11px]"}>
           <span className={"opacity-70"}>
-            {"A Time Global Tech initiative · In-person classes in Karachi"}
+            {"A Time Global Tech initiative · Online & in-person classes in Karachi"}
           </span>
           <nav aria-label="Academy information" className="flex items-center gap-5">
             <SiteLink className={"opacity-75 transition-opacity hover:opacity-100"} href={"/technologies"}>

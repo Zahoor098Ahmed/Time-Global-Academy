@@ -78,7 +78,7 @@
       "category": "AI Tools",
       "age_group": "10-13",
       "duration": "8 weeks",
-      "mode": "Onsite",
+      "mode": "Both",
       "price": 12000,
       "level": "Beginner",
       "rating": 4.9,
@@ -144,7 +144,7 @@
       "category": "Coding for Kids",
       "age_group": "6-9",
       "duration": "10 weeks",
-      "mode": "Onsite",
+      "mode": "Both",
       "price": 9000,
       "level": "Beginner",
       "rating": 4.8,
@@ -209,7 +209,7 @@
       "category": "Robotics",
       "age_group": "10-13",
       "duration": "12 weeks",
-      "mode": "Onsite",
+      "mode": "Both",
       "price": 18000,
       "level": "Intermediate",
       "rating": 4.9,
@@ -275,7 +275,7 @@
       "category": "Coding for Kids",
       "age_group": "14-17",
       "duration": "12 weeks",
-      "mode": "Onsite",
+      "mode": "Both",
       "price": 15000,
       "level": "Beginner",
       "rating": 4.8,
@@ -341,7 +341,7 @@
       "category": "Web Development",
       "age_group": "14-17",
       "duration": "16 weeks",
-      "mode": "Onsite",
+      "mode": "Both",
       "price": 20000,
       "level": "Intermediate",
       "rating": 4.9,
@@ -407,7 +407,7 @@
       "category": "App Development",
       "age_group": "14-17",
       "duration": "14 weeks",
-      "mode": "Onsite",
+      "mode": "Both",
       "price": 22000,
       "level": "Intermediate",
       "rating": 4.7,
@@ -473,7 +473,7 @@
       "category": "Graphic Design",
       "age_group": "10-13",
       "duration": "6 weeks",
-      "mode": "Onsite",
+      "mode": "Both",
       "price": 8000,
       "level": "Beginner",
       "rating": 4.8,
@@ -528,7 +528,7 @@
       "category": "Video Editing",
       "age_group": "14-17",
       "duration": "8 weeks",
-      "mode": "Onsite",
+      "mode": "Both",
       "price": 14000,
       "level": "Intermediate",
       "rating": 4.8,
@@ -584,7 +584,7 @@
       "category": "Cyber Safety",
       "age_group": "6-9",
       "duration": "4 weeks",
-      "mode": "Onsite",
+      "mode": "Both",
       "price": 6000,
       "level": "Beginner",
       "rating": 4.9,
@@ -638,7 +638,7 @@
       "category": "Freelancing",
       "age_group": "Adults",
       "duration": "10 weeks",
-      "mode": "Onsite",
+      "mode": "Both",
       "price": 25000,
       "level": "Intermediate",
       "rating": 4.8,
@@ -699,7 +699,7 @@
       "category": "Digital Skills",
       "age_group": "Adults",
       "duration": "12 weeks",
-      "mode": "Onsite",
+      "mode": "Both",
       "price": 28000,
       "level": "Advanced",
       "rating": 4.7,
@@ -765,7 +765,7 @@
       "category": "AI Tools",
       "age_group": "14-17",
       "duration": "6 weeks",
-      "mode": "Onsite",
+      "mode": "Both",
       "price": 11000,
       "level": "Intermediate",
       "rating": 4.8,
@@ -820,7 +820,7 @@
       "category": "Digital Marketing",
       "age_group": "14-17",
       "duration": "6 weeks",
-      "mode": "Onsite",
+      "mode": "Both",
       "price": null,
       "level": "Beginner",
       "rating": 0,
@@ -1123,7 +1123,7 @@
     },
     {
       "q": "Where are classes held?",
-      "a": "All courses are taught in person at the Time Global Tech campus in Karachi. Classes run in small groups.",
+      "a": "Most courses run in two formats: live online classes and in-person classes at the Time Global Tech campus in Karachi. Each course page shows the formats on offer, and you choose one when you enrol. Both run in small groups.",
       "id": "faq-5"
     },
     {
@@ -1265,7 +1265,7 @@
       "phone": "+923001234567",
       "whatsapp": "923001234567",
       "address": "3rd Floor, Time Global Tech, Shahrah-e-Faisal, Karachi",
-      "hours": "Mon ? Sat, 10:00 AM ? 8:00 PM",
+      "hours": "Mon – Sat, 9:00 AM – 5:00 PM",
       "heroImage": "/images/academy-hero-student.webp",
       "studentsTrained": "2,400",
       "instructorCount": "18",
@@ -1273,11 +1273,13 @@
       "heroEyebrow": "A Time Global Tech initiative",
       "heroTitle": "Learn AI. Build Skills.",
       "heroAccent": "Create Your Future.",
-      "heroDescription": "Hands-on AI, coding, and robotics classes for kids and teens. Build real projects with expert instructors at our Karachi campus.",
+      "heroDescription": "Hands-on AI, coding, and robotics classes for kids and teens. Build real projects with expert instructors, live online or at our Karachi campus.",
       "facebookUrl": "https://www.facebook.com/",
       "instagramUrl": "https://www.instagram.com/",
       "linkedinUrl": "https://www.linkedin.com/",
-      "youtubeUrl": "https://www.youtube.com/"
+      "youtubeUrl": "https://www.youtube.com/",
+      "privacyUrl": "",
+      "termsUrl": ""
     }
   ],
   "pageCopy": [
@@ -1314,7 +1316,7 @@
     {
       "id": "about-3d2d7afc68",
       "page": "about",
-      "text": "We teach in plain language, in English and Urdu, at our Time Global Tech campus in Karachi. Parents can sit in on a free demo class."
+      "text": "We teach in plain language, in English and Urdu, online and at our Time Global Tech campus in Karachi. Parents can sit in on a free demo class."
     },
     {
       "id": "about-51bbe14f5f",
@@ -1514,7 +1516,7 @@
     {
       "id": "about-dc4b74a188",
       "page": "about",
-      "text": "Evening and weekend batches take place at our Karachi campus, so school always comes first."
+      "text": "Evening and weekend batches run online and at our Karachi campus, so school always comes first."
     },
     {
       "id": "about-7986275a4d",
@@ -1929,7 +1931,7 @@
     {
       "id": "courses-abf4141790",
       "page": "courses",
-      "text": "Every course is small-group, project-based and taught by a working professional. All classes meet at our Karachi campus. Filter by category or age group."
+      "text": "Every course is small-group, project-based and taught by a working professional. Join live online or in person at our Karachi campus. Filter by category, age group or class format."
     },
     {
       "id": "events-c5497bca58",
@@ -2064,7 +2066,7 @@
     {
       "id": "home-dc4b74a188",
       "page": "home",
-      "text": "Evening and weekend batches take place at our Karachi campus, so school always comes first."
+      "text": "Evening and weekend batches run online and at our Karachi campus, so school always comes first."
     },
     {
       "id": "home-7986275a4d",
@@ -2279,12 +2281,12 @@
     {
       "id": "parents-59eefcfb4c",
       "page": "parents",
-      "text": "In-person classes in Karachi"
+      "text": "Online and in-person classes"
     },
     {
       "id": "parents-1083b305f8",
       "page": "parents",
-      "text": "Students attend small-group classes at our Karachi campus and work directly with their instructors."
+      "text": "Students join small-group classes online or at our Karachi campus and work directly with their instructors."
     },
     {
       "id": "parents-fb267ef5a8",

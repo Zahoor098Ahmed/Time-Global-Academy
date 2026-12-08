@@ -1,5 +1,6 @@
 import { useContext } from 'react';
 import { SiteLink } from './preferences';
+import { formatLabel } from './class-format';
 import { Catalogue, useContent } from './ContentContext';
 
 const grid = 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3';
@@ -25,7 +26,7 @@ export function CourseCard({ course }) {
       <div className="flex flex-wrap gap-2 text-xs font-semibold text-brand-cyan-ink"><span>{course.category}</span><span>{course.level}</span></div>
       <h3 className="mt-2 font-heading text-lg font-bold"><SiteLink href={href}>{course.title}</SiteLink></h3>
       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{course.description}</p>
-      <p className="mt-4 flex flex-wrap gap-3 text-xs text-muted-foreground"><span>{course.duration}</span><span>In person</span>{course.rating > 0 && <span>★ {course.rating}</span>}</p>
+      <p className="mt-4 flex flex-wrap gap-3 text-xs text-muted-foreground"><span>{course.duration}</span><span>{formatLabel(course.mode)}</span>{course.rating > 0 && <span>★ {course.rating}</span>}</p>
       <div className="academy-card-footer mt-auto flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm font-semibold">{fee(course.price)}</span>
         <SiteLink href={'/admissions?course=' + course.id} className={action}>Enroll</SiteLink>
@@ -137,7 +138,7 @@ export function CourseDetail({ course }) {
             <p className="text-sm font-semibold text-brand-cyan-ink">{course.category} · Ages {course.age_group} · {course.level}</p>
             <h1 className="mt-3 font-heading text-4xl font-extrabold sm:text-5xl">{course.title}</h1>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">{course.description}</p>
-            <p className="mt-5 text-sm text-muted-foreground">{course.duration} · In person · {course.schedule}</p>
+            <p className="mt-5 text-sm text-muted-foreground">{course.duration} · {formatLabel(course.mode)} · {course.schedule}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <SiteLink href={'/admissions?course=' + course.id} className={action}>Enroll · {fee(course.price)}</SiteLink>
               <SiteLink href={'/admissions?type=demo&course=' + course.id} className="rounded-full border border-border px-4 py-2 text-xs font-semibold">Book a free demo</SiteLink>

@@ -37,9 +37,8 @@ export async function enroll(req, res, db, currentUser) {
   const data = await validateSubmission('enrollment', body, content);
   const course = await content.findOne({ _id: 'courses/' + data.course, published: true });
   if (!course) throw badRequest('Select an available course.');
-  if (data.mode !== 'Onsite') throw badRequest('Courses are held in person at the Karachi campus.');
   const enrollmentKey = [owner._id, student?._id || 'self', data.course].join(':');
-  const batch = await db.collection('course_batches').findOne({ course: data.course, status: 'current' }, { projection: { _id: 1 } });
+  const batch = await db.collection('course_batches').findOne({ course: data.course, mode: data.mode, status: 'current' }, { projection: { _id: 1 } });
   const record = {
     ...data, enrollmentKey, ownerId: owner._id, studentId: student?._id || null, batchId: batch?._id || null,
     courseTitle: course.record.title, feeDue: course.record.price ?? null, feePaid: 0, progress: 0,
@@ -72,9 +71,20 @@ export function attachPortal(app, db, currentUser) {
       children.find({ ownerId: owner._id }, { projection: { name: 1, age: 1 } }).sort({ createdAt: 1 }).toArray(),
       enrollments.find({ ownerId: owner._id }, { projection: {
         course: 1, courseTitle: 1, studentId: 1, student_name: 1, mode: 1, status: 1,
-        feeDue: 1, feePaid: 1, progress: 1, result: 1, learningWork: 1, createdAt: 1,
+        feeDue: 1, feePaid: 1, progress: 1, result: 1, learningWork: 1, batchId: 1, createdAt: 1,
       } }).sort({ createdAt: -1 }).toArray(),
     ]);
+    const batchIds = courses.map(course => course.batchId).filter(Boolean);
+    const batches = batchIds.length ? await db.collection('course_batches').find({ _id: { $in: batchIds } }, {
+      projection: { name: 1, mode: 1, schedule: 1, location: 1, meetingLink: 1, status: 1 },
+    }).toArray() : [];
+    for (const course of courses) {
+      const batch = batches.find(row => course.batchId && row._id.equals(course.batchId));
+      if (!batch) continue;
+      // The class link is shared only after the academy confirms the enrolment.
+      const { meetingLink, ...details } = batch;
+      course.batch = course.status === 'confirmed' ? batch : { ...details, linkPending: Boolean(meetingLink) };
+    }
     const ownCourses = courses.filter(course => !course.studentId);
     const [classwork, submissions] = ownCourses.length ? await Promise.all([
       db.collection('classroom_items').find({

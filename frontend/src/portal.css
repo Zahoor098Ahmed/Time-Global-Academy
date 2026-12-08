@@ -674,3 +674,11 @@
   .student-fee-records li:has(progress) { grid-template-columns: minmax(0, 1fr); }
   .student-fee-records progress { grid-column: 1; max-width: 25rem; }
 }
+
+/* Class format: when and where an online or in-person class meets. */
+.portal-class-details { display: grid; gap: .35rem; justify-items: start; margin-block: .75rem; padding: .65rem .75rem; border: 1px solid #d6e2eb; border-radius: .55rem; background: #f7fbff; font-size: .88rem; }
+.portal-class-details .portal-action { display: inline-flex; gap: .35rem; align-items: center; text-decoration: none; }
+.portal-format-choice { display: grid; gap: .4rem; border: 1px solid #d6e2eb; border-radius: .55rem; padding: .6rem .75rem; }
+.portal-format-choice legend { font-size: .85rem; font-weight: 600; padding-inline: .25rem; }
+.portal-form .portal-format-choice label { display: flex; align-items: center; gap: .5rem; font-weight: 500; }
+.portal-form .portal-format-choice input { width: auto; }

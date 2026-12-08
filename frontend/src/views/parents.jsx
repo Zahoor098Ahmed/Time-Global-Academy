@@ -70,10 +70,10 @@ export default function Page() {
               </span>
               <div>
                 <h2 className={"font-heading text-base font-bold"}>
-                  <CmsText id="parents-59eefcfb4c">{"In-person classes in Karachi"}</CmsText>
+                  <CmsText id="parents-59eefcfb4c">{"Online and in-person classes"}</CmsText>
                 </h2>
                 <p className={"mt-1.5 text-sm leading-relaxed text-muted-foreground"}>
-                  <CmsText id="parents-1083b305f8">{"Students attend small-group classes at our Karachi campus and work directly with their instructors."}</CmsText>
+                  <CmsText id="parents-1083b305f8">{"Students join small-group classes online or at our Karachi campus and work directly with their instructors."}</CmsText>
                 </p>
               </div>
             </div>
